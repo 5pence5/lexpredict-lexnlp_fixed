@@ -356,8 +356,20 @@ _OR_LABEL = re.compile(
 )
 
 
+# The role in "Each party is called the Recipient when ..." cannot be
+# assigned to the company immediately before that sentence.
+_NEXT_SUBJECT = re.compile(
+    r"\b(?:each|either)\s+(?:party|of\s+the\s+parties)\b"
+    r"(?:\s+to\s+(?:this|the)\s+(?:agreement|contract|deed))?\s+"
+    r"(?:is|shall|will|may|must|undertakes|agrees|intends)\b",
+    re.I,
+)
+
+
 def _read_aliases(text: str, drafts: list[Draft], index: int, end: int) -> None:
     draft = drafts[index]
+    if subject := _NEXT_SUBJECT.search(text, draft.end, end):
+        end = subject.start()
     seen = {a.text for a in draft.aliases}
     spans = _parens(text, draft.end, end)
     for a, b in spans:

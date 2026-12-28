@@ -19,9 +19,9 @@ from typing import Any, Protocol
 from lexnext.models import ModelFileError, Tokens, open_model
 
 from .bearers import Judge, ModelJudge
-from .engine import ActionFinisher
+from .engine import DANGLING, ActionFinisher
 from .engine import extract as extract_rules
-from .lexicon import IRREGULAR_PARTICIPLES
+from .lexicon import IRREGULAR_PARTICIPLES, MODALS
 from .model import Norm, NormKind, Result, Span
 from .tokens import blocks, tokenize
 
@@ -249,6 +249,7 @@ def extract(text: str, model: Model, settings: Settings | None = None) -> Result
     known = sorted((n.verb.start, n.verb.end) for n in norms)
     paired = {id(g) for g in pairs.values()}
     finisher = None
+    triggers: list[int] = []
     for g in guesses:
         if g.score < s.add or id(g) in paired or _already_done(text, g):
             continue
@@ -256,7 +257,8 @@ def extract(text: str, model: Model, settings: Settings | None = None) -> Result
         if not any(_touch(g.verb, v) for v in known[max(0, at - 1) : at + 1]):
             if finisher is None:
                 finisher = ActionFinisher(text)
-            norms.append(_finished(text, _as_norm(text, g), finisher))
+                triggers = sorted(n.trigger.start for n in rules.norms)
+            norms.append(_finished(text, _as_norm(text, g), finisher, triggers))
     norms.sort(key=lambda n: (n.verb.start, n.span.start))
     norms = _with_actors(text, norms)
     numbered = tuple(replace(n, id=f"n{k}") for k, n in enumerate(norms, 1))
@@ -273,6 +275,8 @@ _NEGATIVE = re.compile(
 _DONE = re.compile(
     r"\b(?:shall|will|must|may)\s+(?:not\s+)?have\s+(?:\w+ly\s+)?(\w+(?:ed|en)\s+)?$", re.I
 )
+_JOIN = r"\b(?:and|or|but|while)\b"
+_NEXT_DUTY = re.compile(rf"(?:{_JOIN}|,(?!\d))\s*(?:(?!{_JOIN})[\w'\u2019-]+\s+){{0,5}}$", re.I)
 
 
 def _already_done(text: str, g: Guess) -> bool:
@@ -282,11 +286,56 @@ def _already_done(text: str, g: Guess) -> bool:
     return ended and _DONE.search(text[max(0, g.verb[0] - 60) : g.verb[0]]) is not None
 
 
-def _finished(text: str, norm: Norm, finisher: ActionFinisher) -> Norm:
+def _finished(text: str, norm: Norm, finisher: ActionFinisher, triggers: list[int]) -> Norm:
     action = finisher.finish(norm.verb.start, norm.action)
     if action == norm.action:
         return norm
+    # An unpaired guess can stop just before a duty that only the rules saw.
+    # Keep 'rests with the Tenant' out of 'and the Buyer shall pay'.
+    i = bisect_left(triggers, norm.action.end)
+    if i < len(triggers) and triggers[i] < action.end:
+        join = _NEXT_DUTY.search(text, norm.action.end, triggers[i])
+        if not join:
+            return norm
+        action = _until(action, join.start())
+        if action.end <= norm.action.end or _dangling(action.text):
+            return norm
     return replace(norm, action=action, span=_around(text, [norm.span, action]))
+
+
+def _until(action: Span, stop: int) -> Span:
+    words = action.text[: stop - action.start].rstrip().removesuffix(",").rstrip()
+    return Span(action.start, action.start + len(words), words)
+
+
+def _dangling(words: str) -> bool:
+    last = words.rsplit(maxsplit=1)
+    if not last:
+        return False
+    word = last[-1].lower().replace("\u2019", "'")
+    return word in DANGLING or word.endswith(("'s", "s'"))
+
+
+def _complete_object(guess: Norm, longer: Span) -> Span:
+    """Finish 'send the' only when the rule supplies a single, complete continuation."""
+    short = guess.action
+    if short.start != longer.start or short.end >= longer.end or not _dangling(short.text):
+        return short
+    marked = (*guess.conditions, *guess.exceptions, *guess.timing)
+    stop = min((s.start for s in marked if short.end <= s.start < longer.end), default=longer.end)
+    if stop < longer.end:
+        longer = _until(longer, stop)
+    # A longer rule can have swallowed a separate duty or a list. Do not
+    # try to trim that text at punctuation inside an amount or reference.
+    extra = longer.text[len(short.text.rstrip()) :]
+    if not extra[:1].isspace() or len(extra) > WINDOW or _dangling(longer.text):
+        return short
+    if any(
+        t.label or t.text in (".", ";", ":", "?", "!") or t.low in MODALS or "\n\n" in t.gap
+        for t in tokenize(extra, rules=True)
+    ):
+        return short
+    return longer
 
 
 def _with_actors(text: str, norms: list[Norm]) -> list[Norm]:
@@ -391,7 +440,7 @@ def _with_parts(text: str, norm: Norm, g: Guess) -> Norm:
         trigger = seen.trigger
     action = norm.action
     if g.action and _touch(g.verb, g.action) and not _NEGATIVE.search(action.text):
-        action = seen.action
+        action = _complete_object(seen, norm.action)
     conditions = _qualifiers(
         tuple(p for p in norm.conditions if _NEGATIVE.search(p.text)), seen.conditions
     )

@@ -1,6 +1,12 @@
 # Sources
 
-The code was written without opening the source of LexNLP. All sources were used on 2026-12-23.
+The rules for blank name alternatives, line separators and a new subject after the introduction
+in `template.py` and `introduction.py` were written here on 2026-12-27 under the MIT licence. We
+used invented forms and the development split of the [linked contracts](../../../dataset/README.md).
+See the [source manifest](../../../dataset/sources.toml) and [reuse terms](../../../dataset/LICENCES.md)
+for the text licences and CC BY 4.0 labels.
+
+The code was written without opening the source of LexNLP. The table lists sources used on 2026-12-23.
 
 | What | Where from | Licence |
 | --- | --- | --- |
@@ -13,5 +19,11 @@ The code was written without opening the source of LexNLP. All sources were used
 | List of US filers (read from a file you supply, not copied) | [SEC EDGAR](https://www.sec.gov/Archives/edgar/cik-lookup-data.txt) | US government data |
 | Register of legal entity identifiers (called on request, not copied) | [GLEIF API](https://www.gleif.org/en/lei-data/gleif-api) | CC0 1.0 |
 | UK company register (called on request, needs a free key) | [Companies House API](https://developer.company-information.service.gov.uk/) | Set by Companies House |
+
+The expressions for paired acceptance signatures and repeated company names in `signatures.py` and
+`mentions.py` were written here on 2026-12-27 under the MIT licence. We checked them with invented
+examples and the development split of the [linked contracts](../../../dataset/README.md).
+See the [source manifest](../../../dataset/sources.toml) and [reuse terms](../../../dataset/LICENCES.md)
+for the text licences and the CC BY 4.0 labels.
 
 The contracts and people in the tests are invented.

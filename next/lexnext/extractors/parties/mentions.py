@@ -18,7 +18,7 @@ from .legal_forms import ORG_WORDS, strip_form
 from .names import BLANK_RE, longer_name_end
 from .places import place_code
 from .records import Alias, Mention, MentionKind, Reference
-from .roles import is_role
+from .roles import is_role, only_role
 
 _DEFINED = Scanner(r"[\"“]\s*(?:(?i:the)\s+)?([A-Z][^\"”“]{2,70}?)\s*,?\s*[\"”]")
 _AFTER_OK = frozenset(
@@ -79,6 +79,36 @@ def _flex(form: str) -> str:
     return r"\s+".join(re.escape(w) for w in form.split())
 
 
+def _signed_stem(text: str, draft: Draft, core: str, taken: set[str]) -> Alias | None:
+    """Read 'North Harbour Suppliers' before 'Supplier: NORTH HARBOUR SUPPLIERS, INC.'."""
+    if draft.source != "signature" or len(draft.aliases) != 1:
+        return None
+    label = draft.aliases[0]
+    words = core.split()
+    if (
+        not label.is_role
+        or label.end >= draft.start
+        or text[label.end : draft.start].strip() not in ("", ":")
+        or len(words) < 3
+        or core.lower() in taken
+        or not is_role(core)
+        or only_role(core)
+        or words[-1].lower().removesuffix("s") != label.text.lower()
+    ):
+        return None
+    # The complete name without its legal form must appear independently
+    # at least twice in the body. A prefix of another company does not count.
+    name = core.title() if core.isupper() else core
+    if not all(word[0].isupper() for word in name.split()):
+        return None
+    pattern = re.compile(rf"(?<![\w.@/\-]){_flex(name)}(?=\s+[a-z])")
+    hits = pattern.finditer(text, 0, label.start)
+    first = next(hits, None)
+    if first and next(hits, None):
+        return Alias(name, *first.span(), is_role=False, stated=False)
+    return None
+
+
 def short_names(text: str, draft: Draft, taken: set[str]) -> list[Alias]:
     """Find short forms of a name that the contract uses without defining them."""
     if not draft.name or BLANK_RE.fullmatch(draft.name):
@@ -115,6 +145,8 @@ def short_names(text: str, draft: Draft, taken: set[str]) -> list[Alias]:
                 options.append(core_initials.upper())
     known = {a.text.lower() for a in draft.aliases}
     out: list[Alias] = []
+    if stem := _signed_stem(text, draft, core, taken):
+        out.append(stem)
     for option in dict.fromkeys(options):
         low = option.lower()
         if (
