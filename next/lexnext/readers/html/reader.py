@@ -12,7 +12,7 @@ from typing import BinaryIO, Final
 from lexnext import Annotation, Block, CoreError, Document, Issue
 
 from .look import PLAIN, Look
-from .parse import Event, PageParser
+from .parse import Event, PageParser, has_markup
 
 type Source = str | Path | bytes | BinaryIO
 
@@ -27,10 +27,6 @@ _MESSAGES: Final = {
 _LOOKS: Final = ("bold", "italic", "underline", "double_underline", "strike")
 _CHARSET: Final = re.compile(rb"(?i)<meta[^>]{0,200}?charset\s{0,9}=\s{0,9}[\"']?([\w:.-]{1,40})")
 _WRAPPER: Final = re.compile(rb"\s{0,99}(?:-----BEGIN|<(?:SEC-DOCUMENT|DOCUMENT)>)")
-_MARKUP: Final = re.compile(
-    r"(?i)<(?:!doctype\s|(?:html|head|body|title|meta|p|div|br|hr|h[1-6]|font|span|pre|center"
-    r"|t[dr]|[uo]l|li|b|i|u|strike|del|ins|em|strong|script|style|a)(?:\s[^<>]*)?/?>)"
-)
 _EDGAR_TAG: Final = re.compile(r"(?i)</?(?:page|table|caption|s|c|fn|f\d+)>")
 _PARAGRAPH: Final = re.compile(r"\S[^\n]*(?:\n[^\S\n]*\S[^\n]*)*")
 _SPACE: Final = re.compile(r"[ \t\r\n\f\xa0]+")
@@ -75,7 +71,7 @@ def read_html(source: Source, *, encoding: str | None = None) -> Document:
         raise _too_large()
     codes: set[str] = set()
     text = _decode(_unwrapped(data), encoding, codes)
-    if not _MARKUP.search(text):
+    if not has_markup(text):
         return _plain(text, name, codes)
     parser = PageParser()
     parser.feed(text)

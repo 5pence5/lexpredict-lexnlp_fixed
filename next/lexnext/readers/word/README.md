@@ -29,6 +29,7 @@ Word does not store the number of an automatically numbered clause. The reader w
 | Footnotes, endnotes, headers, footers | Blocks `footnote`, `endnote`, `header`, `footer`, after the body |
 | Text boxes | Block `textbox`, after the paragraph that holds it |
 | Tracked changes | Annotations `revision.insert`, `revision.delete`, `revision.move_from`, `revision.move_to`, with author and date |
+| Tracked changes to visibility, strike or underline in a run | Annotation `revision.format`, with author and date |
 | Comments | Annotation `comment`, with author, date, `reply_to` and `resolved` |
 | Cross-references | Annotation `ref`, with the block it points to, and `stale` when it shows an old number |
 | Links, form fields, blanks to fill in | Annotations `link`, `control`, `placeholder` |
@@ -55,6 +56,8 @@ Changes that are not in the text are annotations of no length that hold their wo
 | `header`, `footer` | Words of a header or footer that has none left in this version |
 
 When a change moved a clause to another number, `label_before` on its block gives the old one.
+
+Changing how a word is printed can change the obligation. Suppose a reviewer hides “not” in “shall not pay”. With the old run properties saved in the file, `original` shows “shall not pay” and `final` shows “shall pay”. A `revision.format` annotation identifies the reviewer in both versions. In the final text it has length zero and holds the hidden word. `all` uses the final formatting and keeps the annotation. A manual strike leaves the words in the text in either view where they occur. `lexnext.inforce` removes the struck words.
 
 ### Two versions from one redline
 
@@ -100,7 +103,7 @@ The issue `word.unseen_text` means that some text in the body is white on white 
 
 - A header or footer that Word never prints, such as one for a first page that is not set apart, is not in the text. It is a `hidden` annotation with the attribute `part`.
 - A footnote that nothing calls is left out. So is a call to a note that is not in the file.
-- Changes to formatting and to pictures are not reported.
+- `revision.format` covers visibility, strike and underline changes saved on a run. Changes to a style definition, other formatting and pictures have no separate revision annotation.
 - `.doc` files are not read. Save them as `.docx`.
 - Pictures are not read. A file that is nearly all pictures gets the issue `word.pictures_only`.
 - Watermarks and the small reading aids above Japanese characters are left out.

@@ -87,6 +87,7 @@ Readers mark what a file says about its text with these. The README of each read
 | Annotation | What it marks | Reader |
 | --- | --- | --- |
 | `revision.insert`, `revision.delete`, `revision.move_from`, `revision.move_to` | Tracked changes | Word |
+| `revision.format` | A tracked change to a run's visibility, strike or underline | Word |
 | `comment`, `ref`, `link`, `control`, `placeholder`, `hidden` | Comments, cross-references, links, form fields, blanks and hidden text | Word |
 | `emphasis.bold`, `emphasis.italic`, `emphasis.underline` | How words are printed | Word, web page |
 | `emphasis.double_underline` | Words underlined twice. They get `emphasis.underline` as well | Word, web page |

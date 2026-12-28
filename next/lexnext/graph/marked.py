@@ -15,7 +15,7 @@ import difflib
 import re
 from bisect import bisect_left, bisect_right
 from collections import Counter
-from collections.abc import Iterable, Sequence
+from collections.abc import Iterable, Iterator, Sequence
 from dataclasses import dataclass, replace
 from itertools import accumulate, pairwise
 from typing import Final
@@ -75,11 +75,38 @@ def _merged(ranges: Iterable[Range]) -> list[Range]:
     return out
 
 
+def _origins(places: Iterable[Place], struck: Sequence[Range]) -> Iterator[Place]:
+    """Split a run wherever a deletion breaks its sequence of source offsets."""
+    ends = [end for _, end in struck]
+    for place in places:
+        n = bisect_right(ends, place.start)
+        if n == len(struck) or struck[n][0] >= place.end:
+            yield place
+            continue
+        attrs = dict(place.attributes)
+        offset = attrs.get("offset")
+        if not isinstance(offset, int):
+            yield place
+            continue
+        pos = place.start
+        while pos < place.end:
+            end = min(place.end, struck[n][0]) if n < len(struck) else place.end
+            if pos < end:
+                attrs["offset"] = offset + pos - place.start
+                yield replace(place, start=pos, end=end, attributes=tuple(attrs.items()))
+            if end == place.end:
+                break
+            pos = ends[n]
+            n += 1
+
+
 def without_struck(document: Document) -> tuple[Document, Marks]:
     """Return the document without the words that are struck out, and where the marks are."""
     of = {
         name: _merged(
-            (a.start, a.end) for a in document.annotations if a.kind == f"emphasis.{name}"
+            (a.start, a.end)
+            for a in document.annotations
+            if a.kind == f"emphasis.{name}" and a.start < a.end
         )
         for name in ("strike", "double_underline", "underline")
     }
@@ -105,7 +132,22 @@ def without_struck(document: Document) -> tuple[Document, Marks]:
         return document, marks
     edges = [0, *(x for pair in struck for x in pair), len(text)]
 
-    def shifted[T: (Annotation, Block, Place)](items: Iterable[T]) -> tuple[T, ...]:
+    def notes() -> Iterator[Annotation]:
+        for note in document.annotations:
+            if note.kind == "emphasis.strike":
+                continue
+            start, end = move(note.start), move(note.end)
+            words = note.text
+            # An existing point can hold a whole tracked deletion. Keep it, as
+            # well as the author and words of a revision covered by the strike.
+            if start == end and note.start < note.end:
+                if note.kind.startswith("revision."):
+                    words = words or text[note.start : note.end]
+                elif note.kind != "comment":
+                    continue
+            yield replace(note, start=start, end=end, text=words)
+
+    def shifted[T: (Block, Place)](items: Iterable[T]) -> tuple[T, ...]:
         found = (replace(x, start=move(x.start), end=move(x.end)) for x in items)
         return tuple(x for x in found if x.start < x.end)
 
@@ -116,8 +158,8 @@ def without_struck(document: Document) -> tuple[Document, Marks]:
             "".join(text[a:b] for a, b in zip(edges[::2], edges[1::2], strict=True)),
             document.source_id,
             blocks=tuple(b if b.parent in kept else replace(b, parent=None) for b in blocks),
-            annotations=shifted(a for a in document.annotations if a.kind != "emphasis.strike"),
-            origins=shifted(document.origins),
+            annotations=tuple(notes()),
+            origins=shifted(_origins(document.origins, struck)),
             issues=document.issues,
             metadata=document.metadata,
         ),

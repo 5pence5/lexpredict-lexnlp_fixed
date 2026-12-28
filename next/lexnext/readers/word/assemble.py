@@ -5,7 +5,7 @@
 from __future__ import annotations
 
 import re
-from bisect import bisect_left, insort
+from bisect import bisect_left
 from collections import Counter
 from dataclasses import dataclass, field, replace
 from itertools import groupby, pairwise
@@ -45,7 +45,9 @@ _CONTENTS_TITLE: Final = re.compile(
     r"sommaire|table des matières|[íi]ndice|sumário|sommario|spis treści|obsah|innehåll)\W*",
     re.IGNORECASE,
 )
-_PAGE: Final = re.compile(r"[^\W\d_].*(?:\s|\.{2,}|…)(?P<page>[0-9]{1,3})$", re.DOTALL)
+# A title needs at least one letter. Start the search for a page number
+# after the first one, instead of starting it again at every letter.
+_PAGE: Final = re.compile(r"[\W\d_]*+[^\W\d_].*(?:\s|\.\.|…)(?P<page>[0-9]{1,3})$", re.DOTALL)
 _LEADER: Final = re.compile(r"(?:\t|\.{3,}|…|\s{3,})\s*[0-9]{1,3}$")
 """What fills the line between a title and its page."""
 _CLOSING: Final = re.compile(
@@ -965,6 +967,7 @@ class Assembler:
                 self._change(change, self.position, self.position, "\n", part="paragraph")
         elif kind == "hidden" and isinstance(value, str):
             self.annotations.append(Annotation("hidden", self.position, self.position, value))
+            self._removed(value, mark.changes)
         elif kind == "note" and isinstance(value, tuple):
             self.calls.append(
                 NoteCall(
@@ -1076,7 +1079,8 @@ def _visible(line: Line) -> list[Text | Mark]:
     out: list[Text | Mark] = []
     for (kind, _), group in groupby(line.items, _unseen):
         if kind == "hidden":
-            out.append(Mark("hidden", "".join(i.text for i in group if isinstance(i, Text))))
+            hidden = [i for i in group if isinstance(i, Text)]
+            out.append(Mark("hidden", "".join(i.text for i in hidden), hidden[0].changes))
             continue
         if kind == "removed":
             texts = [i.value for i in group if isinstance(i, Mark) and isinstance(i.value, Text)]
@@ -1098,7 +1102,7 @@ def _visible(line: Line) -> list[Text | Mark]:
 def _unseen(item: Text | Mark) -> tuple[str, object]:
     """Group neighbours that become one annotation."""
     if isinstance(item, Text):
-        return ("hidden" if item.look.hidden else "", None)
+        return ("hidden", item.changes) if item.look.hidden else ("", None)
     if item.kind == "removed" and isinstance(item.value, Text):
         return ("removed", item.value.changes)
     return ("", None)
@@ -1238,6 +1242,8 @@ def _idle_levels(shown: list[Shown]) -> frozenset[int]:
 
 def _prove_loose_numbers(plans: list[Plan]) -> None:
     """Accept ``(c)Title`` or ``3 Title`` where the number before or after it is near."""
+    if not any(plan.loose is not None for plan in plans):
+        return
     found = [
         (at, plan, plan.entry.readings if plan.entry else plan.loose.readings if plan.loose else ())
         for at, plan in enumerate(plans)
@@ -1253,18 +1259,25 @@ def _prove_loose_numbers(plans: list[Plan]) -> None:
                 sure.setdefault(_count_of(reading, 0), []).append(at)
             if len(reading.value) == 2:
                 parents.setdefault(reading.value[:1], []).append(at)
+    # Numbers proved on this pass can help later ones. The most recent
+    # occurrence is always the closest, so the original lists stay sorted.
+    proved: dict[tuple[object, ...], int] = {}
     for at, plan, readings in found:
         if plan.entry is not None or plan.loose is None:
             continue
         for reading in readings:
             wanted = (_count_of(reading, -1), _count_of(reading, 1))
             places = parents.get(reading.value, []) if reading.shape.numeral == "decimal" else []
-            begins = any(at < place <= at + 3 for place in places)
+            begins = _between(places, at + 1, at + 3)
             proof = sure if plan.weak else seen
             reach = 10 * _NEAR if _is_strong(plan) else _NEAR
-            if begins or any(_is_near(proof.get(key, []), at, reach) for key in wanted):
+            if begins or any(
+                _between(proof.get(key, []), at - reach, at + reach)
+                or (key in proved and proved[key] >= at - reach)
+                for key in wanted
+            ):
                 _number_by_hand(plan, plan.loose)
-                insort(sure.setdefault(_count_of(reading, 0), []), at)
+                proved[_count_of(reading, 0)] = at
                 plan.heading = False
                 break
 
@@ -1276,7 +1289,7 @@ def _find_contents(plans: list[Plan]) -> None:
     titled = False
     since = 0
     for plan in [*(p for p in plans if p.text), None]:
-        found = _PAGE.search(plan.text) if plan and len(plan.text) < 160 else None
+        found = _PAGE.match(plan.text) if plan and len(plan.text) < 160 else None
         page = int(found["page"]) if found else 0
         if plan and found and not plan.contents and page >= (pages[-1] if pages else 1):
             lines.append(plan)
@@ -1346,9 +1359,9 @@ def _count_of(reading: Reading, step: int) -> tuple[object, ...]:
     return shape.numeral, shape.dress in {"()", ")"}, shape.rank, value
 
 
-def _is_near(places: list[int], at: int, reach: int) -> bool:
-    index = bisect_left(places, at - reach)
-    return index < len(places) and places[index] <= at + reach
+def _between(places: list[int], start: int, end: int) -> bool:
+    index = bisect_left(places, start)
+    return index < len(places) and places[index] <= end
 
 
 def _is_generated(plan: Plan) -> bool:
