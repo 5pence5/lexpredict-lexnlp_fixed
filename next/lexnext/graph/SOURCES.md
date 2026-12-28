@@ -1,5 +1,7 @@
 # Sources
 
+The appointment phrases, office titles and checks for changes of role in [appointments.py](appointments.py) were written for this project on 2026-12-27 and 2026-12-28 under the MIT licence. We tested them with [invented agreements](../../tests/graph/test_appointments.py) written here on 2026-12-28 under the same licence.
+
 The tests for fee headings, dates and prices incorporated by reference in `price_tables.py` were written here on 2026-12-27 under the MIT licence. We used invented schedules and the development split of the [linked contracts](../../dataset/README.md). See the [source manifest](../../dataset/sources.toml) and [reuse terms](../../dataset/LICENCES.md) for the text licences and CC BY 4.0 labels.
 
 The product names, defect descriptions and checks for repair terms and indemnities in `warranty_questions.py` were written for this project on 2026-12-27 under the MIT licence. We used original agreements and the development split of the graph questions.

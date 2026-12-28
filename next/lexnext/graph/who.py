@@ -10,7 +10,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass, replace
 from typing import Final
 
-from .agencies import AGENCY
+from .appointments import APPOINTMENT, NON_CONTRACTING
 from .facts import Clause, Facts, Norm, Party, Range, Term
 from .words import FAILURE
 
@@ -1016,11 +1016,11 @@ def _joint_labels(facts: Facts) -> dict[str, set[str]]:
 
 
 def _names_for(entries: tuple[Party, ...], text: str) -> tuple[dict[str, set[str]], set[str]]:
-    """Keep explicit agency names out of first-person references to the parties."""
+    """Keep agency names and office titles out of first-person aliases for the signers."""
     names: dict[str, set[str]] = {}
     as_given: set[str] = set()
     for party in entries:
-        pronouns = _pronouns(party, text) if party.rule != AGENCY else []
+        pronouns = _pronouns(party, text) if party.rule not in NON_CONTRACTING else []
         for name in (party.name, *party.aliases, *pronouns):
             if bare := _bare(name):
                 as_given.add(bare)
@@ -1069,8 +1069,9 @@ class Parties:
     def __init__(self, facts: Facts) -> None:
         self._text = facts.text
         self.entries = _introduced(facts)
-        # Agencies can be named duty holders without signing the contract.
-        self._contracting = tuple(p for p in self.entries if p.rule != AGENCY)
+        # Agencies and office holders can have duties without signing the contract.
+        self.appointments = {p.id: p.range for p in self.entries if p.rule == APPOINTMENT}
+        self._contracting = tuple(p for p in self.entries if p.rule not in NON_CONTRACTING)
         self.ids = tuple(p.id for p in self._contracting)
         names, as_given = _names_for(self.entries, facts.text)
         # A name that two parties share says nothing about which is meant.

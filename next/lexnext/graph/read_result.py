@@ -21,6 +21,7 @@ from typing import Any, Final, cast
 from lexnext import Extraction, ExtractionResult
 
 from .agencies import agencies
+from .appointments import with_appointment
 from .condition_times import trim_demands
 from .facts import (
     Amount,
@@ -482,6 +483,7 @@ class _Reader:
             deadlines=tuple(self.deadlines(norms, terms, uses, days)),
             amounts=tuple(self.amounts()),
         )
+        facts = with_appointment(facts)
         facts.check()
         return facts
 

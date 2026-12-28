@@ -405,6 +405,19 @@ def find(graph: ContractGraph, query: Query, *, confirm: Confirm | None = None) 
     return answer
 
 
+def _other_signatory(graph: ContractGraph, party: str) -> str | None:
+    """Keep a named office separate from the two sides of an agreement."""
+    # An agency can itself receive payments. Keep the former requirement
+    # that no such additional participant be named for this fallback.
+    sides = [p for p in graph.nodes("party") if not p.attrs.get("appointment")]
+    if len(sides) != 2 or any(p.attrs.get("contracting") is False for p in sides):
+        return None
+    first, second = sides
+    if party == first.id:
+        return second.id
+    return first.id if party == second.id else None
+
+
 def _check_beneficiary(graph: ContractGraph, answer: Answer, confirm: Confirm | None) -> Answer:
     """Keep the actor visible when the question can name a recipient instead."""
     query = answer.query
@@ -414,15 +427,19 @@ def _check_beneficiary(graph: ContractGraph, answer: Answer, confirm: Confirm | 
         broad = replace(query, party=None, recipient_fallback=None, prefer_dated=False)
         wider = find(graph, broad, confirm=confirm)
         other = (
-            query.recipient_fallback == "two_party" and sum(1 for _ in graph.nodes("party")) == 2
+            _other_signatory(graph, query.party)
+            if query.recipient_fallback == "two_party"
+            else None
         )
         owed = []
         for match in wider.matches:
+            if query.action_verb or not match.who:
+                continue
             recipients = {e.target for e in graph.out(match.duty, "owed_to")}
-            if (
-                not query.action_verb
-                and match.who
-                and (query.party in recipients or (not recipients and other))
+            if query.party in recipients or (
+                not recipients
+                and other
+                and {e.target for e in graph.out(match.duty, "bound")} == {other}
             ):
                 owed.append(match)
         name = graph.node(query.party).label
@@ -1074,7 +1091,8 @@ def _invoice_remedy(graph: ContractGraph, duty: Node, query: Query) -> bool:
         or graph.out(duty.id, "owed_to")
         or not _BARE_INVOICE.search(duty.label)
         or {e.target for e in graph.out(duty.id, "bound")} != {query.party}
-        or sum(1 for _ in graph.nodes("party")) != 2
+        or not query.payee
+        or _other_signatory(graph, query.party) != query.payee
     ):
         return False
     return any(
@@ -3747,6 +3765,9 @@ def _party_names(graph: ContractGraph) -> _PartyNames:
             for n in range(1, len(words) + 1)
             if n > 1 or words[0].lower().strip(" ,.") not in STOP
         ]
+        if party.attrs.get("appointment"):
+            # “Project” alone does not identify the Project Manager.
+            starts = starts[-1:]
         for name in (*starts, *party.attrs.get("aliases", ())):
             key = re.sub(r"^the\s+", "", name.lower().strip(" ,."))
             seen.setdefault(key, set()).add(party.id)

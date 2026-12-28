@@ -42,7 +42,6 @@ from . import (
     transfer_events,
     unmet,
 )
-from .agencies import AGENCY
 from .any_breach import (
     MAY_BREACH,
     OTHER_PARTY,
@@ -56,6 +55,7 @@ from .any_breach import (
     relative_actor,
     sentences,
 )
+from .appointments import NON_CONTRACTING
 from .condition_times import interruptions, named_period, on_demand
 from .facts import (
     Amount,
@@ -467,8 +467,10 @@ class _Builder:
             self.node(clause, "clause", clause.label, skip=("label", "parent"))
         for party in self.parties.entries:
             self.node(party, "party", party.name, skip=("mentions", "name"))
-            if party.rule == AGENCY:
+            if party.rule in NON_CONTRACTING:
                 self.g.mark(party.id, contracting=False)
+            if party.id in self.parties.appointments:
+                self.g.mark(party.id, appointment=True)
         for term in f.terms:
             self.node(term, "term", term.term, skip=("uses", "term"))
         for deadline in f.deadlines:
@@ -575,6 +577,8 @@ class _Builder:
 
     def bound(self, duty: _Duty, party: str, who: Who) -> None:
         evidence = who.evidence or ((duty.norm.bearer,) if duty.norm.bearer else ())
+        if appointment := self.parties.appointments.get(party):
+            evidence = (*evidence, appointment)
         attrs: dict[str, object] = {"any_party": True} if who.generic else {}
         if who.role:
             attrs["role"] = who.role
