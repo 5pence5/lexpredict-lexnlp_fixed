@@ -433,7 +433,7 @@ def creditor(said: str, recipients: Recipients, start: int, *, failed: bool = Fa
     # the surety might pay an agent if the customer fails to pay the lender.
     if failed and not (
         any(m.start() <= pay.start() < m.end() for m in UNPAID.finditer(said))
-        or breach_topics.missed_at(said, pay.start())
+        or breach_topics.missed_position(said) == pay.start()
     ):
         return None
     known, local = recipients.names_at(said, start)

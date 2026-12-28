@@ -15,13 +15,13 @@ from .helpers import at, clause, norm, party
 from .test_duty_terms import saved
 
 
-def invoices(action, *, tagged=True, raw=False, failure="fails to"):
+def invoices(action, *, tagged=True, raw=False, failure="fails to", missed=None):
     header = (
         'This Agreement is between Hale Limited (the "Buyer"), '
         'Juniper Limited (the "Seller") and Arden Limited (the "Broker").\n\n1. INVOICES\n'
     )
     first, second = action.format("Juniper"), action.format("Arden")
-    event = f"If Hale {failure} {second}"
+    event = f"If Hale {failure} {(missed or action).format('Arden')}"
     one, two = (f"Hale shall {act} within 7 days." for act in (first, second))
     third = f"{event}, Juniper may suspend access."
     text = f"{header}1.1 {one}\n1.2 {two}\n1.3 {third}\n"
@@ -158,3 +158,31 @@ def test_a_later_payment_is_not_the_act_that_was_omitted():
         late_payments.creditor("fails to ask Hale to pay Arden Limited", recipients, 0, failed=True)
         is None
     )
+
+
+@pytest.mark.parametrize(
+    ("action", "missed"),
+    [
+        ("send the invoice to {}", "sent the invoice to {}"),
+        ("send {} the invoice", "sent {} the invoice"),
+        ("submit the invoice to {}", "submitted the invoice to {}"),
+        ("deliver the invoice to {}", "delivered the invoice to {}"),
+        ("issue {} the invoice", "issued {} the invoice"),
+        ("share the invoice with {}", "shared the invoice with {}"),
+    ],
+)
+def test_a_past_omission_identifies_the_same_recipient(action, missed):
+    facts = invoices(action, failure="has not", missed=missed)
+    graph = saved(facts)
+    assert not describe(graph, "one").consequences
+    assert [c.duty for c in describe(graph, "two").consequences] == ["stop"]
+
+
+def test_only_the_omitted_transfer_identifies_a_recipient():
+    facts = invoices(
+        "send the invoice to {}",
+        failure="must send the invoice to Juniper but fails to",
+    )
+    graph = saved(facts)
+    assert not describe(graph, "one").consequences
+    assert [c.duty for c in describe(graph, "two").consequences] == ["stop"]

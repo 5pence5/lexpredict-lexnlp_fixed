@@ -7,7 +7,7 @@ import re
 from dataclasses import dataclass
 from typing import Final
 
-from .breach_topics import missed_report
+from .breach_topics import handles_invoice, missed_report
 from .facts import Norm, Range
 from .who import Parties, Who
 from .words import content
@@ -48,13 +48,20 @@ _PASSIVE: Final = re.compile(
     re.I,
 )
 _UNPROVEN: Final = re.compile(r"\b(?:possible|alleged|suspected|potential)\b", re.I)
+# A new condition or joined predicate may concern the reporter's own default.
+_REPORT_NAME: Final = r"(?!(?:if|when|unless|and|or|but|then|that|because)\b)[\w-]+"
+_REPORTED_PARTY: Final = rf"{_REPORT_NAME}(?:\s+{_REPORT_NAME}){{0,4}}?"
+_OPEN_QUOTE: Final = r"[\"'\u2018\u201c]"
 _REPORTS_INVOICE: Final = re.compile(
-    rf"\b(?:reports?|states?|claims?|alleges?|confirms?|(?:informs?|notif(?:y|ies))\s+{_NAME})"
-    rf"\s+that\s+{_NAME}\s+"
-    r"(?P<miss>(?:(?:has|have|had)\s+)?fail(?:s|ed)?\s+to"
+    r"\b(?:report(?:s|ed)?|state[sd]?|claim(?:s|ed)?|allege[sd]?|confirm(?:s|ed)?"
+    rf"|(?:inform(?:s|ed)?|notif(?:y|ies|ied))\s+{_REPORTED_PARTY})"
+    # Without "that" or quotation marks, require what looks like a name.
+    # "Reports from Hale fail to record the invoice" concerns the reports.
+    rf"(?:\s+that\s+{_OPEN_QUOTE}?|(?:\s+|\s*[,:]\s*){_OPEN_QUOTE}|"
+    rf"\s+(?=(?:the\s+)?(?-i:[A-Z]))){_REPORTED_PARTY}\s+"
+    r"(?P<miss>(?:(?:has|have|had)\s+)?(?:fail(?:s|ed)?|refus(?:es?|ed)|neglect(?:s|ed)?)\s+to"
     r"|(?:does|do|did|has|have|had)\s+not)\s+"
-    r"(?:(?:promptly|timely|fully)\s+)?(?:pay|paid|approve[ds]?|issu(?:e[ds]?|ing)|"
-    r"send|sent|submit(?:ted)?|review(?:ed)?|check(?:ed)?|dispute[ds]?)\b"
+    r"(?:(?:promptly|timely|fully|yet)\s+)?(?P<verb>[a-z]+)\b"
     r"(?=[^.;:,]{0,90}\binvoices?\b)",
     re.I,
 )
@@ -88,8 +95,16 @@ _LIMIT: Final = re.compile(
 def reported_invoice(text: str, passage: Range, failure: Range) -> bool:
     """Separate a report about an alleged default from a failure to report."""
     for report in _REPORTS_INVOICE.finditer(text, *passage):
-        if report.start("miss") < failure[1] and failure[0] < report.end("miss"):
-            return not missed_report(text, report.start(), report.end())
+        if (
+            report.start("miss") < failure[1]
+            and failure[0] < report.end("miss")
+            and handles_invoice(report["verb"])
+        ):
+            # "Fails to report that Pike failed to pay" can breach
+            # the reporting duty, not the payment duty inside its object.
+            return failure[0] >= report.start() or not missed_report(
+                text, report.start(), report.end()
+            )
     return False
 
 

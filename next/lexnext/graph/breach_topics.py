@@ -81,25 +81,46 @@ _INVOICE: Final = re.compile(
 _OPERATIONS: Final = {
     word: group
     for group in (
-        "send mail transmit forward deliver",
-        "submit present",
-        "issue raise",
-        "approve authorise authorize",
-        "review check verify examine",
-        "accept",
-        "dispute contest challenge",
-        "refuse reject",
-        "return",
-        "record log",
-        "file",
-        "retain keep archive",
-        "alter amend change modify",
-        "process",
-        "correct",
+        "send sent mail mailed transmit transmitted forward forwarded deliver delivered",
+        "submit submitted present presented",
+        "issue issued raise raised",
+        "approve approved authorise authorised authorize authorized",
+        "review reviewed check checked verify verified examine examined",
+        "accept accepted",
+        "dispute disputed contest contested challenge challenged",
+        "refuse refused reject rejected",
+        "return returned",
+        "record recorded log logged",
+        "file filed",
+        "retain retained keep kept archive archived",
+        "alter altered amend amended change changed modify modified",
+        "process processed",
+        "correct corrected",
     )
     for word in group.split()
 }
-_PAY: Final = frozenset({"pay", "settle", "discharge", "remit", "repay", "reimburse"})
+_PAY: Final = frozenset(
+    [
+        "pay",
+        "paid",
+        "settle",
+        "settled",
+        "discharge",
+        "discharged",
+        "remit",
+        "remitted",
+        "repay",
+        "repaid",
+        "reimburse",
+        "reimbursed",
+    ]
+)
+
+
+def handles_invoice(verb: str) -> bool:
+    """Read the same actions in a reported default as in a direct omission."""
+    word = verb.lower()
+    return word in _OPERATIONS or word in _PAY
 
 
 def invoice_operation(failure: str) -> str:
@@ -135,10 +156,10 @@ def without_description(said: str) -> str:
     return _DESCRIBES.sub(r"\1      ", said)
 
 
-def missed_at(failure: str, position: int) -> bool:
-    """Check the omitted verb itself, allowing forms such as "fails to promptly pay"."""
+def missed_position(failure: str) -> int | None:
+    """Locate the omitted verb itself, allowing forms such as "fails to promptly pay"."""
     missed = _MISSED.search(failure)
-    return bool(missed and missed.start(1) == position)
+    return missed.start(1) if missed else None
 
 
 def missed_act(failure: str) -> str:

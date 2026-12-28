@@ -7,14 +7,35 @@ import re
 from functools import cached_property
 from typing import Final, NamedTuple
 
+from . import breach_topics
 from .facts import Norm
 from .who import Parties
 from .words import STOP, stem
 
-_VERBS: Final = (
-    r"share|disclose|deliver|return|provide|submit|send|grant|assign|transfer|"
-    r"issue|supply|give|forward|furnish|ship|mail|convey|release|post"
-)
+_PAST: Final = {
+    "shared": "share",
+    "disclosed": "disclose",
+    "delivered": "deliver",
+    "returned": "return",
+    "provided": "provide",
+    "submitted": "submit",
+    "sent": "send",
+    "granted": "grant",
+    "assigned": "assign",
+    "transferred": "transfer",
+    "issued": "issue",
+    "supplied": "supply",
+    "given": "give",
+    "forwarded": "forward",
+    "furnished": "furnish",
+    "shipped": "ship",
+    "mailed": "mail",
+    "conveyed": "convey",
+    "released": "release",
+    "posted": "post",
+}
+_VERBS: Final = "|".join(_PAST.values())
+_MISSED_TRANSFER: Final = re.compile(rf"({_VERBS}|{'|'.join(_PAST)})\s+", re.I)
 _VERB: Final = re.compile(rf"\b({_VERBS})\s+", re.I)
 _SUBJECT: Final = re.compile(
     rf"(?:{_VERBS}|do|does|did|will|must|may|shall|can|cannot|never|has|have|had|"
@@ -101,7 +122,8 @@ def read(text: str, known: str, *, command: bool = False) -> Recipient | None:
 
 
 def _destination(text: str, verb: re.Match[str], known: str) -> Recipient | None:
-    act = verb[1].lower()
+    form = verb[1].lower()
+    act = _PAST.get(form, form)
     obj = _OBJECT.match(text, verb.end())
     prep = "with" if act == "share" else "to"
     indirect = bool(obj and obj["prep"].lower() == prep)
@@ -201,11 +223,16 @@ class Recipients:
 
     def missed(self, text: str, verb: str, start: int) -> str | None:
         """Require the transfer itself to be the act that was omitted."""
-        if not verb or not _VERB.search(text):
+        if (
+            not verb
+            or (pos := breach_topics.missed_position(text)) is None
+            or not (act := _MISSED_TRANSFER.match(text, pos))
+            or stem(act[1]) != verb
+        ):
             return None
         known, local = self.names_at(text, start)
-        found = read(text, known)
-        if not found or not found.name or stem(found.verb) != verb:
+        found = _destination(text, act, known)
+        if not found or not found.name:
             return None
         return self.parties.lookup(found.name) or local.get(found.name)
 
