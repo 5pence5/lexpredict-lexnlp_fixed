@@ -26,6 +26,7 @@ from lexnext import (
 from lexnext.compare import Comparison, compare
 from lexnext.compare.__main__ import main
 from lexnext.compare.report import to_html, to_markdown
+from tests.clock import check_growth
 
 HEAD = 'This Agreement is made between Acme Limited ("Supplier") and Beta Limited ("Customer").\n\n'
 OLD = (
@@ -781,3 +782,27 @@ def test_a_report_shows_the_words_of_a_contract_and_never_runs_them() -> None:
     report = to_markdown(compare(old, new))
     assert "<" not in report
     assert not re.search(r"(?<!\\)\]\(", report)  # "\\](" makes no link
+
+
+def _other_in_every_clause(count: int) -> tuple[str, str]:
+    old = "\n\n".join(
+        f"{n}. The Supplier shall deliver item{n} and part{7 * n} to site{3 * n} "
+        f"within {n % 30 + 1} days of order{5 * n}."
+        for n in range(1, count + 1)
+    )
+    return old, old.replace("days", "weeks")
+
+
+def test_time_grows_with_the_number_of_clauses() -> None:
+    # Two steps, so that a cost that gets out of hand shows before the longest contract.
+    # From about 130 to 510 clauses a comparison takes far longer than for 540.
+    for count, times in ((540, 6), (2160, 4)):
+        result = check_growth(
+            lambda pair: compare(*pair),
+            _other_in_every_clause,
+            count,
+            "clauses that all changed",
+            times=times,
+            first=count,
+        )
+        assert len(result.substantive) == count

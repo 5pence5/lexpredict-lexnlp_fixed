@@ -4,10 +4,11 @@
 from __future__ import annotations
 
 from collections.abc import Callable
+from functools import cache
 
 import pytest
 
-from lexnext import Extractor, Registry, extract
+from lexnext import ExtractionResult, Extractor, Registry, extract
 from lexnext.packs.eu import find_identifiers, find_references, languages
 from lexnext.packs.eu.plugin import (
     Amounts,
@@ -17,7 +18,8 @@ from lexnext.packs.eu.plugin import (
     References,
     register,
 )
-from lexnext.testing import check_extractor
+from lexnext.testing import _HOSTILE, check_extractor, engine_for
+from tests.clock import check_growth
 
 SAMPLES = {
     "de": "Nach § 280 Abs. 1 BGB und Art. 6 DSGVO (BGH, Urteil vom 12. März 2019 – VI ZR 123/18) "
@@ -106,3 +108,36 @@ def test_registering_adds_every_language() -> None:
     registry = Registry()
     register(registry)
     assert {f"eu.references.{code}" for code in languages()} <= set(registry.extractors)
+
+
+@cache
+def _alone(code: str, make: Callable[[], Extractor]) -> Callable[[str], ExtractionResult]:
+    """Run one extractor on any text. Its triggers would keep it away from hostile ones."""
+    extractor = make()
+    engine = engine_for(extractor, _register_values, triggers=False)
+    only = [extractor.spec.id]
+    return lambda text: engine.extract(text, locale=code, extractors=only)
+
+
+@pytest.mark.parametrize(("code", "make"), CASES)
+def test_time_grows_with_the_length_of_the_contract(
+    code: str, make: Callable[[], Extractor]
+) -> None:
+    check_growth(
+        _alone(code, make), lambda copies: f"{SAMPLES[code]}\n" * copies, 50, "samples", first=1
+    )
+
+
+@pytest.mark.parametrize("name", _HOSTILE)
+@pytest.mark.parametrize(("code", "make"), CASES)
+def test_repeated_characters_do_not_make_it_slow(
+    code: str, make: Callable[[], Extractor], name: str
+) -> None:
+    unit = _HOSTILE[name]
+    check_growth(
+        _alone(code, make),
+        lambda size: "x " + unit * (size // len(unit) + 1) + " x",
+        5000,
+        name,
+        least=0.0002,
+    )

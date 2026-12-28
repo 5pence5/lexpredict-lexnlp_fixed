@@ -12,6 +12,7 @@ from lexnext import extract as core_extract
 from lexnext.extractors.obligations import Norm, extract
 from lexnext.extractors.obligations.plugin import NormValue, ObligationExtractor, register
 from lexnext.testing import check_extractor, check_hostile, check_scaling
+from tests.clock import check_growth
 
 SAMPLES = [
     "The Supplier shall deliver the Goods to the Buyer within 30 days after receipt of the Order.",
@@ -904,3 +905,18 @@ def test_nothing_after_the_trigger_leaves_no_empty_part(text: str, action: str) 
 def test_public_bodies_and_groups_can_hold_a_duty(who):
     norms = extract(f"The {who} shall build the road.").norms
     assert [(n.kind, n.bearer.text) for n in norms] == [("obligation", f"The {who}")]
+
+
+@pytest.mark.parametrize("unit", ["is entitled to ", "shall: ", "(a) shall ", "it shall pay, "])
+def test_time_grows_with_the_length_of_an_endless_sentence(unit: str) -> None:
+    # It looks back over some thousand characters. The cost still grows a little faster than the
+    # length at this size: three times the text takes up to four times as long.
+    check_growth(
+        extract,
+        lambda size: unit * (size // len(unit) + 1),
+        18_000,
+        repr(unit),
+        times=3,
+        limit=1.8,
+        first=500,
+    )

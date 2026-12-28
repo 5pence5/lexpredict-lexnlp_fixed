@@ -16,7 +16,7 @@ from lexnext.graph.amend_read import (
     read_amendment,
     read_amendments,
 )
-from tests.clock import least_seconds
+from tests.clock import check_growth, least_seconds
 
 from . import score_amendments
 
@@ -883,3 +883,43 @@ def test_two_sections_that_each_name_the_contract_both_go():
     )
     items = read_amendment(US.format(words)).instructions
     assert [(i.op, i.target) for i in items] == [("delete_clause", "7"), ("delete_clause", "8")]
+
+
+def _replacements(count: int) -> str:
+    return "".join(
+        f'{n}. Section {n}.1 is deleted and replaced with the following:\n\n"{n}.1 Pay."\n\n'
+        for n in (1 + k % 90 for k in range(count))
+    )
+
+
+@pytest.mark.parametrize(
+    "piece",
+    ["“ ", "'a ", "Section 5, ", "is hereby amended ", "(a) ", " ", "\n", "replacements"],
+)
+def test_time_grows_with_the_length_of_an_amendment(piece: str) -> None:
+    def text(size: int) -> str:
+        if piece == "replacements":
+            return _replacements(size // 78 + 1)
+        return piece * (size // len(piece) + 1)
+
+    check_growth(read_amendment, text, 40_000, repr(piece))
+
+
+@pytest.mark.parametrize(
+    "unit",
+    [
+        "Amendment to Agreement\n",
+        '1. Clause 2.1 is replaced with the following: "Pay the Fee."\n\n',
+        "clause 2.1 is deleted and ",
+        '"a" is replaced with "b" and ',
+    ],
+)
+def test_time_grows_with_the_length_of_several_amendments(unit: str) -> None:
+    # Between 3000 and 5000 characters the cost takes a step, so the shorter text is past that.
+    check_growth(
+        read_amendments,
+        lambda size: UK.format(unit * (size // len(unit) + 1)),
+        30_000,
+        repr(unit),
+        times=6,
+    )

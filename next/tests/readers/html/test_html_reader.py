@@ -12,6 +12,7 @@ import pytest
 from lexnext import Document
 from lexnext.files import open_document
 from lexnext.readers.html import HtmlReadError, read_html, reader
+from tests.clock import check_growth
 
 
 def read(page: str) -> Document:
@@ -199,3 +200,17 @@ def test_a_table_beside_other_text_keeps_its_rows() -> None:
     document = read(f"<table><tr><td>{table}</td><td>Beside it</td></tr></table>")
     assert document.text == "Rate\t5%\nFee\t2%\n\nBeside it"
     assert len(document.blocks_of("table.row")) == 2
+
+
+@pytest.mark.parametrize(
+    "piece",
+    [
+        *("<", "<!--", "<a ", '<a b="', "&", "&#", "</", "<![CDATA[", "<b>", "<p>", "<table>"),
+        *("<td>", "<ol><li>", "</p>", "<b><p>", "<i><b></i>", "<table><tr><td>", "<script>"),
+        *("<?", "<!DOCTYPE ", '<div style="a:b;', " ", "\u00a0", "\n", "<span><u>x</span>"),
+        *("<u>a<s>b</u>c</s>", "<meta charset=x>"),
+    ],
+)
+def test_time_grows_with_the_length_of_the_page(piece: str) -> None:
+    raw = piece.encode()
+    check_growth(read_html, lambda size: raw * (size // len(raw) + 1), 200_000, repr(piece))

@@ -20,7 +20,7 @@ from lexnext.calibration import (
 )
 
 from .test_review import engine
-from .worlds import claims, sigmoid
+from .worlds import claims, observations, sigmoid
 
 READER = "reader-1"
 
@@ -155,3 +155,42 @@ def test_unseen_types_are_rated_with_the_second_opinion_too() -> None:
         wrong = [c.confidence for c in kept_out.claims if not c.item.correct]
         right = [c.confidence for c in kept_out.claims if c.item.correct]
         assert max(wrong) < min(right)
+
+
+def test_the_error_limit_holds_and_the_second_reader_helps() -> None:
+    """Three worlds of 160 contracts to learn from and 200 new ones, with 6 claims in each."""
+    shares, stated, gains = [], [], []
+    for seed in range(3):
+        rng = random.Random(seed)
+        items = [replace(o, opinion=read(rng, o, 1.0)) for o in observations(rng, units=360)]
+        learn, fresh = items[: 160 * 6], items[160 * 6 :]
+        assert not {o.unit for o in learn} & {o.unit for o in fresh}
+        accepted = _accepted(learn, fresh)
+        alone = _accepted(_unread(learn), _unread(fresh))
+        # Unless told otherwise, a claim may be no more than twice as doubtful as the limit.
+        assert min(c.confidence for c in accepted) >= 0.7
+        right = sum(bool(c.item.correct) for c in accepted)
+        shares.append(1 - right / len(accepted))
+        stated.append(1 - sum(c.confidence for c in accepted) / len(accepted))
+        gains.append(right - sum(bool(c.item.correct) for c in alone))
+    # The promise may fail in one world of ten.
+    assert sum(share > 0.15 for share in shares) <= 1, f"wrong among the accepted: {shares}"
+    # About 600 of the 1200 new claims are right and sure enough. Alone, hardly any are.
+    assert min(gains) > 300, f"right claims accepted thanks to the second reader: {gains}"
+    # The confidence behind the decisions is honest too, which shows faults that a limit hides.
+    assert abs(sum(shares) - sum(stated)) < 0.09, f"wrong: {shares}, but expected: {stated}"
+
+
+def _unread(items: list[Observation]) -> list[Observation]:
+    return [replace(o, opinion=None) for o in items]
+
+
+def _accepted(learn: list[Observation], fresh: list[Observation]) -> list[Claim]:
+    reviewer = build_reviewer(learn, dataset="", date="", error=0.15)
+    claims = reviewer.model.claims(fresh)
+    if learn[0].opinion is None:
+        assert reviewer.second is None
+    else:
+        assert reviewer.second is not None
+        claims = reviewer.second.apply(claims)
+    return [c for c in claims if reviewer.policy.accepts(c)]

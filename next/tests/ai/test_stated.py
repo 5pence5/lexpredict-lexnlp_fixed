@@ -18,6 +18,7 @@ from lexnext.ai.stated import (
     readings_percent,
     stated,
 )
+from tests.clock import check_growth
 
 D = Decimal
 READERS: list[Callable[[str], frozenset[object]]] = [
@@ -732,3 +733,33 @@ def test_written_dates_have_one_reading(day: datetime.date) -> None:
     if 1800 <= day.year < 2200:
         assert readings_date(f"{day.day} {day:%B} {day.year}") == expected
         assert readings_date(f"{day:%B} {day.day}, {day.year}") == expected
+
+
+def _again(piece: str, start: str = "", end: str = "") -> Callable[[int], str]:
+    return lambda count: start + piece * count + end
+
+
+LONG_TEXTS: dict[str, Callable[[int], str]] = {
+    **{
+        piece: _again(piece)
+        for piece in (
+            *("1", "one hundred and ", "one thousand and ", "million ", "thirty ", "half ", ","),
+            *("1.2.", "5-", "1/", "(", "five (5) ", "USD ", "$", "a ", "1 March ", "a"),
+        )
+    },
+    "thirty, blanks, days": _again(" ", "thirty", "days"),
+    "one point two two": _again("two ", "one point "),
+    "1,000,000": _again(",000", "1"),
+    "1 000 000": _again(" 000", "1"),
+    "5 or 5 or 6 days": _again("5 or ", end="6 days"),
+    "1, 2, 2 and 3 days": _again(", 2", "1", " and 3 days"),
+    "0, 1, 2 and 30000 days": lambda count: ", ".join(map(str, range(count))) + " and 30000 days",
+}
+
+
+@pytest.mark.parametrize("text", LONG_TEXTS)
+@pytest.mark.parametrize("reader", READERS)
+def test_time_grows_with_the_length_of_the_quote(
+    reader: Callable[[str], frozenset[object]], text: str
+) -> None:
+    check_growth(reader, LONG_TEXTS[text], 8000, f"{reader.__name__} on {text!r}")
