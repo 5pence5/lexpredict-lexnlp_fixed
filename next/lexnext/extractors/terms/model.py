@@ -142,8 +142,19 @@ class Finding:
     likely: bool = False  # well supported by the text; the rest are only possible
 
 
+type _Record = Clause | Definition | Use | Reference | Finding | Import
+
+
+class _Lookups:
+    """Keep lazy indexes out of the result fields, comparisons and saved data."""
+
+    __slots__ = ("_by_id", "_by_term")
+    _by_id: dict[str, _Record]
+    _by_term: dict[str, tuple[Use, ...]]
+
+
 @dataclass(frozen=True, slots=True, kw_only=True)
-class Analysis:
+class Analysis(_Lookups):
     """Everything found in one document."""
 
     text: str = field(repr=False)
@@ -154,19 +165,22 @@ class Analysis:
     findings: tuple[Finding, ...] = ()
     imports: tuple[Import, ...] = ()
 
-    def get(self, id_: str) -> Clause | Definition | Use | Reference | Finding:
+    def get(self, id_: str) -> _Record:
         """Return the record with this id, or raise ``KeyError``."""
-        for item in self:
-            if item.id == id_:
-                return item
-        raise KeyError(id_)
+        if not hasattr(self, "_by_id"):
+            records: dict[str, _Record] = {}
+            for item in self:
+                records.setdefault(item.id, item)
+            object.__setattr__(self, "_by_id", records)
+        return self._by_id[id_]
 
-    def __iter__(self) -> Iterator[Clause | Definition | Use | Reference | Finding]:
+    def __iter__(self) -> Iterator[_Record]:
         yield from self.clauses
         yield from self.definitions
         yield from self.uses
         yield from self.references
         yield from self.findings
+        yield from self.imports
 
     @property
     def likely_findings(self) -> tuple[Finding, ...]:
@@ -175,12 +189,19 @@ class Analysis:
 
     def uses_of(self, term: str) -> tuple[Use, ...]:
         """Every use linked to any definition of ``term``."""
-        ids = {d.id for d in self.definitions if d.term == term}
-        return tuple(u for u in self.uses if u.definition in ids)
+        if not hasattr(self, "_by_term"):
+            names = {d.id: d.term for d in self.definitions}
+            groups: dict[str, list[Use]] = {}
+            for use in self.uses:
+                name = names.get(use.definition)
+                if name is not None:
+                    groups.setdefault(name, []).append(use)
+            object.__setattr__(self, "_by_term", {k: tuple(v) for k, v in groups.items()})
+        return self._by_term.get(term, ())
 
     def to_dict(self) -> dict[str, Any]:
         """Plain data ready for JSON. The document text is not included."""
-        names = ("clauses", "definitions", "uses", "references", "findings")
+        names = ("clauses", "definitions", "uses", "references", "findings", "imports")
         return {
             "schema": "terms/1",
             "offset_unit": "codepoint",

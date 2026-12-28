@@ -5,10 +5,11 @@
 from __future__ import annotations
 
 import re
-from bisect import bisect_right
+from bisect import bisect_left, bisect_right
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass, replace
 from itertools import zip_longest
+from operator import attrgetter
 
 from .labels import letters, number
 from .mentions import ATTACHMENTS, Item, Mention, find_mentions, split_label
@@ -214,7 +215,8 @@ class Resolver:
     def __init__(self, outline: Outline) -> None:
         self.outline = outline
         self.amends = _amends(outline.text)
-        # What a number means to one clause does not change from line to line.
+        # Share untitled lookups in one clause. A title can distinguish two clauses
+        # with the same number, even in consecutive citations in the same sentence.
         self.known: dict[tuple[str, str, str | None, bool], Resolution] = {}
         # Numbers that a PDF tore off their text say where nothing is.
         self.hollow = _hollow(outline.clauses)
@@ -337,8 +339,12 @@ class Resolver:
                 found = [c for c in found if box in self.outline.chain(c)]
             if found:
                 if len(found) > 1:
-                    found = self._titled(found, title) or self._full(found)
+                    found = self._full(self._titled(found, title) or found)
+                if len(found) > 1 and marks:
+                    found = self._with_item(found, marks, title) or found
                 pick, sure = self._choose(found, keyword, at)
+                if not pick:
+                    return Resolution("ambiguous", [], 0.5)
                 result = self._descend(pick, marks)
                 if result.status == "resolved" and result.clauses[0].id in self.hollow:
                     result.status = "partial"
@@ -382,16 +388,46 @@ class Resolver:
         return None
 
     def _titled(self, found: list[Clause], title: str) -> list[Clause]:
+        if not title:
+            return []
+        # "Delivery Terms" and "Payment Terms" both share a word with the citation.
+        # Prefer the words printed in full, before trying a shortened title.
+        key = _key(title)
+        words = {c.id: self.outline.text[slice(*c.heading)] for c in found if c.heading}
+        exact = [c for c in found if c.id in words and _key(words[c.id]) == key]
+        if exact:
+            return exact
         want = _words(title)
-        text = self.outline.text
-        return [c for c in found if want and c.heading and want & _words(text[slice(*c.heading)])]
+        shorter = []
+        for clause in found:
+            printed = _words(words.get(clause.id, ""))
+            if want and printed and (want <= printed or printed <= want):
+                shorter.append(clause)
+        return shorter
+
+    def _with_item(self, found: list[Clause], marks: Sequence[str], title: str) -> list[Clause]:
+        """Prefer a clause that contains the cited item, including its own title."""
+        choices = [
+            (base, result.clauses[0])
+            for base in found
+            if (result := self._descend([base], marks)).status == "resolved"
+        ]
+        named = {c.id for c in self._titled([item for _, item in choices], title)}
+        return [base for base, item in choices if not named or item.id in named]
 
     def _full(self, found: list[Clause]) -> list[Clause]:
         """Leave out the lines of a list of titles when a clause with that number has a text."""
         kids = self.outline.children
         full = [c for c in found if kids.get(c.id) or c.end - c.start > 200]
-        rest = [c for c in found if c not in full]
-        alike = {c.kind for c in full} == {c.kind for c in rest} and all(c.heading for c in rest)
+        ids = {c.id for c in full}
+        rest = [c for c in found if c.id not in ids]
+        # A short clause may still have operative words below its heading.
+        alike = {c.kind for c in full} == {c.kind for c in rest} and all(
+            c.heading
+            and self.outline.text
+            and not re.search(r"[^\W\d_]", self.outline.text[c.heading[1] : c.end])
+            for c in rest
+        )
         return full if alike else found
 
     def _choose(self, found: list[Clause], keyword: str, at: int) -> tuple[list[Clause], bool]:
@@ -428,6 +464,10 @@ class Resolver:
             sure = best > next_ or len(self.outline.chain(scored[0])) < len(
                 self.outline.chain(scored[1])
             )
+            if not sure and scored[0].parent == scored[1].parent:
+                # Length alone cannot identify which of two same-numbered siblings
+                # the drafter meant. Avoid linking duties to an arbitrary clause.
+                return [], False
             return [scored[0]], sure
         return found, True
 
@@ -575,6 +615,7 @@ def _resolve(resolver: Resolver, mention: Mention, item: Item, at: int) -> Resol
     outline = resolver.outline
     here = outline.at(at)
     box = outline.container(here)
+    title = outline.text[slice(*item.title)] if item.title else ""
     if mention.keyword in ATTACHMENTS:
         if mention.container is not None and mention.container.keyword in ATTACHMENTS:
             outer = _outer(resolver, mention.container, at)
@@ -592,7 +633,7 @@ def _resolve(resolver: Resolver, mention: Mention, item: Item, at: int) -> Resol
         outer = _outer(resolver, mention.container, at)
         if not outer.clauses and mention.container.this and box is None:
             # The document is itself "this Schedule", and has no title that says so.
-            return resolver.numbered(mention.keyword, item.label, at, None)
+            return resolver.numbered(mention.keyword, item.label, at, None, title=title)
         if not outer.clauses:
             return Resolution(
                 outer.status if outer.status in {"listed", "missing"} else "missing",
@@ -615,7 +656,7 @@ def _resolve(resolver: Resolver, mention: Mention, item: Item, at: int) -> Resol
                     c for c in resolver._below(base) if num and c.number == num and not c.marks
                 ]
                 return resolver._descend(inside[:1], marks) if inside else Resolution("missing", [])
-            return resolver.numbered(mention.keyword, item.label, at, owner, only=True)
+            return resolver.numbered(mention.keyword, item.label, at, owner, only=True, title=title)
         num = number(head)
         inside = [
             c
@@ -626,7 +667,7 @@ def _resolve(resolver: Resolver, mention: Mention, item: Item, at: int) -> Resol
             return resolver._descend(inside[:1], marks)
         if head.isdigit() and (own := resolver.bracket_in(base, head)):
             return resolver._descend([own], marks)  # "Article 9, paragraph 5", printed "(5)"
-        return resolver.numbered(mention.keyword, item.label, at, box)
+        return resolver.numbered(mention.keyword, item.label, at, box, title=title)
     if mention.keyword == "part":
         return resolver.part(item.label, box)
     if mention.keyword == "paragraph" and item.label.isdigit() and not mention.main:
@@ -634,7 +675,6 @@ def _resolve(resolver: Resolver, mention: Mention, item: Item, at: int) -> Resol
         if article and (own := resolver.bracket_in(article, item.label)):
             return Resolution("resolved", [own], 0.9)  # treaties: "paragraphs 1 and 2"
     main = mention.main and box is not None and not _is_form(outline, box)
-    title = outline.text[slice(*item.title)] if item.title else ""
     return resolver.numbered(mention.keyword, item.label, at, box, main=main, title=title)
 
 
@@ -836,12 +876,17 @@ def resolve_mentions(
                 out.append(found)
         else:
             scope, instrument = scopes[id(mention)]
+            previous: tuple[str, ...] = ()
             for item in mention.items:
                 filled = _fill(resolver, mention, item, blank, scope, highest)
                 if scope == "unknown" and instrument:  # "Section 3 of the Lender"
                     filled.confidence = round(filled.confidence * 0.7, 3)
-                if item.until and out and out[-1].mention == blank.mention:
-                    filled.targets = _between(outline, out[-1].targets, filled.targets)
+                # A partial match for 5(a) only points at its parent. Using 5 as
+                # an endpoint would invent links and put the fault on another clause.
+                endpoint = filled.targets if filled.status == "resolved" else ()
+                if item.until and previous and endpoint:
+                    filled.targets = _between(outline, previous, endpoint)
+                previous = endpoint
                 if filled.scope == "external":
                     filled.instrument = instrument
                 out.append(filled)
@@ -899,7 +944,7 @@ def _fill(
     if scope == "external":
         result = Resolution("external", [])
     else:
-        plain = mention.container is None and item.label[:1] != "("
+        plain = mention.container is None and item.title is None and item.label[:1] != "("
         at = (mention.keyword, item.label, blank.clause, mention.main)
         found = resolver.known.get(at) if plain else None
         result = found or _resolve(resolver, mention, item, mention.start)
@@ -915,7 +960,7 @@ def _fill(
         status, targets = "partial", ()
     elif scope == "unknown":
         scope = "internal"
-        known = status in {"resolved", "partial", "listed"}
+        known = status in {"resolved", "partial", "listed", "ambiguous"}
         if not (known or mention.keyword in ATTACHMENTS or mention.outer):
             head = split_label(item.label)[0]
             value = number(re.sub(r"[A-Z]$", "", head)) if head else None
@@ -973,7 +1018,10 @@ def _between(outline: Outline, first: tuple[str, ...], last: tuple[str, ...]) ->
     a, b = outline.by_id[first[0]], outline.by_id[last[0]]
     if a.parent != b.parent or a.start >= b.start:
         return last
-    return tuple(c.id for c in outline.children[a.parent] if a.start < c.start <= b.start)
+    siblings = outline.children[a.parent]
+    start = bisect_right(siblings, a.start, key=attrgetter("start"))
+    end = bisect_right(siblings, b.start, lo=start, key=attrgetter("start"))
+    return tuple(c.id for c in siblings[start:end])
 
 
 def _relation(text: str, pos: int) -> ReferenceRelation:
@@ -1004,10 +1052,18 @@ def _neighbour(outline: Outline, here: Clause | None, step: int) -> Clause | Non
     for clause in outline.chain(here):
         if clause.kind != "clause":
             return None
-        beside = [c for c in outline.children.get(clause.parent, []) if c.kind == "clause"]
-        at = beside.index(clause) + step if clause in beside else -1
-        if 0 <= at < len(beside):
-            return beside[at]
+        beside = outline.children[clause.parent]
+        at = bisect_left(beside, clause.start, key=attrgetter("start"))
+        # Labels supplied by a reader can share their start.
+        while at < len(beside) and beside[at].id != clause.id:
+            at += 1
+        if at == len(beside):
+            continue
+        at += step
+        while 0 <= at < len(beside):
+            if beside[at].kind == "clause":
+                return beside[at]
+            at += step
     return None
 
 
