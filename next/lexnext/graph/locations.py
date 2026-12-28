@@ -1,0 +1,94 @@
+# SPDX-License-Identifier: MIT
+"""Keep the location of a duty distinct from similarly numbered clauses."""
+
+from __future__ import annotations
+
+import re
+from typing import Final
+
+from .model import ContractGraph, Node, Span
+
+_ATTACHMENT: Final = r"\b(?:schedule|exhibit|annex|appendix|attachment|addendum)\s+"
+_CONTAINER: Final = re.compile(_ATTACHMENT, re.I)
+# "Schedule a meeting" and "attach the schedule of charges" do not name clauses.
+_BOX: Final = rf"{_ATTACHMENT}(?:\d+(?:\.\d+)*[a-z]?|(?-i:[A-Z])|[ivxl]+)\b"
+_WORD: Final = r"(?:\b(?:clause|section|paragraph|article)\s+|§\s*)"
+# The last character can be a closing bracket. A word boundary there would make
+# "2(a)" backtrack to "2" and put every other item under 2 in the answer.
+_NUMBER: Final = r"(?:\d+(?:\.\d+)*[a-z]?|[ivxl]+)(?:\s*\([a-z0-9]+\))*+(?!\w)"
+_CLAUSE: Final = re.compile(
+    rf"{_WORD}(?P<part>{_NUMBER})(?:\s+(?:of|in)\s+(?:the\s+)?(?P<outer>{_BOX}))?"
+    rf"|(?P<box>{_BOX})(?:(?:\s*,\s*(?:{_WORD})?|\s+{_WORD})(?P<inner>{_NUMBER}))?",
+    re.I,
+)
+
+
+def read_clause(question: str) -> tuple[str | None, str]:
+    """Return a clause label and the question with the reference removed."""
+    match = _CLAUSE.search(question)
+    if not match:
+        return None, question
+    box = match["box"] or match["outer"]
+    number = match["part"] or match["inner"]
+    parts = [" ".join(box.split())] if box else []
+    if number:
+        parts.append("".join(number.split()))
+    return ", ".join(parts), f"{question[: match.start()]} {question[match.end() :]}"
+
+
+def citation(graph: ContractGraph, clause: Node | None) -> str | None:
+    """Return a clause's label, including its attachment if numbered inside one."""
+    if not clause:
+        return None
+    label = clause.label
+    if _CONTAINER.match(label):
+        return label
+    seen = {clause.id}
+    parent = graph.clause_of(clause.id)
+    while parent and parent.id not in seen:
+        if _CONTAINER.match(parent.label):
+            return f"{parent.label}, {label}"
+        seen.add(parent.id)
+        parent = graph.clause_of(parent.id)
+    return label
+
+
+def _key(label: str) -> str:
+    return "".join(label.split()).casefold()
+
+
+def _family(graph: ContractGraph, label: str) -> set[str]:
+    wanted = _key(label)
+    possible = {wanted, wanted.rsplit(",", 1)[-1]}
+    pending = [
+        n.id
+        for n in graph.nodes("clause")
+        if _key(n.label) in possible and _key(citation(graph, n) or "") == wanted
+    ]
+    found = set(pending)
+    for item in pending:
+        for child in graph.targets(item, "contains"):
+            if child.kind == "clause" and child.id not in found:
+                found.add(child.id)
+                pending.append(child.id)
+    return found
+
+
+class Scope:
+    """Limits on the location of a duty or the text offered instead of an answer."""
+
+    def __init__(self, graph: ContractGraph, label: str | None, passages: tuple[Span, ...]) -> None:
+        self.graph = graph
+        self.clauses = _family(graph, label) if label else None
+        self.passages = passages
+
+    def includes(self, span: Span, clause: Node | None) -> bool:
+        """Whether a passage is in both the named clause and the selected text."""
+        if self.clauses is not None and (not clause or clause.id not in self.clauses):
+            return False
+        return not self.passages or any(p.contains(span) for p in self.passages)
+
+    def allows(self, duty: Node) -> bool:
+        """Whether a duty is in scope where its words appear."""
+        clause = self.graph.clause_of(duty.id) if self.clauses is not None else None
+        return self.includes(duty.spans[0], clause)

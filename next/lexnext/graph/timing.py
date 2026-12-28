@@ -10,6 +10,9 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 from datetime import date
+from fractions import Fraction
+from math import isfinite
+from operator import le, lt
 from typing import Final, cast
 
 from .facts import Range, Relation, Unit
@@ -44,8 +47,23 @@ _NUMBERS: Final = {
 _NUMBER: Final = "|".join(sorted(map(re.escape, _NUMBERS), key=len, reverse=True))
 _WORDS: Final = rf"(?:{_NUMBER}|hundred|thousand)\b"
 _HALF: Final = r"(?:[\s-]++and[\s-]++a[\s-]++half\b)"
+UNITS: Final[dict[str, tuple[Unit, float]]] = {
+    "second": ("hour", 1 / 3600),
+    "minute": ("hour", 1 / 60),
+    "hour": ("hour", 1),
+    "day": ("day", 1),
+    "business_day": ("business_day", 1),
+    "week": ("week", 1),
+    "fortnight": ("week", 2),
+    "month": ("month", 1),
+    "quarter": ("month", 3),
+    "year": ("year", 1),
+    "annum": ("year", 1),
+}
+_SECOND: Final = r"second(?=s\b|\s*+(?:$|[.,:;!?)]|(?:of|after|before|from|following|prior|per)\b))"
+TIME_UNIT: Final = "|".join(_SECOND if k == "second" else k for k in UNITS if k != "business_day")
 _LENGTH: Final = re.compile(
-    rf"""(?<![\w.,/])(?:
+    rf"""(?<![\w.,/+\u2212-])(?:
           (?P<half>half\s++an?)\b
         | (?P<word>(?:a\s++couple\s++of|couple\s++of|(?:an?[\s-]++)?{_WORDS}
               (?:[\s-]++(?:and[\s-]++)?{_WORDS}){{0,8}}+|an?)\b)
@@ -55,7 +73,7 @@ _LENGTH: Final = re.compile(
         (?P<more>and\s++a\s++half\b|{_HALF})?
         [\s-]*+(?:(?:calendar|consecutive|full|clear|whole)\s++)?
         (?P<business>(?:business|working|banking)\s++)?
-        (?P<unit>hour|day|week|fortnight|month|year)s?\b (?P<after>{_HALF})?""",
+        (?P<unit>{TIME_UNIT})s?\b (?P<after>{_HALF})?""",
     re.I | re.X,
 )
 _MONTHS: Final = [
@@ -102,6 +120,9 @@ _DAYS: Final[dict[str, tuple[float, float]]] = {
 }
 
 
+_HOURS: Final = {"hour": 1, "day": 24, "week": 168}
+
+
 @dataclass(frozen=True, slots=True)
 class Length:
     """A length of time as written, never converted."""
@@ -123,18 +144,25 @@ class Length:
             )
         return (low * self.value, high * self.value)
 
-    def fits(self, limit: Length) -> str:
-        """Whether this is no longer than a limit: "yes", "no" or "depends" on the calendar."""
+    def fits(self, limit: Length, *, strict: bool = False) -> str:
+        """Return "yes", "no" or "depends" on the calendar. A strict limit excludes equality."""
+        fits = lt if strict else le
         if self.unit == limit.unit:
-            return "yes" if self.value <= limit.value else "no"
+            return "yes" if fits(self.value, limit.value) else "no"
+        if self.unit in _HOURS and limit.unit in _HOURS:
+            # 2.4 hours and 0.1 days must tie even at a strict boundary.
+            mine_h, most_h = (Fraction(str(x.value)) * _HOURS[x.unit] for x in (self, limit))
+            return "yes" if fits(mine_h, most_h) else "no"
         if {self.unit, limit.unit} == {"month", "year"}:
-            mine, most = (x.value * (12 if x.unit == "year" else 1) for x in (self, limit))
-            return "yes" if mine <= most else "no"
+            mine, most = (
+                Fraction(str(x.value)) * (12 if x.unit == "year" else 1) for x in (self, limit)
+            )
+            return "yes" if fits(mine, most) else "no"
         low, high = self.days()
         limit_low, limit_high = limit.days()
-        if high <= limit_low:
+        if fits(high, limit_low):
             return "yes"
-        return "no" if low > limit_high else "depends"
+        return "depends" if fits(low, limit_high) else "no"
 
     def __str__(self) -> str:
         unit = self.unit.replace("_", " ")
@@ -160,12 +188,12 @@ def _count(words: str) -> float:
             if not fits:  # "twenty or thirty": two numbers, of which the last counts
                 total = part = 0
             part += value
-    return total + part or 1
+    return 1 if words.lower() in {"a", "an"} else total + part
 
 
-def read_length(text: str) -> tuple[Length, Range] | None:
-    """Return the first length of time in a text, and where it is."""
-    match = _LENGTH.search(text)
+def read_length(text: str, *, at: int | None = None) -> tuple[Length, Range] | None:
+    """Return the first length of time and its range, or require one to start at ``at``."""
+    match = _LENGTH.search(text) if at is None else _LENGTH.match(text, at)
     if not match:
         return None
     digits = match["digits"] or match["paren"]
@@ -173,16 +201,20 @@ def read_length(text: str) -> tuple[Length, Range] | None:
         value = 0.5
     else:
         value = float(digits.replace(",", "")) if digits else _count(match["word"])
+        if match["paren"] and value != _count(match["word"]):
+            return None
     if match["more"] or match["after"]:
         value += 0.5
     unit = match["unit"].lower()
-    if unit == "fortnight":
-        value, unit = value * 2, "week"
     if match["business"]:
         if unit != "day":
             return None  # "two working weeks" has no agreed length
         unit = "business_day"
-    return Length(value, cast("Unit", unit)), match.span()
+    name, scale = UNITS[unit]
+    value *= scale
+    if not isfinite(value):
+        return None
+    return Length(value, name), match.span()
 
 
 def read_date(text: str) -> tuple[date, Range] | None:

@@ -27,7 +27,18 @@ _OTHER: Final = re.compile(
     r"\b(?:the\s+)?other\s+(?:\w+\s+)?(?:part(?:y|ies)|sides?)\b|\b(?:the|those)\s+others?\s*$",
     re.I,
 )
+_JOINT: Final = re.compile(
+    r"""\b(?:collectively|jointly|together)\b[^"“”'\u2018\u2019();]{0,80}"""
+    r"""["“'\u2018]\s*(?:the\s+)?([^"“”'\u2019]{1,80})["”'\u2019]""",
+    re.I,
+)
+_ALTERNATIVES: Final = re.compile(r"\b(?:either|neither)\b[^.;]{1,180}\b(?:or|nor)\b", re.I)
 _PRONOUN: Final = re.compile(r"\b(?:it|they|he|she|the\s+same|such\s+part(?:y|ies))\b", re.I)
+_IMPERSONAL: Final = re.compile(
+    r"it\s+(?:(?:will|would|may|might|shall|could|can)\s+depend|depends)\s+"
+    r"(?:on|upon)\b[^.;?!]{1,200}\bwhether\b",
+    re.I,
+)
 _OF_THEM: Final = re.compile(r"\b(?:each|either|neither|both|all|any|none|one)\s+of\s+them\b", re.I)
 # "May be terminated by the Buyer": the party that acts comes after the verb.
 _DONE_BY: Final = re.compile(
@@ -50,6 +61,8 @@ class Who:
     confidence: float = 0.0
     role: str = ""
     """A role that passes between the parties, such as "receiving party"."""
+    alternatives: bool = False
+    """The two sides can trade places, as in "neither Alder nor Birch may bind the other"."""
 
     @property
     def generic(self) -> bool:
@@ -62,6 +75,28 @@ UNKNOWN: Final = Who()
 
 def _key(name: str) -> str:
     return " ".join(name.split()).casefold()
+
+
+def _joint_labels(facts: Facts) -> dict[str, set[str]]:
+    """Find shared labels like "Sellers" that can refer to several parties at one place.
+
+    "Seller" can name either one of them. Require an explicit collective
+    definition before reading a singular label as a group.
+    """
+    labels: dict[str, set[str]] = {}
+    for party in facts.parties:
+        for label in party.aliases:
+            labels.setdefault(_key(label).removeprefix("the "), set()).add(party.id)
+    shared = {key: ids for key, ids in labels.items() if len(ids) > 1}
+    if not shared:
+        return {}
+    together = {_key(m[1]) for m in _JOINT.finditer(facts.text)}
+    return {
+        key: ids
+        for key, ids in shared.items()
+        if key in together
+        or (key.endswith("s") and not key.endswith("ss") and key not in {"us", "ours"})
+    }
 
 
 class Parties:
@@ -77,13 +112,13 @@ class Parties:
                     names.setdefault(_key(name), set()).add(party.id)
         # A name that two parties share says nothing about which is meant.
         self._names = {name: next(iter(ids)) for name, ids in names.items() if len(ids) == 1}
-        found: dict[Range, str] = {}
+        found: dict[Range, list[str]] = {}
         for party in facts.parties:
             for mention in party.mentions:
                 start, end = mention
                 if self._text[start] == "[" and self._text[end - 1] == "]":
                     start, end = start + 1, end - 1  # a blank in a form: "[Buyer's name] shall"
-                found[start, end] = party.id
+                found.setdefault((start, end), []).append(party.id)
         if self._names:
             as_given = {
                 re.sub(r"^the\s+(?=\S)", "", " ".join(n.split()), flags=re.I)
@@ -96,8 +131,16 @@ class Parties:
                 said = " ".join(match[0].split())
                 party_id = self._names.get(_key(said))
                 if party_id and (said[0].isupper() or said in as_given):
-                    found.setdefault(match.span(), party_id)
-        self._mentions = sorted((s, e, p) for (s, e), p in found.items())
+                    found.setdefault(match.span(), [party_id])
+        groups = _joint_labels(facts)
+        self._mentions: list[tuple[int, int, tuple[str, ...]]] = []
+        for (start, end), parties in sorted(found.items()):
+            owners = tuple(dict.fromkeys(parties))
+            if len(owners) > 1:
+                label = _key(self._text[start:end]).removeprefix("the ")
+                if groups.get(label) != set(owners):
+                    continue  # a shared name fragment does not establish a group
+            self._mentions.append((start, end, owners))
         self._roles = tuple(
             term.term.lower()
             for term in facts.terms
@@ -132,17 +175,21 @@ class Parties:
 
     def named_in(self, start: int, end: int) -> list[tuple[int, int, str]]:
         """Mentions inside a range. Not "the Supplier's staff", which is not the Supplier."""
-        out: list[tuple[int, int, str]] = []
+        return [(s, e, party) for s, e, owners in self._groups_in(start, end) for party in owners]
+
+    def _groups_in(self, start: int, end: int) -> list[tuple[int, int, tuple[str, ...]]]:
+        """Resolve overlapping spans before separating members of a joint mention."""
+        out: list[tuple[int, int, tuple[str, ...]]] = []
         for k in range(bisect_left(self._mentions, (start,)), len(self._mentions)):
-            s, e, party = self._mentions[k]
+            s, e, owners = self._mentions[k]
             if s >= end:
                 break
             if e <= end and not self._possessive(e, end) and not self._part(e, end):
                 if out and s < out[-1][1]:  # keep the longer of two overlapping mentions
                     if e - s > out[-1][1] - out[-1][0]:
-                        out[-1] = (s, e, party)
+                        out[-1] = (s, e, owners)
                     continue
-                out.append((s, e, party))
+                out.append((s, e, owners))
         return out
 
     def _part(self, position: int, end: int) -> bool:
@@ -167,11 +214,13 @@ class Parties:
         few = _FIRST_FEW.search(text)
         if few:
             return Who(self.ids[: _COUNT[few[1].lower()]], "listed_order", 0.8)
-        if _OTHER.search(text):
-            return self.other_than(before)
+        if other := _OTHER.search(text):
+            return self.other_than(before, singular=not other[0].rstrip().lower().endswith("s"))
         named = self.named_in(*where)
         if named:
-            return Who(tuple(dict.fromkeys(p for _, _, p in named)), "named", 0.98)
+            members = tuple(dict.fromkeys(p for _, _, p in named))
+            pair = len(members) == 2 and bool(_ALTERNATIVES.search(text))
+            return Who(members, "named", 0.98, alternatives=pair)
         if self._role and (role := self._role.search(text)):
             return Who(self.ids, "role", 0.8, role[0].lower())
         if _OF_THEM.search(text):
@@ -182,6 +231,8 @@ class Parties:
                         return Who(them, "of_them", 0.85)
             return Who(self.ids, "every_party", 0.7)
         if _PRONOUN.search(text) and not _ALL.search(text.replace("such", "")):
+            if _IMPERSONAL.match(self._text, where[0]):
+                return UNKNOWN
             return self._antecedent(before)
         owner = _OWNER.search(text)
         if owner and self._shared and self._shared.search(text, owner.end()):
@@ -194,19 +245,29 @@ class Parties:
         """Return the first party named, as in "If the Supplier fails to pay the Client"."""
         text = self._text[where[0] : where[1]]
         hits: list[tuple[int, Who]] = []
-        named = self.named_in(*where)
+        named = self._groups_in(*where)
         if named:
-            hits.append((named[0][0] - where[0], Who((named[0][2],), "named", 0.9)))
             first = named[0]
+            parties = first[2]
             if len(named) > 1:
                 between = self._text[first[1] : named[1][0]]
                 if re.fullmatch(r"\s*(?:,|and|or|nor|and/or)?\s*(?:the\s+)?", between):
-                    hits[-1] = (hits[-1][0], Who((first[2], named[1][2]), "named", 0.9))
+                    parties = tuple(dict.fromkeys((*parties, *named[1][2])))
+            pair = len(parties) == 2 and bool(_ALTERNATIVES.search(text))
+            hits.append((first[0] - where[0], Who(parties, "named", 0.9, alternatives=pair)))
         role = self._role.search(text) if self._role else None
         if role:
             hits.append((role.start(), Who(self.ids, "role", 0.8, role[0].lower())))
         every = _ALL.search(text)
-        if every and not (role and every.start() <= role.start() < every.end()):
+        if (
+            every
+            and not (role and every.start() <= role.start() < every.end())
+            and not (
+                named
+                and len(named[0][2]) > 1
+                and every.start() <= named[0][0] - where[0] < every.end()
+            )
+        ):
             hits.append((every.start(), Who(self.ids, "every_party", 0.8)))
         return min(hits, key=lambda h: h[0])[1] if hits else UNKNOWN
 
@@ -234,13 +295,17 @@ class Parties:
                 return Who(who.parties, rule, round(who.confidence * 0.85, 3), who.role)
         return UNKNOWN
 
-    def other_than(self, before: Sequence[Range | Who]) -> Who:
+    def other_than(self, before: Sequence[Range | Who], *, singular: bool = False) -> Who:
         """Who "the other party" is, given places that say who the first one is."""
+        if len(self.ids) < 2:
+            return UNKNOWN
         for place in before:
             who = place if isinstance(place, Who) else self.subject(place)
-            if who.generic or len(who.parties) > 1:
+            if who.generic or who.alternatives:
                 return Who(who.parties, "every_party", 0.7)
-            if len(who.parties) == 1:
-                rest = tuple(p for p in self.ids if p != who.parties[0])
+            if who.parties:
+                rest = tuple(p for p in self.ids if p not in who.parties)
+                if not rest or (singular and len(rest) != 1):
+                    return UNKNOWN
                 return Who(rest, "the_other", 0.8 if len(rest) == 1 else 0.5)
-        return Who(self.ids, "every_party", 0.6)
+        return UNKNOWN

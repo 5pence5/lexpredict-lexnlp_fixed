@@ -52,10 +52,17 @@ print(to_markdown(ask(graph, "What must the Supplier do within 30 days, and what
 You will rarely write facts by hand. With the extractor plug-ins installed, `facts_from_result(lexnext.extract(text, locale="en"))` makes them.
 
 - `ask` reads plain English and is the weakest part. `read_question` shows how it understood a question.
+- If two parties share a name or a role, use the full name. A question like “What must Halden pay?” with both Halden One and Halden Two sets `Query.ambiguous_party`. Both `ask` and `find` then return a reason to clarify the name.
 - `find(graph, Query(party="s", within=Length(30, "day"), consequences=True))` searches exactly. Use this from code, or let a language model fill in the `Query`.
+- `within` includes a deadline equal to the limit. Set `strict_within=True` for “under 30 days”. If a month might fit depending on the calendar, the match says so in `notes`. The same field warns when the words and digits of a deadline disagree. The time filter follows the digits.
+- `ahead` matches the required minimum notice. A window of 30 to 90 days before delivery requires 30 days' notice. The same window after delivery allows 90 days. The graph keeps both numbers in `minimum` and `value`.
+- Ask for one timing condition at a time. “Sooner than 7 days before delivery” requires at least 8 days. For an exact day or competing limits, `ask` can return an empty answer with the unsupported time limit in `answer.reason`.
+- Read `Deadline.date` together with `relation`. For 3 May, `on` means that day, `by` includes that day, `before` excludes it and `not_before` makes it the first permitted day. A choice of dates leaves the day unset with a caution. Use the [timeline](../extractors/deadlines/README.md#dates) to calculate a cutoff or check a time of day.
+- For whole days and weeks, “more than two weeks before” requires 15 days and “less than two weeks after” allows 13. Business days stay on their own scale. A required gap of clear days excludes both endpoints. If a window conflicts or a strict limit needs a calendar date to count, the time filter skips it. Ask without the filter to see the words and a note to check them. Rebuild older graphs from the contract to include these limits.
+- `Query(clause="2(a)")` searches that paragraph and its children in the main contract. Use `Query(clause="Schedule 1, 2(a)")` to search inside the schedule. `Query(passages=(Span("terms", 30, 180),))` selects duties stated wholly in that range of document `terms`. When both filters are present, both must match.
 - `answer.unnamed` holds duties that fit but where it is not clear who must act. `answer.reason` says why there is no answer. Show both.
 - **An empty answer never means that the contract is silent.** A clause may have been missed or not linked. `answer.look_at` holds the passages to check, found by searching the text itself. Each match has its own `look_at` when consequences were asked for and none was found for it. Show these too, and do not turn them into "none".
-- `cost_of_delay(graph, amount_id, units_late, base)` works out what a delay comes to, with caps. It returns `None` when the text does not settle it.
+- `cost_of_delay(graph, amount_id, units_late, base)` calculates a delay charge with its cap. Give the base in the currency of any stated monetary rate or cap. The function returns `None` when the text does not settle the amount, including when the currencies differ or the percentages apply to two different named sums. Rebuild older graphs from the contract to include `cap_currency` and `cap_base`.
 - `graph.to_dict()` gives JSON. `to_mermaid(graph)` draws it.
 
 ## Pick the facts for any question

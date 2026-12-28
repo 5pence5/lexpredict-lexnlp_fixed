@@ -9,10 +9,12 @@ and a kind that nobody extracted is simply missing from the graph.
 from __future__ import annotations
 
 import re
+from bisect import bisect_left, bisect_right
 from collections import defaultdict
-from collections.abc import Iterator
+from collections.abc import Iterable, Iterator
 from dataclasses import dataclass, replace
 from decimal import Decimal
+from itertools import accumulate, pairwise
 from typing import Any, Final, cast
 
 from lexnext import Extraction, ExtractionResult
@@ -33,6 +35,7 @@ from .facts import (
     Term,
     Unit,
 )
+from .timing import UNITS as _UNITS
 from .timing import read_date, read_length, read_relation
 
 type Found = Extraction[object]
@@ -57,23 +60,25 @@ _NOT_FIXED: Final = re.compile(
     re.I | re.S,
 )
 _DATE_CUE: Final = re.compile(
-    r"\b(?:on\s+or\s+before|on\s+or\s+after|(?:no|not)\s+later\s+than|by|on|until|before|after|from"
+    r"\b(?:on\s+or\s+before|on\s+or\s+after|not\s+before|not?\s+(?:later|earlier)\s+than"
+    r"|by|on|until|before|after|from"
     r"|within|for|during|starting\s+on|(?:at\s+least|not\s+less\s+than))"
     r"\s+(?:(?:a|the)\s+)?(?:period\s+of\s+)?$",
     re.I,
 )
-_UNITS: Final[dict[str, tuple[Unit, float]]] = {
-    "second": ("hour", 1 / 3600),
-    "minute": ("hour", 1 / 60),
-    "hour": ("hour", 1),
-    "day": ("day", 1),
-    "business_day": ("business_day", 1),
-    "week": ("week", 1),
-    "month": ("month", 1),
-    "quarter": ("month", 3),
-    "year": ("year", 1),
-    "annum": ("year", 1),
-}
+_FIRST_DAY: Final = re.compile(r"(?:on\s+or\s+after|not\s+before|not?\s+earlier\s+than)\b", re.I)
+_BEFORE_DAY: Final = re.compile(r"(?:before|prior\s+to)\b", re.I)
+_OR_DAY: Final = re.compile(
+    r"(?:\s*+,)?\s++or\s+(?:(?:by|on|before|prior\s+to|no\s+later\s+than)\s+)?", re.I
+)
+_OTHER_DAY: Final = "Check which date applies. The contract gives more than one possibility."
+_EVENT_CHOICE: Final = re.compile(r"\b(?:earlier|later)\s+of\b", re.I)
+_CLOCK: Final = re.compile(
+    r"\b(?:noon|midnight|close\s+of\s+business|\d{1,2}(?::\d{2}|(?:[:.]\d{2})?\s*[ap]\.?m))\b",
+    re.I,
+)
+_AT_CLOCK: Final = re.compile(rf"(?:\s*+,)?\s++at\s+{_CLOCK.pattern}", re.I)
+_CHECK_CLOCK: Final = "Check the time and time zone. A date alone cannot describe this cutoff."
 _THEN_CAP: Final = re.compile(
     r"[^.;\n]{0,60}\b(?:up\s+to|maximum|exceed(?:ing)?|capped|cap\s+of)\b[^.;\n]{0,20}", re.I
 )
@@ -130,21 +135,100 @@ def _confidence(found: Found) -> float:
     return score if score is not None and 0 <= score <= 1 else 0.7
 
 
+class _Ranges:
+    """Look up coverage by any one of a collection of possibly nested ranges."""
+
+    def __init__(self, ranges: Iterable[Range]) -> None:
+        ordered = sorted(ranges)
+        self.starts = [s for s, _ in ordered]
+        self.ends = list(accumulate((e for _, e in ordered), max))
+
+    def covers(self, place: Range) -> bool:
+        """Whether one range holds this entire passage."""
+        i = bisect_right(self.starts, place[0])
+        return i > 0 and self.ends[i - 1] >= place[1]
+
+    def touches(self, place: Range) -> bool:
+        """Whether any range shares a character with the passage."""
+        i = bisect_left(self.starts, place[1])
+        return i > 0 and self.ends[i - 1] > place[0]
+
+    def starts_near(self, end: int) -> bool:
+        """Whether a duty starts just after this position."""
+        i = bisect_left(self.starts, end)
+        return i < len(self.starts) and self.starts[i] - end <= _JUST_BEFORE
+
+
+class _Nearby:
+    """Narrow a search by position without changing which of two facts comes first."""
+
+    def __init__(self, items: list[Found]) -> None:
+        self.items = items
+        self.starts = [f.start for f in items]
+        self.ordered = all(a <= b for a, b in pairwise(self.starts))
+        self.longest = max((f.end - f.start for f in items), default=0)
+
+    def between(self, start: int, end: int) -> list[Found]:
+        """Return candidates starting in the range, or all if supplied out of order."""
+        if not self.ordered:
+            return self.items
+        return self.items[bisect_left(self.starts, start) : bisect_left(self.starts, end)]
+
+    def inside(self, place: Range) -> Iterator[Found]:
+        """Yield the facts wholly inside a passage."""
+        for item in self.between(*place):
+            if place[0] <= item.start and item.end <= place[1]:
+                yield item
+
+
+def _inside(ordered: list[Range], place: Range) -> Iterator[Range]:
+    """Yield the ranges fully inside a passage from a list in reading order."""
+    first = bisect_left(ordered, (place[0], -1))
+    last = bisect_left(ordered, (place[1], -1))
+    return (pair for pair in ordered[first:last] if pair[1] <= place[1])
+
+
 class _Reader:
     def __init__(self, result: ExtractionResult) -> None:
         self.result = result
         self.text = result.document.text
+        self.by_kind: dict[str, list[Found]] = defaultdict(list)
+        for item in result:
+            kind = item.kind
+            while kind:
+                self.by_kind[kind].append(item)
+                kind = kind.rpartition(".")[0]
+        self.dates = _Nearby([f for f in self.of("date") if f.value is not None])
+        # Older extractors can give separate deadlines for "by May 3 or by May 6".
+        self.date_choices = {
+            (day.start, day.end)
+            for a, b in pairwise(self.dates.items)
+            if a.kind == b.kind == "date" and _OR_DAY.fullmatch(self.text, a.end, b.start)
+            for day in (a, b)
+        }
+        self.barred = {p.start for f in self.of("prohibition") for p in f.parts_of("timing")}
+        self.durations = _Nearby([f for f in self.of("duration") if f.value is not None])
         self.sources: dict[tuple[str, str], list[str]] = defaultdict(list)
         self.targets: dict[tuple[str, str], list[str]] = defaultdict(list)
         for relation in result.relations:
             self.sources[relation.kind, relation.target_id].append(relation.source_id)
             self.targets[relation.kind, relation.source_id].append(relation.target_id)
+        self.cautions: dict[Range, str] = {}
+        for period in self.of("duration"):
+            words = dict(period.attributes).get("words_say")
+            digits = getattr(period.value, "count", None)
+            if words is not None and digits is not None:
+                self.cautions[period.start, period.end] = (
+                    f"Check the deadline. The words give {words} and the digits give {digits}. "
+                    "The time filter uses the digits."
+                )
 
     def read(self, doc: str, title: str) -> Facts:
         parties = tuple(self.parties())
         parties = (*parties, *self.defined_parties(parties))
         terms = tuple(self.terms(parties))
-        norms = tuple(self.timed(self.cured(tuple(self.norms())), terms))
+        uses = self.timed_uses(terms)
+        norms = tuple(self.timed(self.cured(tuple(self.norms())), uses))
         first_line = next((line.strip() for line in self.text.splitlines() if line.strip()), "")
         facts = Facts(
             doc=doc,
@@ -155,14 +239,14 @@ class _Reader:
             terms=terms,
             references=tuple(self.references()),
             norms=norms,
-            deadlines=tuple(self.deadlines(norms, terms)),
+            deadlines=tuple(self.deadlines(norms, terms, uses)),
             amounts=tuple(self.amounts()),
         )
         facts.check()
         return facts
 
-    def of(self, kind: str) -> tuple[Found, ...]:
-        return self.result.of_kind(kind)
+    def of(self, kind: str) -> list[Found]:
+        return self.by_kind[kind]
 
     def common(self, found: Found) -> dict[str, Any]:
         return {
@@ -327,13 +411,12 @@ class _Reader:
                     timing=self.parts(item, "timing"),
                 )
 
-    def timed(self, norms: tuple[Norm, ...], terms: tuple[Term, ...]) -> Iterator[Norm]:
+    def timed(self, norms: tuple[Norm, ...], uses: list[Range]) -> Iterator[Norm]:
         """Add "from the Start Date" to a duty's timing, when the term is defined as a time."""
-        uses = self.timed_uses(terms)
         for norm in norms:
             extra = []
-            for use in uses:
-                if not (norm.start < use[0] and use[1] <= norm.end) or _touches(
+            for use in _inside(uses, norm.range):
+                if norm.start == use[0] or _touches(
                     use, [*norm.timing, *norm.conditions, *norm.exceptions]
                 ):
                     continue
@@ -344,18 +427,18 @@ class _Reader:
 
     def timed_uses(self, terms: tuple[Term, ...]) -> list[Range]:
         """Return where the document uses a term whose short definition is a date or a length."""
-        times = [
+        times = sorted(
             (f.start, f.end)
             for kind in ("deadline", "date", "duration")
             for f in self.of(kind)
             if f.value is not None
-        ]
+        )
         out: list[Range] = []
         for term in terms:
             if term.end - term.start >= _SHORT:
                 continue
             said = self.text[term.start : term.end]
-            if any(term.start <= s and e <= term.end for s, e in times) or read_length(said):
+            if any(_inside(times, term.range)) or read_length(said):
                 out += [u for u in term.uses if not _touches(u, [term.range])]
         return sorted(out)
 
@@ -369,22 +452,30 @@ class _Reader:
 
     # -- time ----------------------------------------------------------------
 
-    def deadlines(self, norms: tuple[Norm, ...], terms: tuple[Term, ...]) -> Iterator[Deadline]:
+    def deadlines(
+        self, norms: tuple[Norm, ...], terms: tuple[Term, ...], uses: list[Range]
+    ) -> Iterator[Deadline]:
         """Read time limits, then the dates and lengths in duties that no limit covers."""
-        uses = self.timed_uses(terms)
-        periods = [t.range for t in terms if _PERIOD.search(t.term)]
+        # "Lease" inside "the Lease Commencement Date" does not name a time by itself.
+        named = _Ranges(p for p in uses if not _LONGER_NAME.match(self.text, p[1]))
+        periods = _Ranges(t.range for t in terms if _PERIOD.search(t.term))
         made = []
         for found in self.of("deadline"):
             limit = self.deadline(found)
             if limit is None:
                 continue
-            named = [limit.trigger] if limit.trigger else [limit.range]
-            if limit.value is None and limit.date is None and self.names_time(named[0], uses):
+            if (
+                limit.value is None
+                and limit.date is None
+                and limit.caution is None
+                and named.touches(limit.trigger or limit.range)
+            ):
                 continue  # "by the Delivery Date": the definition holds the time
-            if limit.relation == "within" and _touches(limit.range, periods):
+            if limit.relation == "within" and periods.touches(limit.range):
                 limit = replace(limit, relation="during")
             made.append(limit)
-        made += self.event_periods(norms, [d.range for d in made])
+        homes = _Ranges(n.range for n in norms)
+        made += self.event_periods(homes, _Ranges(d.range for d in made))
         yield from made
         taken = [d.range for d in made]
         taken += [
@@ -392,60 +483,74 @@ class _Reader:
             for f in self.of("deadline")
             if getattr(f.value, "role", None) in {"lookback", "cure"}
         ]
-        loose = [f for f in (*self.of("date"), *self.of("duration")) if f.value is not None]
         parts = sorted({r for n in norms for r in n.timing})
         short = sorted({t.range for t in terms if t.end - t.start < _SHORT})
         done: set[Range] = set()
+        occupied, defined = _Ranges(taken), _Ranges(uses)
         for part in parts:
-            if _touches(part, taken) or part in done:
+            if occupied.touches(part):
                 continue
             done.add(part)
-            inside = [f for f in loose if part[0] <= f.start and f.end <= part[1]]
+            inside = next(self.dates.inside(part), None) or next(self.durations.inside(part), None)
             if inside:
-                yield self.plain(part, inside[0])
+                yield self.plain(part, inside)
             elif (read := self.from_words(part, part)) is not None:
                 yield read
-            elif not _touches(part, uses) and _SOON.match(self.text, *part):
+            elif not defined.touches(part) and _SOON.match(self.text, *part):
                 yield self.from_words(part, part, always=True)  # type: ignore[misc]
-        homes = [n.range for n in norms]
-        for found in loose:
+        if self.dates.items or self.durations.items:
+            short_terms = _Ranges(short)
+            # Dates have priority over durations even if the duration occurs earlier.
+            for group in (self.dates, self.durations):
+                yield from self.loose(group, done, occupied, short_terms, homes)
+        elif not taken:
+            for place in short:
+                if not _touches(place, done):
+                    read = self.from_words(place, None)
+                    if read is not None and read.range not in done:
+                        done.add(read.range)
+                        yield read
+
+    def loose(
+        self,
+        group: _Nearby,
+        done: set[Range],
+        taken: _Ranges,
+        short: _Ranges,
+        homes: _Ranges,
+    ) -> Iterator[Deadline]:
+        """Read otherwise unexplained dates or lengths, once each."""
+        earlier = _Ranges(done)
+        end = 0
+        for found in group.items:
             spot = (found.start, found.end)
-            if _touches(spot, taken) or _touches(spot, list(done)):
+            # In reading order, each newly accepted span starts after the previous
+            # one. Only its end can bar a later span. Custom results can be unsorted.
+            if taken.touches(spot):
+                continue
+            if group.ordered:
+                if found.start < end or earlier.touches(spot):
+                    continue
+            elif _touches(spot, done):
                 continue
             cue = _DATE_CUE.search(self.text[max(0, found.start - 40) : found.start])
-            if any(s <= spot[0] and spot[1] <= e for s, e in short):
+            if short.covers(spot):
                 yield self.plain(spot, found)
-            elif cue and any(s <= spot[0] and spot[1] <= e for s, e in homes):
-                yield self.plain((found.start - (len(cue[0])), found.end), found)
+            elif cue and homes.covers(spot):
+                yield self.plain((found.start - len(cue[0]), found.end), found)
             else:
                 continue
             done.add(spot)
-        for place in short if not (loose or taken) else ():
-            if not _touches(place, taken) and not _touches(place, list(done)):
-                read = self.from_words(place, None)
-                if read is not None and read.range not in done:
-                    done.add(read.range)
-                    yield read
+            end = found.end
 
-    def names_time(self, place: Range, uses: list[Range]) -> bool:
-        """Whether a defined time stands here, and not as part of a longer name.
-
-        "Lease" in "the Lease Commencement Date" is no use of a term "Lease".
-        """
-        return any(
-            s < place[1] and place[0] < e and not _LONGER_NAME.match(self.text, e) for s, e in uses
-        )
-
-    def event_periods(self, norms: tuple[Norm, ...], taken: list[Range]) -> Iterator[Deadline]:
+    def event_periods(self, homes: _Ranges, taken: _Ranges) -> Iterator[Deadline]:
         """Return times in duties that an event alone sets: "until the Closing"."""
-        homes = [n.range for n in norms]
         for found in self.of("period.event"):
             relation = _EVENT_RELATION.get(str(getattr(found.value, "relation", "")))
-            inside = any(
-                (s <= found.start and found.end <= e) or 0 <= s - found.end <= _JUST_BEFORE
-                for s, e in homes
-            )
-            if relation is None or not inside or _touches((found.start, found.end), taken):
+            place = found.start, found.end
+            if relation is None or taken.touches(place):
+                continue
+            if not homes.covers(place) and not homes.starts_near(found.end):
                 continue
             trigger = self.parts(found, "trigger")
             yield Deadline(
@@ -453,6 +558,51 @@ class _Reader:
                 relation=relation,
                 trigger=trigger[0] if trigger else None,
             )
+
+    def _duration_caution(self, found: Found) -> str | None:
+        """Keep a warning even when the offset includes words before the disputed number."""
+        if self.cautions:
+            for part in self.parts(found, "offset"):
+                for item in self.durations.inside(part):
+                    if warning := self.cautions.get((item.start, item.end)):
+                        return warning
+        return None
+
+    def _direct_date(self, found: Found) -> tuple[str | None, int, str | None]:
+        """Keep the written day, unless choosing it would settle an unresolved question."""
+        if getattr(found.value, "event", None) == "choice" or _EVENT_CHOICE.search(found.text):
+            return None, found.end, _OTHER_DAY
+        day = None
+        end = found.end
+        for item in self.dates.between(found.start - self.dates.longest, found.end + 2):
+            if item.start >= found.end + 2 or item.end <= found.start:
+                continue
+            end = max(end, item.end)  # a cue may include only the first word of the date
+            value = _iso(item.value)
+            if (
+                item.alternatives
+                or (item.start, item.end) in self.date_choices
+                or (day and value and day != value)
+            ):
+                return None, end, _OTHER_DAY
+            day = value or day
+        if day is None:
+            day, _, caution = _written_day(found.text)
+            return day, end, caution
+        return day, end, None
+
+    def _date_conditions(
+        self, place: Range, day: str, relation: Relation
+    ) -> tuple[Relation, str | None, str | None]:
+        """Preserve a first allowed day and flag a time of day that needs checking."""
+        if _FIRST_DAY.match(self.text, *place) or (
+            relation == "before" and place[0] in self.barred
+        ):
+            relation = "not_before"
+        if _CLOCK.search(self.text, *place) or _AT_CLOCK.match(self.text, place[1]):
+            # Before 4 pm on Friday still allows part of Friday.
+            return relation, None if relation == "before" else day, _CHECK_CLOCK
+        return relation, day, None
 
     def deadline(self, found: Found) -> Deadline | None:
         """Return a limit from its typed value. ``None`` for a period that only measures."""
@@ -462,15 +612,34 @@ class _Reader:
             return None
         way, limit = getattr(rule, "relation", None), getattr(rule, "limit", "max")
         offset = getattr(rule, "offset", None)
+        value, unit = _length(offset)
+        minimum, low_unit = _length(getattr(rule, "offset_min", None))
+        attributes = dict(found.attributes)
         common = self.common(found)
         trigger = self.parts(found, "trigger")
+        caution = self._duration_caution(found)
+        if limit == "range" and (minimum is None or value is None or low_unit != unit):
+            # The date in a disputed window is the event to count from.
+            value, minimum, unit = None, None, None
+            caution = "Check both limits of the deadline. The time filter leaves it out."
+        elif offset is None and way in ("after", "before", "notice") and limit != "prompt":
+            caution = "Check the deadline. The time filter needs a single length to count."
         relation: Relation
         if way == "notice":
-            relation, trigger = "at_least_before", ()
+            # No more than 30 days' notice sets an opening, not a minimum.
+            relation = "before" if limit == "max" and minimum is None else "at_least_before"
+            trigger = ()
         elif way == "before":
-            relation = "at_least_before" if limit == "min" else "before"
+            relation = "at_least_before" if limit == "min" or minimum is not None else "before"
         elif way == "by":
-            relation = "by"
+            if limit == "min":
+                relation = "not_before"
+            elif limit == "exact":
+                relation = "on"
+            elif _BEFORE_DAY.match(found.text):
+                relation = "before"
+            else:
+                relation = "by"
         elif limit == "min":
             relation = "after"
         elif role == "survival":
@@ -479,15 +648,15 @@ class _Reader:
             relation = read_relation(found.text)
         else:
             relation = "within"
-        value, unit = _length(offset)
         day = None
-        if offset is None:
-            for date in self.of("date"):
-                if date.start < found.end + 2 and found.start < date.end and _iso(date.value):
-                    day, common["end"] = _iso(date.value), max(found.end, date.end)
+        if offset is None and way in (None, "by") and limit != "range":
+            day, common["end"], warning = self._direct_date(found)
+            if day is not None:
+                place = found.start, common["end"]
+                relation, day, warning = self._date_conditions(place, day, relation)
+                if day is not None:
                     trigger = ()
-            if day is None and (read := read_date(found.text)):
-                day = read[0].isoformat()  # no date extractor is installed
+            caution = warning or caution
         return Deadline(
             **common,
             relation=relation,
@@ -495,6 +664,11 @@ class _Reader:
             unit=unit,
             trigger=trigger[0] if trigger else None,
             date=day,
+            caution=caution,
+            minimum=minimum,
+            lower_open=attributes.get("lower_open") is True,
+            upper_open=attributes.get("upper_open") is True,
+            clear_days=attributes.get("clear_days") is True,
         )
 
     def plain(self, place: Range, found: Found) -> Deadline:
@@ -505,11 +679,24 @@ class _Reader:
         date = _iso(found.value)
         said = self.text[place[0] : place[1]]
         relation = read_relation(said)
-        if date and place == (found.start, found.end):
-            relation = "on"
-        elif not date and place == (found.start, found.end):
+        caution = self.cautions.get((found.start, found.end))
+        if date:
+            if place == (found.start, found.end):
+                relation = "on"
+            if found.alternatives or (found.start, found.end) in self.date_choices:
+                date, caution = None, _OTHER_DAY
+            else:
+                relation, date, caution = self._date_conditions(place, date, relation)
+        elif place == (found.start, found.end):
             relation = "during"
-        return Deadline(**common, relation=relation, value=value, unit=unit, date=date)
+        return Deadline(
+            **common,
+            relation=relation,
+            value=value,
+            unit=unit,
+            date=date,
+            caution=caution,
+        )
 
     def from_words(
         self, place: Range, whole: Range | None, *, always: bool = False
@@ -517,35 +704,38 @@ class _Reader:
         """Read a limit from the text itself, for when no extractor read it."""
         said = self.text[place[0] : place[1]]
         length = read_length(said)
-        day = None if length else read_date(said)
-        where = length[1] if length else day[1] if day else None
+        day, where, caution = (None, length[1], None) if length else _written_day(said)
         if where is None and not always:
             return None
         spot = whole or (place[0] + where[0], place[0] + where[1]) if where else place
+        relation = read_relation(self.text[spot[0] : spot[1]])
+        if day:
+            relation, day, caution = self._date_conditions(spot, day, relation)
         return Deadline(
             id=f"time-{spot[0]}-{spot[1]}",  # a list and its first item start together
             start=spot[0],
             end=spot[1],
             confidence=0.7,
             rule="graph.timing",
-            relation=read_relation(self.text[spot[0] : spot[1]]),
+            relation=relation,
             value=length[0].value if length else None,
             unit=length[0].unit if length else None,
-            date=day[0].isoformat() if day else None,
+            date=day,
+            caution=caution,
         )
 
     def cured(self, norms: tuple[Norm, ...]) -> tuple[Norm, ...]:
         """Turn "breach not cured within 30 days" in a right to terminate into its condition."""
-        cures = [f for f in self.of("deadline") if getattr(f.value, "role", None) == "cure"]
-        if not cures:
+        cures = _Nearby(
+            [f for f in self.of("deadline") if getattr(f.value, "role", None) == "cure"]
+        )
+        if not cures.items:
             return norms
         out = []
         for original in norms:
             norm = original
-            for cure in cures:
+            for cure in cures.inside(norm.range):
                 place = (cure.start, cure.end)
-                if not (norm.start <= place[0] and place[1] <= norm.end):
-                    continue
                 if any(s <= place[0] and place[1] <= e for s, e in norm.conditions):
                     continue
                 left = norm.action[0] if norm.action else norm.start
@@ -579,15 +769,14 @@ class _Reader:
             if last and last.per and last.cap is None and amount.kind == "cap" and amount.value:
                 between = self.text[last.end : amount.start]
                 if _THEN_CAP.fullmatch(between):
-                    unit: Any = "currency" if amount.currency else "percent"
-                    out[-1] = replace(last, end=amount.end, cap=amount.value, cap_unit=unit)
+                    out[-1] = _capped(last, amount)
                     continue
             out.append(amount)
         yield from out
-        taken = [a.range for a in out]
+        taken = _Ranges(a.range for a in out)
         for name in ("money", "percent"):
             for item in self.of(name):
-                if item.kind == name and not _touches((item.start, item.end), taken):
+                if item.kind == name and not taken.touches((item.start, item.end)):
                     bare = self.bare(item)
                     if bare is not None:
                         yield bare
@@ -597,10 +786,11 @@ class _Reader:
         name = type(formula).__name__
         branches = getattr(formula, "items", ()) if name in {"Max", "Min"} else ()
         sums = [_read_sum(b) for b in branches]
-        if name == "Min" and len(sums) == 2 and sums[0].per and sums[1].value is not None:
-            unit: Any = "currency" if sums[1].currency else "percent"
-            yield self.amount(item, sums[0], limit, cap=sums[1].value, cap_unit=unit)
-            return
+        if name == "Min" and len(sums) == 2:
+            rate, cap = sums if sums[0].rate else reversed(sums)
+            if rate.rate and not cap.rate and cap.value is not None:
+                yield _capped(self.amount(item, rate, limit), self.amount(item, cap, "cap"))
+                return
         if branches:
             # "The greater of X and Y": each is stated, and each may be what applies.
             figures = [f for f in self.result.within(item.start, item.end) if f.kind in _FIGURES]
@@ -620,7 +810,7 @@ class _Reader:
                 return
         yield self.amount(item, _Sum() if branches else _read_sum(formula), limit)
 
-    def amount(self, item: Found, said: _Sum, limit: AmountKind | None, **cap: Any) -> Amount:
+    def amount(self, item: Found, said: _Sum, limit: AmountKind | None) -> Amount:
         kind: AmountKind = "fixed" if said.currency else "percent"
         if said.value is None:
             kind = "formula"
@@ -636,7 +826,6 @@ class _Reader:
             currency=said.currency,
             per=said.per,
             base=base,
-            **cap,
         )
 
     def bare(self, item: Found) -> Amount | None:
@@ -673,12 +862,25 @@ class _Sum:
     """Whether it is so much for each of something, also where ``per`` cannot say of what."""
 
 
-def _touches(place: Range, others: list[Range]) -> bool:
+def _touches(place: Range, others: Iterable[Range]) -> bool:
     return any(s < place[1] and place[0] < e for s, e in others)
 
 
+def _capped(rate: Amount, cap: Amount) -> Amount:
+    return replace(
+        rate,
+        end=max(rate.end, cap.end),
+        cap=cap.value,
+        cap_unit="currency" if cap.currency else "percent",
+        cap_currency=cap.currency,
+        cap_base=cap.base,
+    )
+
+
 def _number(value: Decimal) -> str:
-    return f"{value.normalize():f}"
+    # Decimal.normalize() first rounds to the caller's precision.
+    written = format(value, "f")
+    return written.rstrip("0").rstrip(".") if "." in written else written
 
 
 def _figure(value: object) -> tuple[str | None, str | None]:
@@ -697,6 +899,16 @@ def _length(value: object) -> tuple[float | None, Unit | None]:
         return float(count), "business_day"
     name, times = _UNITS[unit]
     return float(count) * times, name
+
+
+def _written_day(words: str) -> tuple[str | None, Range | None, str | None]:
+    """Read a day without a date extractor, keeping any choice open."""
+    if not (found := read_date(words)):
+        return None, None, None
+    day, place = found
+    if _EVENT_CHOICE.search(words) or read_date(words[place[1] :]):
+        return None, (0, len(words)), _OTHER_DAY
+    return day.isoformat(), place, None
 
 
 def _iso(value: object) -> str | None:
@@ -725,12 +937,13 @@ def _read_sum(formula: object) -> _Sum:
     if kind == "Const":
         quantity = getattr(formula, "quantity", None)
         number = getattr(quantity, "value", None)
-        if not isinstance(number, Decimal):
+        if not isinstance(number, Decimal) or not number.is_finite():
             return _Sum()
         currency = getattr(quantity, "currency", None)
         percent = getattr(quantity, "form", "") in {"percent", "bps"}
         if percent:
-            number = number.scaleb(2)
+            sign, digits, exponent = number.as_tuple()
+            number = Decimal((sign, digits, cast("int", exponent) + 2))
         if not percent and not currency:
             return _Sum()
         each = getattr(quantity, "per", None)

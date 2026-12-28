@@ -457,6 +457,28 @@ def test_two_duties_may_give_the_same_date_in_longer_and_shorter_words():
     assert {d.date for d in b.facts().deadlines} == {"2026-05-01"}
 
 
+def test_a_custom_result_keeps_its_choice_of_date_even_out_of_reading_order():
+    timing = "within 5 days, by 1 May 2026 or 2 May 2026"
+    b = Builder(f"The Buyer shall pay {timing}.")
+    b.add("obligation", b.text, timing=timing)
+    b.add("duration", "5 days", days(5))
+    b.add("date.alternative", "2 May 2026", DateValue(2026, 5, 2))
+    b.add("date", "1 May 2026", DateValue(2026, 5, 1))
+    supplied = ExtractionResult(lexnext.Document(b.text), tuple(b.found), ())
+    assert only(facts_from_result(supplied).deadlines).date == "2026-05-02"
+    assert only(b.facts().deadlines).date == "2026-05-01"
+
+
+def test_a_nested_duty_does_not_hide_a_date_in_the_outer_duty():
+    b = Builder("The Buyer shall, if the Seller must act, pay by 1 May 2026.")
+    b.add("obligation", b.text, action="pay")
+    b.add("obligation", "the Seller must act", action="act")
+    b.add("date", "1 May 2026", DateValue(2026, 5, 1))
+    deadline = only(b.facts().deadlines)
+    assert b.text[deadline.start : deadline.end] == "by 1 May 2026"
+    assert deadline.date == "2026-05-01"
+
+
 @pytest.mark.parametrize(
     ("intro", "kept"),
     [

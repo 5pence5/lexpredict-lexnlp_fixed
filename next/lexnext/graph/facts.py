@@ -23,7 +23,9 @@ type Range = tuple[int, int]
 
 type NormKind = Literal["obligation", "prohibition", "permission", "right", "exemption"]
 type Unit = Literal["hour", "day", "business_day", "week", "month", "year"]
-type Relation = Literal["within", "before", "after", "by", "on", "at_least_before", "during"]
+type Relation = Literal[
+    "within", "before", "after", "by", "on", "not_before", "at_least_before", "during"
+]
 type AmountKind = Literal["fixed", "percent", "rate", "cap", "floor", "formula"]
 type RefRelation = Literal["refers_to", "subject_to", "notwithstanding", "breach_of"]
 
@@ -99,7 +101,15 @@ class Deadline(Fact):
     value: float | None = None
     unit: Unit | None = None
     trigger: Range | None = None  # the event the time runs from or to
-    date: str | None = None  # ISO 8601
+    date: str | None = None  # the written ISO date, interpreted with relation
+    caution: str | None = None  # e.g. the words and figures give different counts
+    minimum: float | None = None
+    """For a window, the shorter distance in the same unit as the longer one in value."""
+    lower_open: bool = False
+    upper_open: bool = False
+    """Whether the shorter or longer distance is excluded."""
+    clear_days: bool = False
+    """A required gap omits both endpoint days."""
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -113,6 +123,8 @@ class Amount(Fact):
     base: Range | None = None  # what a percentage is of
     cap: str | None = None  # the most a rate can reach
     cap_unit: Literal["percent", "currency"] | None = None
+    cap_currency: str | None = None  # the cap may name a different currency
+    cap_base: Range | None = None  # what the cap percentage is of
 
 
 _TYPES: dict[str, type[Fact]] = {
@@ -124,7 +136,7 @@ _TYPES: dict[str, type[Fact]] = {
     "deadlines": Deadline,
     "amounts": Amount,
 }
-_RANGE_FIELDS = {"bearer", "action", "trigger", "base"}
+_RANGE_FIELDS = {"bearer", "action", "trigger", "base", "cap_base"}
 _RANGE_LIST_FIELDS = {"mentions", "uses", "counterparties", "conditions", "exceptions", "timing"}
 
 

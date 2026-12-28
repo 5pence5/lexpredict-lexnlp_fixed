@@ -16,6 +16,7 @@ from itertools import pairwise
 from math import log
 from typing import Final
 
+from .locations import Scope, citation
 from .model import ContractGraph, Node, Span
 from .timing import Length, read_length
 from .topics import NEAR
@@ -163,10 +164,13 @@ class Look:
         prohibits: bool = False,
         caps: bool = False,
         within: Length | None = None,
+        scope: Scope | None = None,
     ) -> list[tuple[Span, str | None]]:
         """Passages that share words with a topic, or that say the kind of thing asked for."""
         scored: list[tuple[float, _Place]] = []
         for place in self.places:
+            if scope and not scope.includes(place.span, place.clause):
+                continue
             score = self._share(topic, place)
             if caps:
                 score = 1.0 if _CAPS.search(place.text) else 0.0
@@ -242,9 +246,10 @@ class Look:
         between = self.graph.documents[own.doc][own.end : after.span.start]
         if re.search(r"[.;]\s*\S", between) or len(between) > _SAME_SENTENCE:
             return None
-        return after.span, after.clause.label if after.clause else None
+        return after.span, citation(self.graph, after.clause)
 
-    @staticmethod
-    def _top(scored: list[tuple[float, _Place]], most: int = MOST) -> list[tuple[Span, str | None]]:
+    def _top(
+        self, scored: list[tuple[float, _Place]], most: int = MOST
+    ) -> list[tuple[Span, str | None]]:
         scored.sort(key=lambda s: (-s[0], s[1].span.start))
-        return [(p.span, p.clause.label if p.clause else None) for _, p in scored[:most]]
+        return [(p.span, citation(self.graph, p.clause)) for _, p in scored[:most]]

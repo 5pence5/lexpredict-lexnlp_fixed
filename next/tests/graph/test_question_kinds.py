@@ -1,0 +1,133 @@
+# SPDX-License-Identifier: MIT
+import pytest
+
+from lexnext.graph import Facts, ask, build_graph, find, read_question
+from lexnext.graph.words import content
+
+from .helpers import norm, party
+
+
+@pytest.fixture(scope="module")
+def graph():
+    rows = [
+        ("pay", "obligation", "Orla shall pay the fee."),
+        ("keep", "obligation", "Orla shall keep insurance."),
+        ("help", "permission", "Orla may help with testing."),
+        ("see", "right", "Orla is entitled to inspect the site."),
+        ("sell", "prohibition", "Orla shall not sell the goods."),
+        ("sign", "exemption", "Orla need not sign the report."),
+        ("pack", "obligation", "Pike shall pack the goods."),
+    ]
+    text = " ".join(row[2] for row in rows)
+    return build_graph(
+        Facts(
+            doc="terms",
+            text=text,
+            parties=(party(text, "o", "Orla"), party(text, "p", "Pike")),
+            norms=tuple(
+                norm(text, key, quote, kind=kind, bearer=quote.split()[0])
+                for key, kind, quote in rows
+            ),
+        )
+    )
+
+
+@pytest.mark.parametrize(
+    ("question", "wanted"),
+    [
+        ("What must Orla do?", {"pay", "keep"}),
+        ("What are the obligations of Orla?", {"pay", "keep"}),
+        ("What are Orla's insurance duties?", {"keep"}),
+        ("Who must pay the fee?", {"pay"}),
+        ("What are my responsibilities?", {"pay", "keep"}),
+        ("What are Orla's rights?", {"help", "see"}),
+        ("What may Orla do?", {"help", "see"}),
+        ("What is Orla entitled to do?", {"help", "see"}),
+        ("What are our rights and obligations?", {"pay", "keep", "help", "see"}),
+        ("What is Orla barred from doing?", {"sell"}),
+        ("What is Orla required not to do?", {"sell"}),
+        ("What is Orla not permitted to do?", {"sell"}),
+        ("Can Orla sell the goods?", {"sell"}),
+        ("What is Orla not required to do?", {"sign"}),
+        ("What doesn't Orla have to do?", {"sign"}),
+        ("What is Orla not obliged to do?", {"sign"}),
+        ("What need Orla not do?", {"sign"}),
+        ("What are Pike's obligations?", {"pack"}),
+    ],
+)
+def test_which_duties_are_requested_without_a_time_limit(graph, question, wanted):
+    answer = ask(graph, question, asked_by="o")
+    assert {m.duty for m in answer.matches} == wanted
+
+
+def test_ordinary_subjects_survive(graph):
+    assert "duti" in read_question(graph, "Who pays the import duties?").topic
+    query = read_question(graph, "What must Orla do to obtain permission?")
+    assert query.kinds == {"obligation"}
+    assert content("permission") <= query.topic
+
+
+@pytest.fixture(scope="module")
+def shared_name():
+    rent = "Halden One shall pay the rent."
+    grounds = "Halden Two shall maintain the grounds."
+    text = f"{rent} {grounds}"
+    return build_graph(
+        Facts(
+            doc="lease",
+            text=text,
+            parties=(
+                party(text, "a", "Halden One", "Company", "Tenant"),
+                party(text, "b", "Halden Two", "Company", "Owner"),
+            ),
+            norms=(
+                norm(text, "rent", rent, bearer="Halden One"),
+                norm(text, "grounds", grounds, bearer="Halden Two"),
+            ),
+        )
+    )
+
+
+@pytest.mark.parametrize(
+    ("question", "name"),
+    [
+        ("What must Halden pay?", "Halden"),
+        ("What must the Company do about the grounds?", "Company"),
+        ("What are Halden's duties?", "Halden"),
+        ("What are the obligations of the Company?", "Company"),
+        ("What must Halden do within 30 days?", "Halden"),
+        ("What is the liability cap for Halden?", "Halden"),
+        ("What do we owe the Company?", "Company"),
+    ],
+)
+def test_a_shared_name_never_becomes_a_search_across_parties(shared_name, question, name):
+    query = read_question(shared_name, question, asked_by="a")
+    assert query.party is None
+    assert query.ambiguous_party == name
+    answer = ask(shared_name, question, asked_by="a")
+    assert answer == find(shared_name, query)
+    assert "more than one party" in answer.reason
+    assert not answer.matches
+    assert not answer.unnamed
+    assert not answer.closest
+
+
+@pytest.mark.parametrize(
+    ("question", "wanted"),
+    [
+        ("What are Halden One's obligations?", "rent"),
+        ("What must Halden Two do?", "grounds"),
+        ("What must the Tenant do?", "rent"),
+        ("What must the Owner do?", "grounds"),
+        ("Who must maintain the grounds?", "grounds"),
+    ],
+)
+def test_a_full_name_or_role_still_works(shared_name, question, wanted):
+    assert [m.duty for m in ask(shared_name, question).matches] == [wanted]
+
+
+def test_a_longer_name_takes_precedence_for_caps_too(shared_name):
+    query = read_question(shared_name, "What is the liability cap for Halden One?")
+    assert query.party == "a"
+    assert query.caps
+    assert query.ambiguous_party is None
