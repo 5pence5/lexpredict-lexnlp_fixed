@@ -7,6 +7,7 @@ import re
 import time
 from dataclasses import dataclass, replace
 from decimal import Decimal
+from pathlib import Path
 
 import pytest
 from hypothesis import given, settings
@@ -345,6 +346,15 @@ def test_reports_escape_the_contract() -> None:
     assert "<script>" not in page
     assert "script</mark>&gt;" in page
     assert "# What changed" in to_markdown(replace(result, impacts=()))
+
+
+@pytest.mark.parametrize("index", [0, 1])
+def test_the_report_cannot_replace_either_version(tmp_path: Path, index: int) -> None:
+    files = [tmp_path / "old.txt", tmp_path / "new.txt"]
+    for path in files:
+        path.write_text(OLD, encoding="utf-8")
+    assert main([str(f) for f in files] + ["-o", str(files[index])]) == 2
+    assert files[index].read_text(encoding="utf-8") == OLD
 
 
 def test_command_line(tmp_path, capsys) -> None:  # type: ignore[no-untyped-def]

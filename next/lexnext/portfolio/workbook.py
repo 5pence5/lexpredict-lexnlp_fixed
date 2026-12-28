@@ -7,6 +7,7 @@ gets the mark that Excel gives to typed text, so it stays text when somebody edi
 
 from __future__ import annotations
 
+import hashlib
 import io
 import re
 import zipfile
@@ -15,6 +16,7 @@ from dataclasses import dataclass, field
 from datetime import date
 from decimal import Decimal
 from enum import IntEnum
+from pathlib import Path
 from typing import Final
 from urllib.parse import quote
 
@@ -117,7 +119,25 @@ def write_workbook(sheets: Sequence[Sheet]) -> bytes:
                     for n, target in enumerate(outside, 1)
                 )
                 add(f"xl/worksheets/_rels/sheet{number}.xml.rels", _RELS.format("".join(links)))
+        archive.comment = _mark(archive)
     return out.getvalue()
+
+
+def _mark(archive: zipfile.ZipFile) -> bytes:
+    """Remember the names and checksums of the parts without reopening the worksheets."""
+    digest = hashlib.sha256()
+    for item in archive.infolist():
+        digest.update(f"{item.filename}\0{item.file_size}\0{item.CRC}\n".encode())
+    return b"lexnext-workbook/1 " + digest.hexdigest().encode()
+
+
+def untouched_workbook(path: Path) -> bool:
+    """Return whether this is still the workbook the report writer saved."""
+    try:
+        with zipfile.ZipFile(path) as archive:
+            return archive.comment == _mark(archive)
+    except (OSError, ValueError, NotImplementedError, zipfile.BadZipFile):
+        return False
 
 
 # -- the parts of the file -----------------------------------------------------------
@@ -316,11 +336,14 @@ def _item(place: str, item: Item) -> str:
     elif isinstance(value, int):
         return f'<c r="{place}" s="{_style(item.look, _Format.COUNT)}">{formula}<v>{value}</v></c>'
     elif isinstance(value, Decimal):
-        # Excel keeps 15 digits. A longer number is written as text rather than changed.
-        if len(value.normalize().as_tuple().digits) <= _DIGITS and abs(value.adjusted()) < 300:
+        if not value.is_finite():
+            raise ValueError("a workbook number must be finite")
+        # normalize() rounds in the active decimal context. Count the original digits.
+        digits = value.as_tuple().digits
+        if not any(digits[_DIGITS:]) and abs(value.adjusted()) < 300:
             style = _style(item.look, _Format.NUMBER)
             return f'<c r="{place}" s="{style}">{formula}<v>{value:f}</v></c>'
-        value = f"{value:,f}"
+        value = str(value) if abs(value.adjusted()) >= _MOST_TEXT else f"{value:,f}"
     form = _Format.TYPED if starts_like_formula(value) else _Format.TEXT
     return (
         f'<c r="{place}" s="{_style(item.look, form)}" t="inlineStr">'

@@ -9,6 +9,7 @@ import sys
 from pathlib import Path
 
 from lexnext import open_document
+from lexnext._output import check_output, write_whole
 from lexnext.ai.errors import AIError
 from lexnext.ai.ollama import Ollama
 from lexnext.compare.api import compare
@@ -37,6 +38,12 @@ def main(arguments: list[str] | None = None) -> int:
         "-o", "--output", type=Path, metavar="FILE", help="write here instead of the screen"
     )
     options = parser.parse_args(arguments)
+    if options.output:
+        try:
+            check_output(options.output, (options.old, options.new))
+        except (ValueError, OSError) as error:
+            sys.stderr.write(f"Cannot write {options.output}: {error}\n")
+            return 2
     texts = []
     for path in (options.old, options.new):
         try:
@@ -58,7 +65,7 @@ def main(arguments: list[str] | None = None) -> int:
         output = to_markdown(result, options.party)
     if options.output:
         try:
-            options.output.write_text(output, encoding="utf-8")
+            write_whole(options.output, output.encode("utf-8"))
         except OSError as error:
             sys.stderr.write(f"Cannot write {options.output}: {error}\n")
             return 2

@@ -7,7 +7,6 @@ import csv
 import io
 import os
 import re
-import zipfile
 from collections.abc import Iterator, Sequence
 from datetime import date
 from decimal import Decimal
@@ -16,7 +15,7 @@ from typing import Final
 
 from .cells import COLUMNS, STATES, Cell, Column, Row, Source, State
 from .running import Portfolio
-from .schedule import Event, events
+from .schedule import Event, events, untouched_calendar
 from .workbook import (
     Item,
     Link,
@@ -25,6 +24,7 @@ from .workbook import (
     clean,
     file_address,
     starts_like_formula,
+    untouched_workbook,
     write_workbook,
 )
 
@@ -379,27 +379,26 @@ def _harmless(text: str) -> str:
 def free_name(path: Path) -> Path:
     """Return ``path``, or a numbered name when it holds something that would be lost.
 
-    A workbook that this package wrote and nobody has saved since may be replaced.
+    Only unchanged workbooks and calendars written by this package may be replaced.
     """
-    if not path.exists() or _is_untouched(path):
+    if _available(path):
         return path
     number = 2
-    while (other := path.with_name(f"{path.stem} ({number}){path.suffix}")).exists():
-        if _is_untouched(other):
-            break
+    while not _available(other := path.with_name(f"{path.stem} ({number}){path.suffix}")):
         number += 1
     return other
 
 
-def _is_untouched(path: Path) -> bool:
-    """Return whether a workbook is as we wrote it. Excel adds other parts when it saves."""
-    try:
-        with zipfile.ZipFile(path) as archive:
-            names = archive.namelist()
-    except (OSError, zipfile.BadZipFile):
+def _available(path: Path) -> bool:
+    if path.is_symlink():
         return False
-    ours = ["[Content_Types].xml", "_rels/.rels", "xl/workbook.xml", "xl/_rels/workbook.xml.rels"]
-    return names[:4] == ours and not any("sharedStrings" in n or "docProps" in n for n in names)
+    if not path.exists():
+        return True
+    if not path.is_file():
+        return False
+    if path.suffix.lower() == ".xlsx":
+        return untouched_workbook(path)
+    return path.suffix.lower() == ".ics" and untouched_calendar(path)
 
 
 __all__ = ["free_name", "to_csv", "to_workbook"]

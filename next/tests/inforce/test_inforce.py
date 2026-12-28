@@ -333,6 +333,13 @@ def files(tmp_path: Path) -> list[str]:
     return out
 
 
+@pytest.mark.parametrize("index", [0, 1, 2])
+def test_output_cannot_replace_a_signed_document(files: list[str], index: int) -> None:
+    before = Path(files[index]).read_bytes()
+    assert main([*files, "--format", "docx", "-o", files[index]]) == 2
+    assert Path(files[index]).read_bytes() == before
+
+
 def test_command_line(files: list[str], capsys: pytest.CaptureFixture[str]) -> None:
     assert main([*files, "--on", "2023-02-01", "--format", "text"]) == 0
     assert capsys.readouterr().out == CONTRACT
