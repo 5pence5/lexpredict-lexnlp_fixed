@@ -13,6 +13,7 @@ from xml.etree import ElementTree
 
 import pytest
 
+from lexnext.core.document import Document
 from lexnext.inforce import (
     History,
     Version,
@@ -102,6 +103,8 @@ def check(version: Version, texts: dict[str, str]) -> None:
         assert texts[s["document"]][at : at + size] == version.text[s["start"] : s["end"]]
     marked = mark(version)
     assert "".join(r.text for r, _ in marked.runs if r.kind != "removed") == version.text
+    rejected = "".join(r.text for r, _ in marked.runs if r.kind != "added")
+    assert rejected == texts[version.contract]
     shown = [p.number for _, points in marked.runs for p in points]
     assert sorted(shown) == [p.number for p in version.unclear if p.at]
 
@@ -182,6 +185,53 @@ def test_one_clause_over_time(history: History) -> None:
     assert "There is no such clause." in clause_to_markdown("3.2(c)", gone)
 
 
+def test_a_deletion_belongs_to_the_old_clause_and_its_parents(history: History) -> None:
+    for label in ("3", "3.2", "3.2(c)"):
+        (removed,) = history.clause(label)[-1].changes
+        assert (removed.clause, removed.action) == ("3.2(c)", "Clause deleted")
+    assert "Clause deleted" in clause_to_markdown("3.2(c)", history.clause("3.2(c)"))
+    assert len(history.clause("3.2(b)")) == 1
+    (following,) = history.clause("4")[-1].changes
+    assert (following.clause, following.action) == ("4", "Clause replaced")
+    assert "Clause deleted" not in clause_to_markdown("4", history.clause("4"))
+    assert history.clause("3.2(c)(ii)")[0].text is None
+
+
+def test_deleting_a_parent_records_the_change_for_its_children() -> None:
+    drop = SECOND.replace("Section 3.2(c)", "Section 3.2")
+    history = read_history(CONTRACT, [FIRST, drop])
+    for label in ("3.2(a)", "3.2(b)", "3.2(c)"):
+        before, after = history.clause(label)
+        assert before.text
+        assert after.text is None
+        (deleted,) = after.changes
+        assert deleted.clause == "3.2"
+
+
+def test_two_copies_of_one_source_range_have_independent_histories() -> None:
+    first = FIRST.partition("1. Section")[0] + (
+        '1. All references to "Buyer" in the Agreement are replaced with "Customer".'
+    )
+    second = SECOND.partition("1. Section")[0] + "1. Section 2.1 is hereby deleted."
+    history = read_history(CONTRACT, [first, second])
+    assert len(history.clause("2.1")) == 3
+    signed, renamed = history.clause("2.2")
+    assert "Buyer" in (signed.text or "")
+    assert "Customer" in (renamed.text or "")
+    assert [c.clause for c in renamed.changes] == ["2.2"]
+
+
+@pytest.mark.parametrize("final", ["$57", "$50"])
+def test_same_day_edits_include_superseded_instructions_even_on_reversal(final: str) -> None:
+    amend = SECOND.replace("$57", final)
+    history = read_history(CONTRACT, [FIRST, amend], dates={"amendment 2": "2023-03-01"})
+    signed, after = history.clause("2.1")
+    assert [(c.before, c.after) for c in after.changes] == [("$50", "$54"), ("$54", final)]
+    assert (signed.text == after.text) == (final == "$50")
+    assert history.clause("2.1", through="2023-02-28") == (signed,)
+    assert history.clause("2.1", through="2023-03-01") == (signed, after)
+
+
 # ------------------------------------------------------------- dates and warnings
 
 
@@ -210,6 +260,49 @@ def test_a_missing_amendment_is_noticed() -> None:
     history = read_history(CONTRACT, [SECOND])
     assert any("no amendment number 1" in w for w in history.warnings)
     assert not read_history(CONTRACT, [FIRST, SECOND]).warnings
+
+
+def test_an_amendment_can_start_on_the_first_representable_day() -> None:
+    dates = {"amendment 1": datetime.date.min, "amendment 2": datetime.date.max}
+    history = read_history(CONTRACT, [FIRST, SECOND], dates=dates)
+    assert [v.since for v in history.clause("2.1")] == [None, "0001-01-01", "9999-12-31"]
+
+
+def test_a_datetime_gives_its_calendar_day() -> None:
+    zone = datetime.timezone(datetime.timedelta(hours=5))
+    when = datetime.datetime(2025, 1, 2, 0, 15, tzinfo=zone)
+    history = read_history(CONTRACT, [FIRST], dates={"amendment 1": when})
+    assert history.dates == (datetime.date(2025, 1, 2),)
+    assert not history.on("2025-01-01").changes
+    version = history.on(when)
+    assert version.to_dict()["date"] == "2025-01-02"
+    assert version.changes[0].effective == "2025-01-02"
+
+
+def test_a_change_waits_for_both_its_own_day_and_the_amendment() -> None:
+    delayed = FIRST.replace("in its place.", "in its place effective 1 January 2025.")
+    history = read_history(CONTRACT, [delayed])
+    assert history.dates == (datetime.date(2023, 3, 1), datetime.date(2025, 1, 1))
+    (future,) = history.on("2024-12-31").later
+    assert future.effective == "2025-01-01"
+    price = history.clause("2.1")[-1]
+    assert price.since == price.changes[0].effective == "2025-01-01"
+    override = read_history(CONTRACT, [delayed], dates={"amendment 1": "2026-01-01"})
+    assert override.dates == (datetime.date(2026, 1, 1),)
+    price = override.clause("2.1")[-1]
+    assert price.since == price.changes[0].effective == "2026-01-01"
+    unknown = read_history(CONTRACT, [undated(delayed)])
+    assert not unknown.dates
+    assert not unknown.on("2026-01-01").changes
+    assert unknown.on().changes[0].effective is None
+
+
+def test_an_impossible_instruction_date_does_not_apply_the_change_immediately() -> None:
+    amendment = SECOND.replace("hereby deleted.", "hereby deleted effective 31 February 2026.")
+    version = read_history(CONTRACT, [FIRST, amendment]).on()
+    assert version.clause("3.2(c)") == "(c) collect empty Crates."
+    (point,) = version.doubts("3.2(c)")
+    assert "calendar date" in point.reason
 
 
 def test_missing_numbers_are_written_as_ranges() -> None:
@@ -254,6 +347,69 @@ def test_a_change_to_another_document_is_kept_apart() -> None:
     assert all("Security" not in p.instruction.text for p in version.unclear)
 
 
+@pytest.mark.parametrize("alias", ["Buyer", "Supplier", "Agreement"])
+def test_a_party_or_title_alias_is_not_a_definition_to_remove(alias: str) -> None:
+    change = FIRST.partition("1. Section")[0] + f'1. The definition of "{alias}" is deleted.'
+    version = read_history(CONTRACT, [change]).on()
+    assert version.text == CONTRACT
+    (point,) = version.unclear
+    assert point.term == alias
+    assert point.at is None
+
+
+def test_a_replaced_name_is_no_longer_an_editable_definition() -> None:
+    rename = FIRST.partition("1. Section")[0] + (
+        '1. Section 1 is amended by replacing the word "Crate" with "Bag".'
+    )
+    remove = SECOND.partition("1. Section")[0] + '1. The definition of "Crate" is deleted.'
+    version = read_history(CONTRACT, [rename, remove]).on()
+    assert '"Bag" means a crate of 20 kilograms of flour.' in version.text
+    (point,) = version.unclear
+    assert point.term == "Crate"
+
+
+def test_an_unquoted_mortgage_definition_ends_at_the_next_entry() -> None:
+    mortgage = Path(__file__).parents[2] / "dataset" / "texts" / "uk-equity-loan-mortgage.txt"
+    change = (
+        "AMENDMENT\n\nThis amendment is made on 20 June 2026.\n\n"
+        '1. The definition of "Bankrupt" is hereby deleted.\n'
+    )
+    history = read_history(mortgage, [change])
+    before = history.base.text
+    start = before.index("Bankrupt means")
+    end = before.index(";\n\nDefault Interest Rate means", start) + 1
+    version = history.on()
+    (deleted,) = version.changes
+    assert deleted.before == before[start:end]
+    assert version.text == before[:start] + before[end:]
+    assert len(version.consolidated.clauses) == len(history.base.clauses)
+    assert version.consolidated.find(None, "Bankrupt") is None
+    assert history.on("2025-01-01").consolidated.find(None, "Bankrupt") == (start, end)
+
+
+def test_approval_is_not_implied_by_reaching_the_amendment_date() -> None:
+    change = 'AMENDMENT\n\n1. The definition of "Crate" is hereby deleted upon approval.'
+    history = read_history(CONTRACT, [change], dates={"amendment 1": "2024-01-01"})
+    assert len(history.on("2023-12-31").later) == 1
+    for version in (history.on("2025-02-01"), history.on()):
+        assert version.text == CONTRACT
+        (point,) = version.unclear
+        assert point in version.doubts("1")
+        assert point.at is not None
+        assert version.text[slice(*point.at)] == '"Crate" means a crate of 20 kilograms of flour.'
+        assert "conditional" in point.reason
+
+
+def test_an_id_with_a_suffix_is_still_a_distinct_source() -> None:
+    contract = Document(CONTRACT, source_id="changes (2)")
+    amendments = [Document(text, source_id="changes") for text in (FIRST, SECOND)]
+    history = read_history(contract, amendments, dates={"changes (3)": "2025-01-01"})
+    assert "$54" in history.on("2024-12-31").text
+    version = history.on("2025-01-01")
+    assert "$57" in version.text
+    check(version, {"changes (2)": CONTRACT, "changes": FIRST, "changes (3)": SECOND})
+
+
 # ------------------------------------------------------------------------- output
 
 
@@ -292,7 +448,37 @@ def test_the_page_marks_changes_and_links_them(history: History) -> None:
     assert "1 March 2023" in page
 
 
+def test_the_page_only_links_to_visible_edits() -> None:
+    history = read_history(CONTRACT, [FIRST, SECOND.replace("$57", "$50")])
+    for version in (history.on("2023-01-01"), history.on()):
+        page = to_html(version, history)
+        ids = re.findall(r' id="([^"]+)"', page)
+        assert set(re.findall(r'href="#([^"]+)"', page)) <= set(ids)
+        assert len(ids) == len(set(ids))
+        assert "$54" not in "".join(r.text for r, _ in mark(version).runs)
+
+
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+
+
+def _wording(body: ElementTree.Element, *, accept: bool) -> str:
+    """Apply Word's insertions or deletions to both text runs and paragraph marks."""
+    skip = "del" if accept else "ins"
+    paragraphs = list(body.iter(f"{W}p"))[3:]  # title, summary, blank line
+    parts = []
+    for number, p in enumerate(paragraphs):
+        for child in p:
+            if child.tag in {f"{W}pPr", f"{W}{skip}"}:
+                continue
+            for node in child.iter():
+                if node.tag in {f"{W}t", f"{W}delText"}:
+                    parts.append(node.text or "")
+                elif node.tag == f"{W}tab":
+                    parts.append("\t")
+        omission = p.find(f"{W}pPr/{W}rPr/{W}{skip}")
+        if number + 1 < len(paragraphs) and omission is None:
+            parts.append("\n")
+    return "".join(parts)
 
 
 def test_word_file_has_tracked_changes_and_comments(history: History) -> None:
@@ -302,16 +488,30 @@ def test_word_file_has_tracked_changes_and_comments(history: History) -> None:
     with zipfile.ZipFile(io.BytesIO(data)) as package:
         body = ElementTree.fromstring(package.read("word/document.xml"))
         comments = ElementTree.fromstring(package.read("word/comments.xml"))
-    accepted = "\n".join("".join(t.text or "" for t in p.iter(f"{W}t")) for p in body.iter(f"{W}p"))
-    for line in version.text.splitlines():
-        assert line in accepted
+    assert _wording(body, accept=True) == version.text
+    assert _wording(body, accept=False) == CONTRACT
     authors = {e.get(f"{W}author") for tag in ("ins", "del") for e in body.iter(f"{W}{tag}")}
     assert authors == {"amendment 1", "amendment 2"}
     removed = "".join(t.text or "" for t in body.iter(f"{W}delText"))
     assert "$50" in removed
+    assert "$54" not in removed
+    assert "Either party may end it" not in removed  # only the notice period changed
     assert "(c) collect empty Crates." in removed
     (comment,) = comments
     assert "seasonal needs" in "".join(comment.itertext())
+
+
+def test_rejecting_an_edit_of_an_edit_restores_the_signed_clause() -> None:
+    more = SECOND.partition("1. Section")[0] + (
+        '1. Section 2.1 of the Agreement is amended by replacing "$54 for each" with "$60 per".'
+    )
+    contract = CONTRACT.replace("2. Price", "2.\tPrice").replace("\n", "\r\n")
+    version = read_history(contract, [FIRST, more]).on()
+    assert "$60 per Crate" in version.text
+    with zipfile.ZipFile(io.BytesIO(to_docx(version))) as package:
+        body = ElementTree.fromstring(package.read("word/document.xml"))
+    assert _wording(body, accept=False) == contract.replace("\r\n", "\n")
+    assert _wording(body, accept=True) == version.text.replace("\r\n", "\n")
 
 
 def test_word_file_with_odd_characters_is_still_xml() -> None:
@@ -359,6 +559,38 @@ def test_line_endings_of_the_contract_are_kept(files: list[str], tmp_path: Path)
     target = tmp_path / "now.txt"
     assert main([*files, "--on", "2023-02-01", "-o", str(target)]) == 0
     assert target.read_bytes().decode() == contract
+
+
+def test_clause_history_respects_the_cutoff_and_reports_deletions(
+    files: list[str], capsys: pytest.CaptureFixture[str]
+) -> None:
+    args = [*files, "--clause", "3.2(c)", "--format", "json"]
+    assert main([*args, "--on", "2024-11-14"]) == 0
+    (signed,) = json.loads(capsys.readouterr().out)
+    assert signed["text"] == "(c) collect empty Crates."
+    assert main([*args, "--on", "2024-11-15"]) == 0
+    signed, gone = json.loads(capsys.readouterr().out)
+    assert gone["text"] is None
+    (deleted,) = gone["changes"]
+    assert deleted["action"] == "Clause deleted"
+    assert deleted["instruction"]["document"] == "a2.txt"
+
+
+def test_an_undated_amendment_is_explained_for_a_single_clause(
+    files: list[str], capsys: pytest.CaptureFixture[str]
+) -> None:
+    Path(files[1]).write_text(undated(FIRST), encoding="utf-8")
+    assert main([*files[:2], "--clause", "2.1"]) == 0
+    shown = capsys.readouterr()
+    assert "No date was found" in shown.err
+    assert "$54" not in shown.out
+
+
+def test_two_different_dates_for_one_amendment_are_an_error(files: list[str]) -> None:
+    args = [*files, "--date", "a1.txt=2025-01-01", "--date", "a1.txt=2026-01-01"]
+    with pytest.raises(SystemExit) as error:
+        main(args)
+    assert error.value.code == 2
 
 
 @pytest.mark.parametrize("name", ["x.html", "x.json", "x.docx", "x.md", "x.txt"])

@@ -177,12 +177,11 @@ def _html_point(p: OpenPoint, *, link: bool) -> str:
     )
 
 
-def _html_change(c: AppliedChange) -> str:
+def _html_change(c: AppliedChange, *, link: bool) -> str:
     place = _place(c)
-    shown = c.at is not None
-    go = f' <a href="#t{c.number}">Show in the text</a>' if shown else ""
+    go = f' <a href="#t{c.number}">Show in the text</a>' if link else ""
     notes = "".join(f"<div>{escape(n)}.</div>" for n in c.notes)
-    gone = "" if shown or not c.after else "<div>A later change replaced these words.</div>"
+    gone = "" if c.at or not c.after else "<div>A later change replaced these words.</div>"
     return (
         f'<li class="change" id="c{c.number}"><b>{c.number}. {escape(c.action)}</b>'
         f"{', ' + escape(place) if place else ''}<br>"
@@ -191,7 +190,7 @@ def _html_change(c: AppliedChange) -> str:
     )
 
 
-def _html_text(version: Version) -> str:
+def _html_text(version: Version) -> tuple[str, set[int]]:
     out: list[str] = []
     seen: set[int] = set()
     last = 0
@@ -216,7 +215,7 @@ def _html_text(version: Version) -> str:
             + f"</{tag}>"
         )
         last = number if tag == "ins" else last
-    return "".join(out)
+    return "".join(out), seen
 
 
 def _timeline(history: History, version: Version) -> str:
@@ -248,7 +247,8 @@ def to_html(version: Version, history: History | None = None) -> str:
         f'<p class="soft">{escape(version.contract)}. {escape(summary(version))}</p>',
         *(f'<p class="note">{escape(w)}</p>' for w in version.warnings),
     ]
-    out.append('<p><a href="#text">Wording</a> · <a href="#changes">Changes</a></p>')
+    link = ' · <a href="#changes">Changes</a>' if version.changes else ""
+    out.append(f'<p><a href="#text">Wording</a>{link}</p>')
     if history is not None:
         out.append(_timeline(history, version))
     if version.unclear:
@@ -264,15 +264,16 @@ def to_html(version: Version, history: History | None = None) -> str:
         ("Terms that stand in an amendment only", version.beside),
         ("Changes to other documents", version.other_documents),
     )
+    wording, targets = _html_text(version)
     out += [
         '<h2 id="text">Wording</h2>',
         '<input type="checkbox" id="removed"> <label for="removed">Show removed words</label>',
-        f'<div class="text">{_html_text(version)}</div>',
+        f'<div class="text">{wording}</div>',
     ]
     if version.changes:
         out += [
             f'<h2 id="changes">Changes in this wording ({len(version.changes)})</h2><ol>',
-            *map(_html_change, version.changes),
+            *(_html_change(c, link=c.number in targets) for c in version.changes),
             "</ol>",
         ]
     for heading, points in groups:
