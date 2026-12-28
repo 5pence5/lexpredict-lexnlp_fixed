@@ -38,7 +38,11 @@ The expressions for missed signatures, local names, clipped document labels and 
 
 The words for invoice handling and distinguishing payment from other steps in `breach_topics.py` were written for this project on 2026-12-27 under the MIT licence. We tested them with invented agreements and the development split of the linked contracts.
 
+The past forms of invoice and transfer verbs, the quoted report checks and the distinction between a report and its own omission in `breach_topics.py`, `breach_reports.py` and `transfer_events.py` were written here on 2026-12-28 under the MIT licence. We used invented agreements.
+
 The checks on reports of missed invoice actions in `breach_reports.py` were written here on 2026-12-27 under the MIT licence. They use invented agreements and the development split of the linked contracts.
+
+The checks on clipped company mentions, repeated names and adverbs before a missed payment in `transfer_events.py`, `breach_topics.py` and `late_payments.py` were written here on 2026-12-28 under the MIT licence. We tested them on invented transfers and invoices.
 
 The phrases for identifying the recipient of documents, goods and access rights and the checks for local mentions of a company in `transfer_events.py` were written here on 2026-12-27 under the MIT licence. We checked them with invented agreements and the development split of the linked contracts.
 

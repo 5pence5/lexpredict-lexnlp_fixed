@@ -6,7 +6,7 @@ from __future__ import annotations
 import re
 from typing import Final
 
-from . import payment_events, remittances
+from . import breach_topics, payment_events, remittances
 from .breach_refs import makes_payment
 from .facts import Facts, Norm, Range, Term
 from .transfer_events import Recipients
@@ -431,7 +431,10 @@ def creditor(said: str, recipients: Recipients, start: int, *, failed: bool = Fa
         return None
     # A payee in the remedy itself may be a different person. For example,
     # the surety might pay an agent if the customer fails to pay the lender.
-    if failed and not any(m.start() <= pay.start() < m.end() for m in UNPAID.finditer(said)):
+    if failed and not (
+        any(m.start() <= pay.start() < m.end() for m in UNPAID.finditer(said))
+        or breach_topics.missed_position(said) == pay.start()
+    ):
         return None
     known, local = recipients.names_at(said, start)
     if not (recipient := payment_events.recipient(said, known)):
