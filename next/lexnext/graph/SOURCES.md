@@ -122,6 +122,8 @@ The expressions for the holder and scope of a specific conditional permission in
 
 The expressions for mandatory conditional actions and alternatives that depend on the object in `query.py` and `topics.py` were written here on 2026-12-27 under the MIT licence. We checked them on invented maintenance, insurance and reporting agreements.
 
+The checks for lists of signed documents and references cut short by annotation boundaries in `signature_events.py` and `signature_questions.py` were written here on 2026-12-28 under the MIT licence. They use the existing document grammar and invented agreements.
+
 The expressions for signing and executing a contract in `signature_events.py` and `signature_questions.py` were written here on 2026-12-27 under the MIT licence. We checked them on invented agreements involving amendments, reporting duties and multiple signers.
 
 Used to develop and measure them, and not shipped in the package:

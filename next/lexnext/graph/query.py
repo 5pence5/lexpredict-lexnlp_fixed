@@ -835,9 +835,7 @@ _PAYMENT: Final = re.compile(
 def _has_action(graph: ContractGraph, duty: Node, verb: str, topic: frozenset[str]) -> bool:
     """Look for the act itself, excluding actors, headings and separate conditions."""
     if item := signature_questions.document(topic, verb):
-        return signature_questions.matches(
-            item, signature_events.direct(_action_text(graph, duty, topic))
-        )
+        return signature_questions.command(graph, duty, _action_text(graph, duty, topic), item)
     if billing_questions.disputes_bill(topic, verb):
         return billing_questions.challenges(graph, duty, _action_text(graph, duty, topic))
     return mentions_act(_action_words(graph, duty, frozenset({stem(verb)})), verb, topic)
@@ -3007,8 +3005,11 @@ def _conditioned(
                 continue
             if direct and not payment_events.direct(text, _names_pattern(names, text)):
                 continue
-            if signing and not signature_questions.matches(
-                signing, signature_events.event(text, _names_pattern(names, text))
+            if signing and (
+                not signature_questions.single_condition(graph, part)
+                or not signature_questions.matches(
+                    signing, signature_events.event(text, _names_pattern(names, text))
+                )
             ):
                 continue
             if limit and not _same_limit(text, limit, strict):

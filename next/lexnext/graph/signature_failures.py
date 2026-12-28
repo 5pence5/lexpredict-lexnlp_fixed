@@ -49,20 +49,14 @@ class Signature:
         ):
             return False
         if norm.action:
-            action = text[slice(*norm.action)]
-            end = norm.action[1]
+            start, end = norm.action
         elif norm.bearer and norm.start <= norm.bearer[1] < norm.end:
-            action = text[norm.bearer[1] : norm.end]
-            end = norm.end
+            start, end = norm.bearer[1], norm.end
         else:
             return False
         if self.document:
-            # A clipped 'sign the contract' could continue 'amendment'.
-            return (
-                signature_events.direct(action) == self.document
-                and signature_events.direct(action + text[end : end + 40]) == self.document
-                and not signature_events.several(action)
-            )
+            return signature_events.single_action(text, start, end, self.document)
+        action = text[start:end]
         if not (command := _COMMAND.match(action)):
             return False
         return _literal(action[command.start("act") :]) == self.wording
@@ -89,10 +83,10 @@ def read(text: str, where: Range, parties: Parties, known: str) -> Signature:
         return Signature()
     actor = signature_events.actor(said, known)
     signer = parties.lookup(actor["name"]) if actor else None
+    start = where[1] - len(said)
     if not actor:
         # A short name can be an explicit mention here without being an
         # unambiguous alias everywhere in this contract.
-        start = where[1] - len(said)
         local = parties.named_in(start, start + failure.start())
         if len(local) == 1:
             a, b, signer = local[0]
@@ -102,14 +96,13 @@ def read(text: str, where: Range, parties: Parties, known: str) -> Signature:
         not actor
         or actor.end() != failure.start()
         or _UNLESS.match(said)
-        or signature_events.several(said)
+        or signature_events.several(text, start, where[1])
         or not (verb := _SIGN.search(failure[0]))
     ):
         return Signature()
-    document = signature_events.event(said, known, missed=True)
+    document = signature_events.document_at(said, failure.end())
     if document:
-        extended = said + text[where[1] : where[1] + 40]
-        if signature_events.event(extended, known, missed=True) != document:
+        if signature_events.document_at(text, start + failure.end()) != document:
             return Signature()
         return Signature(
             document, combined=bool(_JOIN.search(said, failure.start())), signer=signer
