@@ -56,7 +56,9 @@ _COMPANY: Final = re.compile(
     r"([A-Z][a-z][A-Za-z]{2,}),?\s+(?i:ltd|llc|llp|plc|inc|corp|corporation|limited|incorporated)\.?"
 )
 _FIRST: Final = re.compile(r"(?:the\s+)?([a-z]+)", re.I)
-_ARTICLE: Final = re.compile(r"\b(?:an?|the)\s+$", re.I)
+_ARTICLE: Final = re.compile(r"\b(?:an?|the)\s+", re.I)
+_WORD: Final = re.compile(r"\w+")
+_NEXT_LISTED: Final = re.compile(r"\s*,\s*\w+\s+(?:and|or)\b", re.I)
 # These can name an object of the transfer or a role, even when capitalised.
 _COMMON: Final = re.compile(
     r"(?i:accounts?|amounts?|balances?|bills?|capital|cash|charges?|claims?|commissions?|"
@@ -162,19 +164,39 @@ class Recipients:
         quotation can contain two copies of a name, only one of them tagged.
         In either case stay with the declared names.
         """
+        if not self._companies or start < 0 or not self.text.startswith(text, start):
+            return self.known, {}
+        end = start + len(text)
+        candidates = {
+            short: (a, b, owner)
+            for a, b, owner in self.parties.named_in(start, end)
+            if self._companies.get(short := self.text[a:b]) == owner
+        }
+        if not candidates:
+            return self.known, {}
+        # Read a long passage once, even if the same name occurs many times.
+        names = {short.casefold() for short in candidates}
+        positions: dict[str, int] = {}
+        for word in _WORD.finditer(self.text, start, end):
+            key = word[0].casefold()
+            if key in names:
+                positions[key] = -1 if key in positions else word.start()
+        last = start + len(text.rstrip())
+        articles = {m.end() for m in _ARTICLE.finditer(self.text, start, end)}
         local: dict[str, str] = {}
-        if self._companies and self.text.startswith(text, start):
-            for a, b, owner in self.parties.named_in(start, start + len(text)):
-                short = self.text[a:b]
-                if (
-                    self._companies.get(short) == owner
-                    and text.casefold().count(short.casefold()) == 1
-                    and not _ARTICLE.search(self.text, start, a)
-                ):
-                    local[short] = owner
-        known = self.known
-        if local:
-            known = "|".join((known, *local))
+        for short, (a, b, owner) in candidates.items():
+            if positions.get(short.casefold()) != a or a in articles:
+                continue
+            # An action may stop at "Arden" inside "Arden's agent" or
+            # "Arden and Pike". Check what follows in the original text.
+            if b == last and (
+                _JOINT.match(self.text, b)
+                or _NEXT_LISTED.match(self.text, b)
+                or not (_BREAK.match(self.text, b) or _ITEM.match(self.text, b))
+            ):
+                continue
+            local[short] = owner
+        known = "|".join((self.known, *local)) if local else self.known
         return known, local
 
     def missed(self, text: str, verb: str, start: int) -> str | None:

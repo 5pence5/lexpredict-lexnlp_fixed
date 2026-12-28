@@ -135,6 +135,12 @@ def without_description(said: str) -> str:
     return _DESCRIBES.sub(r"\1      ", said)
 
 
+def missed_at(failure: str, position: int) -> bool:
+    """Check the omitted verb itself, allowing forms such as "fails to promptly pay"."""
+    missed = _MISSED.search(failure)
+    return bool(missed and missed.start(1) == position)
+
+
 def missed_act(failure: str) -> str:
     """Read the verb in phrases such as 'is not inspected' or 'fails to inspect'."""
     missed = _MISSED.search(failure)
