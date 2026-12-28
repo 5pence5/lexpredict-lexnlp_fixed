@@ -170,6 +170,18 @@ def has_form(name: str) -> bool:
     )
 
 
+def longer_name_end(text: str, end: int, surface: str) -> int | None:
+    """Find where another company's name ends ("Acme" in "Acme Holdings, Inc.")."""
+    if has_form(surface):
+        return None
+    ahead = re.match(r"\s+(?:(?:[A-Z][\w\-]*|&),?\s+){1,3}", text[end : end + 60])
+    if ahead:
+        for gap in re.finditer(r"\S\s+", ahead[0]):
+            if form := FORM_RE.match(text, end + gap.end()):
+                return form.end()
+    return None
+
+
 def looks_organisational(name: str) -> bool:
     """Tell whether a name reads as an organisation and not a person."""
     words = re.findall(r"[a-z&]+", name.lower())

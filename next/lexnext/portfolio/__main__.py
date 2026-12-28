@@ -139,7 +139,7 @@ def main(arguments: Sequence[str] | None = None) -> int:
         show.end()
         written = _write(found, options.paths, output, today)
         if not options.no_calendar:
-            calendar = output.with_suffix(".ics")
+            calendar = free_name(output.with_suffix(".ics"))
             write_whole(
                 calendar, calendar_file(events(found.rows, today), today, remind=options.remind)
             )
@@ -177,8 +177,9 @@ def _summary(found: Portfolio, written: Sequence[Path]) -> str:
     failed = sum(row.status == "failed" for row in rows)
     partly = sum(row.status == "partly" for row in rows)
     checks = sum(row.to_check for row in rows)
-    copies = sum(row.same_as is not None for row in rows)
-    before = len(rows) - failed - copies - found.read_now
+    single = [row for row in rows if row.same_as is None]
+    copies = len(rows) - len(single)
+    before = sum(row.status != "failed" for row in single) - found.read_now
     told = f"{len(rows) - failed} of {len(rows)} files read"
     lines = [f"{told}, {before} of them in an earlier run" if before > 0 else told]
     if copies:
@@ -189,7 +190,6 @@ def _summary(found: Portfolio, written: Sequence[Path]) -> str:
         lines.append(f"{failed} not read: see the page Problems")
     lines.append(f"{checks} values to check")
     if any(row.findings is not None for row in rows):
-        single = [row for row in rows if row.same_as is None]
         points = sum(finding.sure for row in single for finding in row.findings or ())
         lines.append(f"{points} risks and gaps worth a look")
     lines += [f"wrote {path}" for path in written]

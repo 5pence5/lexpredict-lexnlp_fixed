@@ -25,6 +25,7 @@ from ._amounts import mend
 from ._bent import Bend, Unbent, find_bend, flatten
 from ._digital import _joined, _underline, open_page
 from ._page import Affine, Box, Page, Rule, Word, middle
+from .doubt import checked_rating
 
 if TYPE_CHECKING:
     import numpy as np
@@ -61,6 +62,15 @@ class OcrWord:
     """Words that were read as one line share this number."""
     other: str | None = None
     """What a second reader wrote here, if it differs."""
+
+    def __post_init__(self) -> None:
+        # Engines often return NumPy scalars. Origins must stay JSON-compatible
+        # and their confidence must be recognised by the reading-risk checks.
+        object.__setattr__(self, "confidence", checked_rating(self.confidence))
+        points = tuple((float(x), float(y)) for x, y in self.corners)
+        if len(points) != 4 or not all(math.isfinite(n) for p in points for n in p):
+            raise ValueError("an OCR word needs four corners with finite coordinates")
+        object.__setattr__(self, "corners", points)
 
 
 class OcrEngine(Protocol):
@@ -171,7 +181,7 @@ class RapidOcr:
         out: list[OcrWord] = []
         for number, (line, words) in enumerate(zip(result.txts, result.word_results, strict=True)):
             pieces = [
-                OcrWord(text, float(score), tuple((float(x), float(y)) for x, y in corners), number)
+                OcrWord(text, score, corners, number)
                 for text, score, corners in words
                 if text.strip() and corners is not None
             ]
@@ -459,12 +469,17 @@ def read_picture(picture: Picture, words: Sequence[OcrWord], scale: float, numbe
         Affine(scale, 0, 0, scale).then(level.inverse()).then(Affine(1 / scale, 0, 0, 1 / scale))
     )
     dark = _dark(picture)
+    # Keep the original pixel box with each placed word through filtering.
+    # Identical words on the same page can have different weights.
+    raw: dict[Word, OcrWord] = {}
     for line in lines:
-        page.words += _line_words(line, level, scale, number)
-    page.words = [w for w in page.words if not _is_speck(w, page)]
-    page.words = _without_dots(page.words)
+        placed = _line_words(line, level, scale, number)
+        for word, seen in zip(placed, line, strict=True):
+            if not _is_speck(word, page):
+                raw[word] = seen
+    page.words = _without_dots(list(raw))
     _even_sizes(page.words)
-    _find_bold(page.words, words, dark)
+    _find_bold(page.words, raw, dark)
     page.words = _unglued(page.words, dark, level.inverse(), scale)
     rules = _find_rules(dark, slant, scale)
     page.rules = _underline(page.words, [r for r in rules if _is_clear(r, page)])
@@ -577,20 +592,11 @@ def _dark(picture: Picture) -> Picture:
     return dark
 
 
-def _find_bold(words: Sequence[Word], raw: Sequence[OcrWord], dark: Picture) -> None:
+def _find_bold(words: Sequence[Word], raw: dict[Word, OcrWord], dark: Picture) -> None:
     """Mark words with thicker strokes than usual."""
-    by_text = {id(w): w for w in words}
-    if len(by_text) != len(raw):
-        # Specks were dropped, so match the rest by their text in order.
-        kept, position = [], 0
-        for word in words:
-            while raw[position].text != word.text or raw[position].confidence != word.confidence:
-                position += 1
-            kept.append(raw[position])
-            position += 1
-        raw = kept
     weights: list[float] = []
-    for word, seen in zip(words, raw, strict=True):
+    for word in words:
+        seen = raw[word]
         xs, ys = [int(x) for x, _ in seen.corners], [int(y) for _, y in seen.corners]
         cut = dark[max(0, min(ys)) : max(ys) + 1, max(0, min(xs)) : max(xs) + 1]
         weights.append(

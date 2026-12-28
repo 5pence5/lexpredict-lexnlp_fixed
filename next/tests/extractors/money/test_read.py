@@ -16,6 +16,82 @@ def only(text: str) -> Mention:
 
 
 @pytest.mark.parametrize(
+    ("sample", "kept"),
+    [
+        ("£4 {}", ["£4"]),
+        ("£4 {}s 2d.", ["£4"]),
+        ("£7 {}/12.", ["£7"]),
+        ("$5 1/{}", ["$5"]),
+        ("25 1/{} percent", []),
+        ("1/{} USD", []),
+        ("$30" + ", 000" * 15, []),
+    ],
+)
+def test_damaged_number_does_not_hide_nearby_amounts(sample: str, kept: list[str]) -> None:
+    text = "Pay $20. " + sample.format("9" * 4800) + " Then pay €8."
+    assert [text[m.start : m.end] for m in analyse(text).mentions] == ["$20", *kept, "€8"]
+
+
+def test_repeated_scanned_scales_do_not_hide_later_amounts() -> None:
+    text = "one " + "hundred " * 300 + "dollars. A later charge is £20."
+    found = only(text)
+    assert text[found.start : found.end] == "£20"
+
+
+@pytest.mark.parametrize("gap", ["\n", "\n\n", "\t", "   "])
+def test_scanned_thousands_do_not_join_the_next_cell_or_line(gap: str) -> None:
+    text = f"Pay $30,{gap}000"
+    found = only(text)
+    assert text[found.start : found.end] == "$30"
+
+
+@pytest.mark.parametrize("space", [" ", "\u00a0", "\u2007", "\u2009", "\u202f"])
+@pytest.mark.parametrize(
+    ("written", "value", "code"),
+    [
+        ("€1 234,50", "1234.50", "EUR"),
+        ("1 234,50 €", "1234.50", "EUR"),
+        ("$1 234", "1234", "USD"),
+        ("USD 10 000 000.00", "10000000.00", "USD"),
+        ("£12 345.6", "12345.6", "GBP"),
+        ("123 456 789,01 CHF", "123456789.01", "CHF"),
+    ],
+)
+def test_spaced_amount_includes_all_groups_and_cents(
+    space: str, written: str, value: str, code: str
+) -> None:
+    amount = written.replace(" ", space)
+    text = f"The customer pays {amount} per month."
+    found = analyse(text)
+    (mention,) = found.mentions
+    (term,) = found.terms
+    assert text[mention.start : mention.end] == amount
+    assert mention.quantity is not None
+    assert mention.quantity.value == Decimal(value)
+    assert mention.currency == code
+    assert term.term.evaluate().value == Decimal(value)
+
+
+@pytest.mark.parametrize(
+    ("text", "amounts"),
+    [
+        ("$5 500 shares", ["$5"]),
+        ("£10 250 days", ["£10"]),
+        ("€5 120 bps", ["€5", "120 bps"]),
+        ("USD 10 100%", ["USD 10", "100%"]),
+        ("€1 234/kg", ["€1 234"]),
+        ("£5 010s 6d.", ["£5 010s 6d."]),
+        ("$5 001/365", ["$5 001/365"]),
+        ("$5 1/2", ["$5 1/2"]),
+        ("$5\t500", ["$5"]),
+        ("$5\n500", ["$5", "500"]),  # two separate rows
+    ],
+)
+def test_thousands_and_nearby_counts(text: str, amounts: list[str]) -> None:
+    assert [text[m.start : m.end] for m in analyse(text).mentions] == amounts
+
+
+@pytest.mark.parametrize(
     ("text", "value", "currency"),
     [
         ("$1,234.50", "1234.5", "USD"),

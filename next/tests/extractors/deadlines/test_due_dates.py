@@ -18,6 +18,17 @@ US = get_calendar("US-FEDERAL")
 EFFECTIVE = 'This Agreement is made as of January 9, 2020 (the "Effective Date"). '
 
 
+def test_a_named_period_does_not_hide_a_later_named_date() -> None:
+    text = (
+        'Closing is 90 days after March 2, 2026 (the "Outside Date"). '
+        'Funding begins on May 5, 2026 (the "Funding Date").'
+    )
+    found = scan(text, day_first=False, cues=True)
+    contract = read_contract_time(text, found.dates, found.periods)
+    assert [d.term for d in contract.defined_periods] == ["Outside Date"]
+    assert [d.term for d in contract.defined_dates] == ["Funding Date"]
+
+
 def due(entry: TimelineEntry) -> str | None:
     return entry.due.date.isoformat() if entry.due else None
 
@@ -93,8 +104,9 @@ def test_a_named_term_and_an_unknown_start() -> None:
             "one Party notifying the other of a dispute", date(2021, 11, 10), "2022-01-09",
         ),
         (
+            # The second anniversary itself does not satisfy "more than".
             "more than two years after the claim accrues or becomes known, whichever is later",
-            "the claim accrues or becomes known, whichever is later", date(2022, 6, 20), "2024-06-20",
+            "the claim accrues or becomes known, whichever is later", date(2022, 6, 20), "2024-06-21",
         ),
         (
             "on the last day of the month in which the fifth anniversary of the Closing falls",

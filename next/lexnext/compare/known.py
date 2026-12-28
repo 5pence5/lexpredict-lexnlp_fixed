@@ -33,13 +33,37 @@ class Known:
 
     def __init__(self, stretches: Iterable[Stretch], old_text: str, new_text: str) -> None:
         """Check the stretches and put them in order."""
-        self._items = sorted((s.old, s.new, s.length) for s in stretches)
-        self._starts = [s[0] for s in self._items]
-        for old, new, length in self._items:
-            fits = old >= 0 and new >= 0 and length >= 0
-            if not fits or old_text[old : old + length] != new_text[new : new + length]:
+        places = []
+        for stretch in stretches:
+            old, new, length = stretch.old, stretch.new, stretch.length
+            if (
+                any(type(n) is not int for n in (old, new, length))
+                or length < 0
+                or not 0 <= old <= len(old_text) - length
+                or not 0 <= new <= len(new_text) - length
+            ):
+                raise ValueError("same requires integer positions and lengths within both texts")
+            if length:
+                places.append((old, new, length))
+        self._items: list[tuple[int, int, int]] = []
+        for old, new, length in sorted(places):
+            if self._items:
+                a, b, size = self._items[-1]
+                if old <= a + size and new - old == b - a:
+                    self._items[-1] = a, b, max(size, old + length - a)
+                    continue
+                if old < a + size:
+                    raise ValueError("conflicting stretches in same overlap in the old text")
+            self._items.append((old, new, length))
+        end = 0
+        for old, new, length in sorted(self._items, key=lambda item: item[1]):
+            if new < end:
+                raise ValueError("conflicting stretches in same overlap in the new text")
+            end = new + length
+            if old_text[old : old + length] != new_text[new:end]:
                 msg = f"The texts differ at {old} in the old and {new} in the new version."
                 raise ValueError(msg)
+        self._starts = [s[0] for s in self._items]
 
     def __bool__(self) -> bool:
         """Return whether anything is known."""

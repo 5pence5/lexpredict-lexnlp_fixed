@@ -27,6 +27,16 @@ def test_tokens_know_where_they_are(model: LocalModel):
     assert [text[a:b] for a, b in piece.spans] == ["", "The", "tenant", "shall", "pay", ""]
 
 
+def test_first_ids_match_the_first_piece_even_when_there_are_more(model: LocalModel):
+    texts = ["pay", "the tenant shall pay " * 40, "", "café"]
+    pieces = model.tokenize(texts)
+    assert len(pieces) > len(texts)
+    assert model.first_ids(texts) == [
+        next(p.ids for p in pieces if p.text == index) for index in range(len(texts))
+    ]
+    assert model.first_ids([]) == []
+
+
 def test_nothing_is_lost_from_a_long_text(model: LocalModel):
     text = "the tenant shall pay " * 5
     pieces = model.tokenize(["pay", text])

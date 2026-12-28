@@ -19,7 +19,9 @@ for e in result:
 ```
 
 - **Forms.** Filled form fields and typed notes are part of the text.
-- **Running text.** Words come in reading order, also from two columns. A sentence that runs over a page break stays one sentence. Headers, footers, page numbers, line numbers and filing stamps are taken out of it.
+- **Running text.** Words come in reading order, also from two columns. A sentence that runs over consecutive pages stays one sentence. Headers, footers, page numbers, line numbers and filing stamps are taken out of it.
+- **Selected pages.** `read_pdf(file, pages=[1, 2, 5])` reads those pages in that order. Between pages 2 and 5 the reader puts `[…]` on a line of its own, outside all blocks. Its `reading.gap` annotation records the page numbers as `before` and `after`. The same break appears where a page has no readable body or pages are read in reverse order. A break has no word coordinates.
+- **Extraction across gaps.** Pass the whole `Document` to `extract` so each run of consecutive pages is read separately. For example, a deadline on page 5 cannot finish an obligation on page 2. References and definitions across the gap may go unresolved. Passing `doc.text` alone loses this boundary. A literal `[…]` in a contract has no special meaning.
 - **Structure.** Headings, clauses and sub-clauses with their full number (`4.2(b)(ii)`), schedules, contents lists, footnotes and tables.
 - **Positions.** Every word knows its page and its box, in points from the top left of the page as it is shown.
 - **Scans.** Pages without text that can be trusted are read from their picture. Slanted and sideways pages are put straight first. Each word then also has a confidence.
@@ -56,11 +58,12 @@ from lexnext.readers.pdf import LocalModel, SecondOpinion, read_pdf
 doc = read_pdf("fax.pdf", engine=SecondOpinion(LocalModel("http://127.0.0.1:8080")))
 ```
 
-- **It never adds a word** where the usual engine saw none, and a number that looks nothing like what the engine saw is not taken over.
+- **Word boundaries.** The second reader can fix spacing. It cannot merge over an unmatched word or borrow a word from another line.
 - **Where both agree**, a word counts as sure: 0.2% of 11,600 such words were wrong.
-- **Where they differ**, the better reading is taken. The other one is in the attribute `other_reading` of the word's origin. A number whose digits differ is always marked as doubtful.
+- **Where they differ**, check `other_reading` on the word's origin. The reader keeps the first version for changes such as losing a negation, a minus sign, a percentage mark or a decimal point. Losing or gaining a digit also keeps the first reading, except for a leading `5` that looks like a dollar sign. Both digit and currency disagreements are marked as doubtful. A real correction can be missed, so check disputed amounts and clause numbers on the page.
+- **Disputed clause numbers.** Suppose the first reader sees `2.1`, the second sees `2.`, and the numbers on either side are `1.` and `3.` at the same margin. The clause can have `label.full == "2"` and `label.origin == "inferred"`. The text still says `2.1`. A following `2.2` rules out that repair.
 
-The share of amounts, dates and percentages that came out right, and in brackets how many wrong ones were in the text **without a mark**:
+The table below records earlier measurements, before these checks on disagreements. It shows the share of amounts, dates and percentages that came out right. Brackets give the number of wrong ones in the text **without a mark**.
 
 | Pages | Values | Engine alone, before | Engine alone, now | With the second reader |
 |---|---|---|---|---|
@@ -97,7 +100,7 @@ On a fax a comma looks like a full stop and `$` like `S`. Where an amount as rea
 
 Without the second row, digital PDFs work and scanned pages are reported in `doc.issues`. The OCR models come with `rapidocr`, about 27 MB. Nothing is sent over the network, unless you set up a second reader.
 
-To use another OCR engine, pass `engine=` an object with a `name` and a `read(picture)` method that returns `OcrWord`s. The reader does the rest: straightening, bold type, rules, columns, tables and numbering.
+To use another OCR engine, pass `engine=` an object with a `name` and a `read(picture)` method that returns `OcrWord`s. Each word has a confidence from 0 to 1 and four finite pixel coordinates in clockwise order from the top left. The reader handles straightening, bold type, rules, columns, tables and numbering.
 
 PDFium cannot be used by two threads at once, so with `limits=None` threads take turns when they open pages, and only OCR runs side by side. With the usual limits each file has its own process, so threads can read many files at once.
 
@@ -143,6 +146,7 @@ doc = read_pdf("my-own.pdf", limits=None)  # no limits, in this process
 | `pdf.page_flattened` | The paper was bent, and the lines were made straight before reading |
 | `pdf.page_turned` | A page was sideways or upside down |
 | `pdf.page_damaged` | A page could not be opened. The others were read |
+| `pdf.page_gap` | Two runs of body text came from pages that do not follow one another. Check the pages on either side before relying on the text |
 | `pdf.unshown_field` | A form field has a value that the page does not show |
 | `pdf.mixed_lines` | Many words of a page stand higher or lower than the next word of their line, so the lines may be mixed together. Compare that page with the PDF before you use it |
 | `pdf.unseen_text` | A page has text that a person cannot see, such as white letters on white paper. It is in the result all the same, so look at it before you trust what was found on that page: it may be there to mislead a program. Text behind a picture or a box is not noticed |

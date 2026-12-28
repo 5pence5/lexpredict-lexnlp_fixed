@@ -125,6 +125,8 @@ class Hint:
     """Whether the line before ends with a colon, so that a list is likely to start inside it."""
     fenced: bool = False
     """Whether the line cannot carry a label, as on a contents page."""
+    alternative: Reading | None = None
+    """A second OCR reading supported by the numbering around this line."""
 
 
 @dataclass(slots=True)
@@ -464,6 +466,8 @@ def decode(lines: Sequence[Hint]) -> list[Found]:
             )
             if r.cost < 6 and any(r.value or (1,))
         ]
+        if line.alternative is not None:
+            options.append(line.alternative)
         if not options:
             if line.starts > 0.4 and _OPENING.fullmatch(line.text):
                 beam = _after_opening(beam)

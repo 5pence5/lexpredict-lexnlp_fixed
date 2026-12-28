@@ -107,7 +107,9 @@ def extract(
     """Find everything asked for in one document.
 
     Args:
-        text: The document. It is never changed.
+        text: The document. It is never changed. Where a reader marked a
+            ``reading.gap``, the two sides are read independently. All positions
+            in the result refer to the original document.
         locale: BCP 47 tag, or ``None`` to work out the language from the text. Give it
             when you know it: only a region settles which part of 1/2/2027 is the month.
             ``en-GB`` falls back to ``en``. Plug-ins for any language always run.

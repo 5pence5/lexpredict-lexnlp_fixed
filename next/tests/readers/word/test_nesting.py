@@ -101,6 +101,17 @@ def test_untidy_numbers_need_a_neighbour(lines: list[str], expected: str) -> Non
     assert nest(*lines) == expected
 
 
+def test_a_confirmed_parent_can_prove_the_next_clause_but_only_nearby() -> None:
+    lines = ["1 First", "1.1 The terms are binding."]
+    assert nest(*lines, "2 Second", "3 Third") == "1<-  1.1<1  2<-  3<-"
+    assert nest(*lines, *(["Ordinary text."] * 41), "2 Second") == "1<-  1.1<1"
+
+
+def test_a_subclause_must_be_one_of_the_next_three_paragraphs_to_prove_a_number() -> None:
+    assert nest("1 First", "x", "x", "1.1 Terms") == "1<-  1.1<1"
+    assert nest("1 First", "x", "x", "x", "1.1 Terms") == "1.1<-"
+
+
 @pytest.mark.parametrize(
     ("line", "label", "value"),
     [

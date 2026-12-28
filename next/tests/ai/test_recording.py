@@ -20,12 +20,22 @@ def request(document: str) -> Request:
 
 def test_a_recording_gives_the_same_answer(tmp_path) -> None:
     path = tmp_path / "replies.jsonl"
-    recorder = Recorder(Fake(points(("The fee is $5.", TEXT))), path)
+    recorder = Recorder(Fake(points(("The fee is $5 per year.", TEXT))), path)
     first = Asker(recorder).ask(TEXT, "What is the fee?")
     again = Asker(Replay(path)).ask(TEXT, "What is the fee?")
     assert first
     assert again.statements == first.statements
     assert [c.request_sha256 for c in again.calls] == [c.request_sha256 for c in first.calls]
+
+
+def test_replay_still_refuses_an_answer_that_drops_the_unit(tmp_path) -> None:
+    path = tmp_path / "replies.jsonl"
+    recorder = Recorder(Fake(points(("The fee is $5.", TEXT))), path)
+    first = Asker(recorder).ask(TEXT, "What is the fee?")
+    again = Asker(Replay(path)).ask(TEXT, "What is the fee?")
+    assert first.status == "withheld"
+    assert again.status == first.status
+    assert not again.statements
 
 
 def test_every_character_and_number_comes_back(tmp_path) -> None:

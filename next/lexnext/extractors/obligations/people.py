@@ -9,6 +9,9 @@ from collections import Counter
 from . import lexicon as lx
 from .tokens import Token
 
+# The tokenizer keeps a dotted abbreviation and its optional final stop together.
+# Both "Alder, L.L.C" and "Alder, L.L.C." need to pass the comma in one noun phrase.
+_DOTTED = ("l.l.c", "l.l.p", "l.p", "p.l.c", "n.v", "b.v", "s.a")
 _COMPANY = frozenset(
     [
         "inc",
@@ -23,13 +26,10 @@ _COMPANY = frozenset(
         "limited",
         "incorporated",
         "co.",
-        "l.p",
         "lp",
         "llp",
-        "n.v",
-        "b.v",
-        "s.a",
         "ag",
+        *(form + stop for form in _DOTTED for stop in ("", ".")),
     ]
 )
 _QUOTED = re.compile(

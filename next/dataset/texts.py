@@ -30,7 +30,7 @@ _CUT = re.compile(r"(?<=[^\n]{60}[\w,’')])\n+(?=[^\n]*\S)(?!" + _MARKER.patter
 
 
 def sources() -> dict[str, dict[str, Any]]:
-    return tomllib.loads((HERE / "sources.toml").read_text())["contract"]
+    return tomllib.loads((HERE / "sources.toml").read_text(encoding="utf-8"))["contract"]
 
 
 def download(url: str, cache_dir: Path) -> Path:

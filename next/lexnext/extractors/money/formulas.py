@@ -406,6 +406,8 @@ class FormulaReader:
 
     def _operator(self, i: int) -> tuple[str, int] | None:
         """Return the arithmetic word at ``i`` and the position after it."""
+        if i in self.by_first:
+            return None  # the sign in a negative amount belongs to the amount
         word, following = self.low(i), self.low(i + 1)
         if word == "+" and (
             self.tokens[i - 1].end == self.tokens[i].start or i + 1 not in self.by_first

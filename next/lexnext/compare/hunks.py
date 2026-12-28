@@ -138,6 +138,21 @@ def _between(
         i, j = a + 1, b + 1
 
 
+def shared(
+    old: Sequence[Token],
+    new: Sequence[Token],
+    old_text: str,
+    new_text: str,
+    pinned: Sequence[tuple[int, int]],
+) -> Iterator[tuple[int, int]]:
+    """Yield matching token positions between edits, respecting a redline's known pairs."""
+    i = j = 0
+    for i1, i2, j1, j2 in _between(old, new, old_text, new_text, pinned):
+        yield from zip(range(i, i1), range(j, j1), strict=True)
+        i, j = i2, j2
+    yield from zip(range(i, len(old)), range(j, len(new)), strict=True)
+
+
 def diff(
     old: Sequence[Token],
     new: Sequence[Token],

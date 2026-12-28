@@ -72,18 +72,29 @@ _SMALLEST: Final = 4
 _PAPER: Final = frozenset({"", "auto", "ffffff"})
 
 
-def _has_unseen_text(body: ET.Element) -> bool:
+def _has_unseen_text(body: ET.Element, revisions: Revisions) -> bool:
     """Return whether a run is white on white paper, or tiny. Such text may be there for programs.
 
     Only what a run itself says is looked at. White text in a table, or under a shade or
     highlight, is usually a heading on a dark ground, so it is left alone.
     """
+    gone = {
+        "original": {"w_ins", "w_moveTo"},
+        "final": {"w_del", "w_moveFrom"},
+        "all": set(),
+    }[revisions]
     todo = [(body, False)]
     while todo:
         parent, dark = todo.pop()
         for element in parent:
+            if element.tag in gone:
+                continue
             if element.tag != "w_r":
                 looks = element.find("w_pPr") if element.tag == "w_p" else None
+                if looks is not None and revisions == "original":
+                    old = looks.find("w_pPrChange/w_pPr")
+                    if old is not None:
+                        looks = old
                 shaded = element.tag in {"w_tbl", "w_txbxContent"} or _is_shaded(looks)
                 todo.append((element, dark or shaded))
                 continue
@@ -91,12 +102,20 @@ def _has_unseen_text(body: ET.Element) -> bool:
             if look is None:
                 todo.append((element, dark))
                 continue
+            if revisions == "original":
+                old = look.find("w_rPrChange/w_rPr")
+                if old is not None:
+                    look = old
+            if is_on(look.find("w_vanish")):
+                continue
             size = int_child(look, "w_sz")
             color = look.find("w_color")
             white = color is not None and color.get("w_val", "").lower() == "ffffff"
             pale = white and not dark and not _is_shaded(look)
             tiny = size is not None and 0 < size <= _SMALLEST
-            if (pale or tiny) and any((t.text or "").strip() for t in element.iter("w_t")):
+            if (pale or tiny) and any(
+                (t.text or "").strip() for t in element if t.tag in {"w_t", "w_delText"}
+            ):
                 return True
     return False
 
@@ -140,7 +159,13 @@ def read_all(
     """Read one file in several ways."""
     data = read_source(source)
     if limits is None:
-        return [_Reader(Package(data), r).read() for r in revisions]
+        package = Package(data)
+        if len(revisions) == 1:
+            return [_Reader(package, revisions[0]).read()]
+        # Charge the main part to every view. A note used only by one
+        # version must not eat into the other version's allowance.
+        shared = _Shared(package.xml(package.main))
+        return [_Reader(package.another_view(), r).read(shared) for r in revisions]
     answer = read_apart(
         f"{__name__}:work",
         data,
@@ -163,6 +188,16 @@ def work(data: bytes, options: dict[str, Any], alive: Callable[[], None]) -> Ans
     except WordReadError as error:
         return {"error": error.code, "message": error.message}
     return {"documents": [as_json(d) for d in found]}
+
+
+@dataclass(slots=True)
+class _Shared:
+    """The read-only body and its original numbers, only for views of one file."""
+
+    root: ET.Element
+    items: list[BlockItem] | None = None
+    issues: tuple[str, ...] = ()
+    numbers: dict[tuple[str, int], str] | None = None
 
 
 class _Reader:
@@ -205,21 +240,47 @@ class _Reader:
             self._report("word.missing_part")
             return None
 
-    def read(self) -> Document:
+    def _stories(self, name: str, root: ET.Element) -> StoryReader:
+        return StoryReader(
+            name, root, self._styles, self._report, original=self._revisions == "original"
+        )
+
+    def _body(self, root: ET.Element, body: ET.Element, shared: _Shared | None) -> list[BlockItem]:
+        if shared is None:
+            return self._stories(self._package.main, root).blocks(body)
+        if shared.items is not None:
+            for code in shared.issues:
+                self._report(code)
+            return shared.items
+        # A tracked change of style may give the runs themselves different
+        # properties in each view. In that case share only the XML.
+        if any(node.tag in {"w_pPrChange", "w_rPrChange"} for node in body.iter()):
+            return self._stories(self._package.main, root).blocks(body)
+        prior = set(self._codes)
+        shared.items = self._stories(self._package.main, root).blocks(body)
+        shared.issues = tuple(code for code in self._codes if code not in prior)
+        return shared.items
+
+    def read(self, shared: _Shared | None = None) -> Document:
         """Read every story in turn."""
-        main = self._package.main
-        root = self._package.xml(main)
+        root = shared.root if shared is not None else self._package.xml(self._package.main)
         body = root.find("w_body")
         if body is None:
             raise WordReadError("word.no_document", "the file holds no Word document")
-        if _has_unseen_text(body):
+        if _has_unseen_text(body, self._revisions):
             self._report("word.unseen_text")
-        stories = StoryReader(main, root, self._styles, self._report)
-        items = stories.blocks(body)
+        items = self._body(root, body, shared)
         out = self._out
         if self._revisions != "original":
-            self._number_before(items)
-        out.story(self._view.lay_out(items, self._view.counters()))
+            if shared is not None and shared.numbers is not None:
+                out.before = shared.numbers
+            elif _has_changes(items):
+                original = View(self._styles, self._numbering, "original", lambda _: None)
+                out.before = _numbers(original.lay_out(items, original.counters()))
+        shown = self._view.lay_out(items, self._view.counters())
+        if self._revisions == "original" and shared is not None and shared.items is not None:
+            shared.numbers = _numbers(shown) if _has_changes(items) else {}
+        out.story(shown)
         settings = self._part("settings")
         sections = _sections(root)
         for kind in ("footnote", "endnote"):
@@ -244,16 +305,6 @@ class _Reader:
             metadata=tuple(self._metadata(settings).items()),
         )
 
-    def _number_before(self, items: list[BlockItem]) -> None:
-        """Work out the numbers as they were before the tracked changes."""
-        if not _has_changes(items):
-            return
-        view = View(self._styles, self._numbering, "original", lambda _: None)
-        for line in _lines(view.lay_out(items, view.counters())):
-            source = line.source
-            if line.number is not None:
-                self._out.before[(source.part, source.index)] = line.number.text.strip()
-
     def _notes(self, kind: str, sections: list[ET.Element], settings: ET.Element | None) -> None:
         calls = [call for call in self._out.calls if call.kind == kind]
         name = self._part_name(kind + "s")
@@ -262,7 +313,7 @@ class _Reader:
         part = self._xml(name)
         if part is None:
             return
-        stories = StoryReader(name, part, self._styles, self._report)
+        stories = self._stories(name, part)
         notes = {note.get("w_id", ""): note for note in part.findall("w_" + kind)}
         rules = [NoteRules.read(kind, section, settings) for section in (*sections, None)]
         if any(rule.restart == "eachPage" for rule in rules):
@@ -332,7 +383,7 @@ class _Reader:
                 part = self._xml(link.target)
                 if part is None:
                     continue
-                stories = StoryReader(link.target, part, self._styles, self._report)
+                stories = self._stories(link.target, part)
                 shown = self._view.lay_out(stories.blocks(part), counters)
                 if key not in printed:
                     text = printed_text(shown).strip()
@@ -349,7 +400,7 @@ class _Reader:
         part = self._xml(name) if name is not None else None
         if name is None or part is None:
             return
-        stories = StoryReader(name, part, self._styles, self._report)
+        stories = self._stories(name, part)
         by_paragraph: dict[str, str] = {}
         for comment in part.findall("w_comment"):
             for paragraph in comment.iter("w_p"):
@@ -518,6 +569,14 @@ def _ends_with(label: str, end: str) -> bool:
         return False
     before = label[: -len(end)][-1:]
     return not (before.isalnum() and end[0].isalnum())
+
+
+def _numbers(shown: list[Shown]) -> dict[tuple[str, int], str]:
+    return {
+        (line.source.part, line.source.index): line.number.text.strip()
+        for line in _lines(shown)
+        if line.number is not None
+    }
 
 
 def _lines(shown: list[Shown]) -> list[Line]:

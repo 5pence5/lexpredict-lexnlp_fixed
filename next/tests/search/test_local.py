@@ -1,10 +1,11 @@
 import json
+import shutil
 import subprocess
 import sys
 
 import pytest
 
-from lexnext.models import ModelUnavailableError
+from lexnext.models import ModelFileError, ModelUnavailableError
 from lexnext.search import ClauseSearch
 from lexnext.search.local import LONGEST, LocalRanker
 from tests.models.tiny import VOCABULARY, tokenizer
@@ -78,3 +79,84 @@ def test_search_with_a_packed_model(trained):
     text = "1. Rent. The tenant shall pay.\n\n2. Pets. The tenant shall not keep dogs here."
     hits = ClauseSearch(LocalRanker(trained)).search(text, "tenant pay")
     assert {text[h.span.start] for h in hits} == {"1", "2"}
+
+
+@pytest.mark.parametrize("wrong", ["labels", "files"])
+def test_a_model_for_another_task_is_refused(trained, tmp_path, wrong):
+    path = shutil.copytree(trained, tmp_path / "model")
+    manifest = path / "model.json"
+    data = json.loads(manifest.read_bytes())
+    if wrong == "labels":
+        data["labels"]["score"] = ["unrelated"]
+    else:
+        del data["files"]["head"]
+    manifest.write_text(json.dumps(data))
+    with pytest.raises(ModelFileError, match="clause search"):
+        LocalRanker(path)
+
+
+@pytest.mark.parametrize(
+    ("network", "shape", "value"),
+    [
+        ("encoder", (1, 1, 32), 0),
+        ("encoder", (2, 5, 32), 0),
+        ("head", (1, 2), 0),
+        ("head", (2, 1), 0),
+        ("head", (1, 1), float("inf")),
+        ("head", (1, 1), float("nan")),
+    ],
+)
+def test_one_finite_score_is_required_for_each_pair(trained, monkeypatch, network, shape, value):
+    np = pytest.importorskip("numpy")
+    ranker = LocalRanker(trained)
+    run = ranker._model.run
+
+    def broken(name, **inputs):
+        return [np.full(shape, value, dtype=np.float32)] if name == network else run(name, **inputs)
+
+    monkeypatch.setattr(ranker._model, "run", broken)
+    with pytest.raises(ModelFileError, match=network):
+        ranker.scores("the tenant", ["pay"])
+
+
+def test_equal_token_sequences_run_once_and_return_in_order(trained, monkeypatch):
+    ranker = LocalRanker(trained, threads=1)
+    run = ranker._model.run
+    pairs = []
+
+    def count(name, **inputs):
+        if name == "encoder":
+            pairs.append(inputs["ids"][0])
+        return run(name, **inputs)
+
+    prefix = "the tenant shall pay " * LONGEST
+    passages = ["the tenant", prefix + "pay", "pay", "the tenant", prefix + "tenant"]
+    expected = [ranker.scores("pay", [p])[0] for p in passages]
+    monkeypatch.setattr(ranker._model, "run", count)
+    assert ranker.scores("pay", passages) == expected
+    assert len(pairs) == 3
+    assert ranker.scores("pay", []) == []
+
+
+def test_a_model_with_a_shorter_window_never_receives_too_many_tokens(
+    trained, tmp_path, monkeypatch
+):
+    path = shutil.copytree(trained, tmp_path / "model")
+    manifest = path / "model.json"
+    data = json.loads(manifest.read_bytes())
+    data["max_tokens"] = 12
+    manifest.write_text(json.dumps(data))
+    ranker = LocalRanker(path)
+    run = ranker._model.run
+
+    def limited(name, **inputs):
+        if name == "encoder":
+            (pair,) = inputs["ids"]
+            assert len(pair) == 12
+            assert pair[0] == 1
+            assert pair[-1] == 2
+            assert pair.count(2) == 2
+        return run(name, **inputs)
+
+    monkeypatch.setattr(ranker._model, "run", limited)
+    assert ranker.scores("the tenant " * 10, ["shall pay " * 10])

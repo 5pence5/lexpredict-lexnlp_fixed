@@ -7,11 +7,12 @@ long it lasts is looking for "term", "period" and "expire".
 
 from __future__ import annotations
 
+import math
 import re
 from collections.abc import Sequence
 from typing import Final, Protocol
 
-from lexnext.ai.reading import Passage, Window, cost, relevance
+from lexnext.ai.reading import Passage, PassageIndex, Window
 from lexnext.core.model import Span
 
 
@@ -100,11 +101,17 @@ class WordSearch:
     def scores(self, text: str, spans: Sequence[Span], query: str) -> tuple[float, ...]:
         """Score each span. See :class:`ClauseSearch`."""
         passages = [Passage(number, span) for number, span in enumerate(spans, 1)]
-        found = relevance(text, passages, contract_words(query))
+        return self.rank(PassageIndex(text, passages), query)
+
+    def rank(self, index: PassageIndex, query: str) -> tuple[float, ...]:
+        """Score passages already prepared for a batch of questions."""
+        found = index.relevance(contract_words(query))
         if not _AT_THE_START.search(query):
             return found
         bonus = _START_WEIGHT * (max(found, default=0.0) or 1.0)
-        return tuple(s + bonus * (p.start < _START) for s, p in zip(found, spans, strict=True))
+        return tuple(
+            s + bonus * (p.span.start < _START) for s, p in zip(found, index.passages, strict=True)
+        )
 
 
 def contract_words(question: str) -> str:
@@ -130,6 +137,50 @@ def _with_its_list(text: str, passages: Sequence[Passage], index: int) -> range:
 _GOES_ON: Final = re.compile(r":[\s\u2013\u2014-]*\Z")
 
 
+class _Waiting:
+    """Find the highest-ranked remaining passage that fits, in logarithmic time.
+
+    The leaves are token counts in rank order. Each parent holds the lesser count of
+    its two children. A request with room for a short passage can then skip a whole
+    run of long ones, even when reading a contract to the end in small windows.
+    """
+
+    def __init__(self, scores: Sequence[float], costs: Sequence[int]) -> None:
+        self._order = sorted(range(len(scores)), key=lambda i: -scores[i])
+        self._base = 1 << (len(scores) - 1).bit_length()
+        self._leaf = {i: self._base + n for n, i in enumerate(self._order)}
+        self._least = [math.inf] * (2 * self._base)
+        for index, leaf in self._leaf.items():
+            self._least[leaf] = costs[index]
+        for node in reversed(range(1, self._base)):
+            self._least[node] = min(self._least[2 * node], self._least[2 * node + 1])
+
+    def first(self, room: int) -> int | None:
+        """Return the index of the first passage that fits."""
+        if self._least[1] > room:
+            return None
+        node = 1
+        while node < self._base:
+            node *= 2
+            if self._least[node] > room:
+                node += 1
+        return self._order[node - self._base]
+
+    def __contains__(self, index: int) -> bool:
+        return index in self._leaf
+
+    def remove(self, index: int) -> None:
+        """Retire one passage and bring its ancestors up to date."""
+        node = self._leaf.pop(index)
+        self._least[node] = math.inf
+        while node > 1:
+            node //= 2
+            least = min(self._least[2 * node], self._least[2 * node + 1])
+            if self._least[node] == least:
+                break
+            self._least[node] = least
+
+
 def in_rounds(
     text: str, passages: Sequence[Passage], scores: Sequence[float], sizes: Sequence[int]
 ) -> tuple[Window, ...]:
@@ -138,26 +189,38 @@ def in_rounds(
     ``sizes`` are the token budgets of the windows. Inside each one the passages
     keep the order of the document.
     """
+    return plan_rounds(PassageIndex(text, passages), scores, sizes)
+
+
+def plan_rounds(
+    prepared: PassageIndex, scores: Sequence[float], sizes: Sequence[int]
+) -> tuple[Window, ...]:
+    """Plan one question using the passage costs shared by the batch."""
+    text, passages = prepared.text, prepared.passages
     if len(scores) != len(passages):
         raise ValueError("the search must return one score for each span")
-    waiting = sorted(range(len(passages)), key=lambda i: (-scores[i], i))
+    if not all(math.isfinite(score) for score in scores):
+        raise ValueError("the search must return finite scores")
+    if not passages or not sizes:
+        return ()
+    costs = prepared.costs
+    waiting = _Waiting(scores, costs)
+    largest = max(costs)
     windows = []
     for size in sizes:
         chosen: set[int] = set()
-        used = 0
-        for index in waiting:
-            if index in chosen:
-                continue
+        room = size
+        # Let a passage that exceeds the budget have a window of its own.
+        while (index := waiting.first(min(largest, room) if chosen else largest)) is not None:
             for member in _with_its_list(text, passages, index):
                 if member in chosen:
                     continue
-                needed = cost(text, passages[member])
-                if member not in waiting or (chosen and used + needed > size):
+                if member not in waiting or (chosen and costs[member] > room):
                     break
                 chosen.add(member)
-                used += needed
+                waiting.remove(member)
+                room -= costs[member]
         if not chosen:
             break
         windows.append(Window(tuple(passages[i] for i in sorted(chosen))))
-        waiting = [index for index in waiting if index not in chosen]
     return tuple(windows)

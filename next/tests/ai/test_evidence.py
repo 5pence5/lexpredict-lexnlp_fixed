@@ -7,10 +7,10 @@ import pytest
 from hypothesis import given
 from hypothesis import strategies as st
 
-from lexnext import DateValue, Document, DurationValue, MoneyValue
+from lexnext import Annotation, DateValue, Document, DurationValue, MoneyValue
 from lexnext.ai.evidence import Checker, Verified, cuts_a_name, figures_agree, says_absent
 from lexnext.ai.fields import Field, FieldType
-from lexnext.ai.prompts import Item
+from lexnext.ai.prompts import Item, Pointed
 from lexnext.ai.reading import Mask
 from lexnext.ai.results import Found, Statement
 from lexnext.core.model import Span
@@ -30,6 +30,95 @@ def value(text: str, type_: FieldType, quotes: list[str], raw: object) -> Found 
     field = Field("it", "the thing", type_)
     result = checker(text).value(field, Item(tuple(quotes), raw), [Span(0, len(text))])
     return result.result if isinstance(result, Verified) else [p.code for p in result]
+
+
+@pytest.mark.parametrize("gap", ["\n\n", "\n\n[…]\n\n", "", " <PAGE> "])
+@pytest.mark.parametrize("masked", [True, False])
+def test_an_omitted_page_cannot_complete_a_sentence_or_a_field(gap: str, masked: bool) -> None:
+    before, after = "Alder Labs shall pay ", "$500 on signing."
+    doc = Document(
+        before + gap + after,
+        annotations=(Annotation("reading.gap", len(before), len(before + gap)),),
+    )
+    mask = Mask({"Alder Labs": "Buyer"} if masked else {})
+    check = Checker(mask.view(doc), mask)
+    all_text = check.view.text
+    within = [Span(0, len(all_text))]
+    item = Item((all_text,), "The price is $500.")
+    result = check.statement(item, within, "What is owed?")
+    assert isinstance(result, list)
+    assert result[0].code == "reading_gap"
+    pointed = check.pointed(Pointed((1,), "The price is $500."), within, "What is owed?")
+    assert isinstance(pointed, list)
+    assert pointed[0].code == "reading_gap"
+    fee = check.value(Field("fee", "fee", "money"), Item((all_text,), money("500")), within)
+    assert isinstance(fee, list)
+    assert fee[0].code == "reading_gap"
+    # The price is quotable on its own page, with original source offsets.
+    right = check.statement(Item((after,), "The price is $500."), within, "What is owed?")
+    assert isinstance(right, Verified)
+    assert right.proofs[0].quote.span == Span(len(before + gap), len(doc.text))
+    assert right.proofs[0].sentence.start >= len(mask.hide(before) + gap)
+
+
+def test_a_missing_page_is_not_an_adjacent_piece_or_a_heading() -> None:
+    left = "2. FEES\nThe Buyer pays"
+    right = "$500, unless waived."
+    doc = Document(
+        left + "\n\n" + right, annotations=(Annotation("reading.gap", len(left), len(left) + 2),)
+    )
+    mask = Mask(())
+    check = Checker(mask.view(doc), mask)
+    pieces = [Span(8, len(left)), Span(len(left) + 2, len(doc.text))]
+    claimed = check.pointed(Pointed((1,), "The fee is $500."), pieces, "How much?")
+    assert isinstance(claimed, list)
+    assert claimed[0].code == "figure_not_in_quote"
+    both = check.pointed(Pointed((1, 2), "The fee is $500."), pieces, "How much?")
+    assert isinstance(both, list)
+    assert both[0].code == "reading_gap"
+    joined = check.statement(Item(("Buyer pays", "$500"), "The fee is $500."), pieces, "How much?")
+    assert isinstance(joined, list)
+    assert joined[0].code == "reading_gap"
+    assert check.heading(pieces[1]) is None
+    price = check.statement(Item(("$500",), "The fee is $500."), pieces, "How much?")
+    assert isinstance(price, Verified)
+    assert price.proofs[0].quote.text == right
+    assert price.proofs[0].quote.clause is None
+
+
+def test_a_repeated_quote_can_have_a_good_occurrence_after_an_interrupted_one() -> None:
+    text = "Pay\n\non signing. Pay on signing."
+    doc = Document(text, annotations=(Annotation("reading.gap", 3, 5),))
+    mask = Mask(())
+    check = Checker(mask.view(doc), mask)
+    result = check.statement(Item(("Pay on signing.",), "Pay."), [Span(0, len(text))], "When?")
+    assert isinstance(result, Verified)
+    assert result.proofs[0].quote.start == text.rindex("Pay")
+    assert result.proofs[0].quote.places == 1
+
+
+def test_independent_quotes_use_the_run_that_contains_them_both() -> None:
+    left, right = "The Seller pays.", "The Seller pays. The price is $500."
+    doc = Document(
+        left + "\n\n" + right,
+        annotations=(Annotation("reading.gap", len(left), len(left) + 2),),
+    )
+    mask = Mask(())
+    check = Checker(mask.view(doc), mask)
+    item = Item(("The Seller pays.", "The price is $500."), "The fee is $500.")
+    result = check.statement(item, [Span(0, len(doc.text))], "How much?")
+    assert isinstance(result, Verified)
+    assert all(p.quote.start > len(left) for p in result.proofs)
+
+
+def test_a_unit_on_an_unrelated_page_cannot_modify_a_price() -> None:
+    doc = Document("Pay $500\n\nper share.", annotations=(Annotation("reading.gap", 8, 10),))
+    mask = Mask(())
+    check = Checker(mask.view(doc), mask)
+    item = Item(("$500",), "The fee is $500.")
+    result = check.statement(item, [Span(0, len(doc.text))], "What is owed?")
+    assert isinstance(result, Verified)
+    assert result.proofs[0].quote.text == "$500"
 
 
 # Figures in a statement

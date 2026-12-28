@@ -775,9 +775,9 @@ _LAW = re.compile(
 
 def settle_labels(text: str, drafts: list[Draft]) -> None:
     """Take away labels of laws, and leave a label to the party whose name it follows."""
-    names = [
-        (d, re.sub(r"(?i)^the\s+", "", clean(d.name)).lower().rstrip(".")) for d in drafts if d.name
-    ]
+    names = {
+        re.sub(r"(?i)^the\s+", "", clean(d.name)).lower().rstrip("."): d for d in drafts if d.name
+    }
     for draft in drafts:
         for alias in list(draft.aliases):
             before = clean(text[max(0, alias.start - 200) : alias.start])
@@ -785,7 +785,16 @@ def settle_labels(text: str, drafts: list[Draft]) -> None:
             if opened is None:
                 continue
             head = before[: opened.start()].lower()
-            owner = next((d for d, name in names if name and head.endswith(name)), None)
+            # Try whole names, longest first. "Alder LLC" does not own the label
+            # that follows "South Alder LLC" or "MacAlder LLC".
+            owner = next(
+                (
+                    names[tail]
+                    for word in re.finditer(r"(?<!\w)\S", head)
+                    if (tail := head[word.start() :]) in names
+                ),
+                None,
+            )
             if (owner is not None and owner is not draft) or (
                 _LAW.search(before)
                 and not (draft.source == "introduction" and only_role(alias.text))

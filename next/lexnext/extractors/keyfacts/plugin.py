@@ -33,6 +33,7 @@ from .exclusive import find_exclusivity, find_non_compete
 from .insurance import find_insurance
 from .law import find_laws, is_wider
 from .liability import find_exclusion
+from .notice import NoticeFind, read_notice
 from .ownership import find_ownership
 from .pointed import read_pointed_end
 from .pointer import EndPointer, Pointed
@@ -47,10 +48,8 @@ from .term import (
     Times,
     ends_a_term,
     is_loan,
-    last_day,
     own_lengths,
     read_end,
-    read_notice,
     read_renewal,
 )
 from .title import find_title
@@ -113,6 +112,9 @@ from .warranty import find_warranty
     "contract.no_challenge",
 )
 _PROMISES = frozenset({INSURANCE, OWNERSHIP, REFUSAL, NON_SOLICIT, WARRANTY})
+_TIMED = frozenset(
+    {END, RENEWAL, NOTICE, TERMINATION, NON_COMPETE, AUDIT, REFUSAL, NON_SOLICIT, WARRANTY}
+)
 _OWNERS = frozenset({CONTROL, NO_CHALLENGE})
 _RECITAL = re.compile(r"\s*(?:\(?[A-Z0-9]{1,2}[.)]\s*)?WHEREAS\b", re.IGNORECASE)
 _GOES_ON = re.compile(r"(?:\b(?:or|and|of)|:|;|,)\s*$", re.IGNORECASE)
@@ -136,7 +138,7 @@ class KeyFactsExtractor:
 
     spec = ExtractorSpec(
         id="keyfacts.rules",
-        version="1.7.0",
+        version="1.8.0",
         kinds=frozenset(
             {
                 TITLE,
@@ -169,15 +171,16 @@ class KeyFactsExtractor:
         sentences = context.layer("sentences")
         if LAW in wanted:
             yield from _laws(view.text, sentences)
-        yield from _rules(view.text, sentences, context, wanted)
+        lengths, windows = _lengths(context) if not wanted.isdisjoint(_TIMED) else ([], [])
+        yield from _rules(view.text, sentences, lengths, wanted)
         if not wanted.isdisjoint((EXCLUSIVITY, NON_COMPETE, AUDIT)):
-            yield from _dealings(view.text, sentences, context, wanted)
+            yield from _dealings(view.text, sentences, lengths, wanted)
         if not wanted.isdisjoint(_PROMISES):
-            yield from _promises(view.text, sentences, context, wanted)
+            yield from _promises(view.text, sentences, lengths, wanted)
         if not wanted.isdisjoint(_OWNERS):
             yield from _owners(view.text, sentences, wanted)
         if not wanted.isdisjoint((END, RENEWAL, NOTICE)):
-            times = _times(view.text, context)
+            times = _times(view.text, context, lengths, windows)
             yield from _term(view.text, sentences, times, wanted, self._pointer())
 
     def _pointer(self) -> Pointer | None:
@@ -214,10 +217,9 @@ class PointedKeyFactsExtractor(KeyFactsExtractor):
 
 
 def _rules(
-    text: str, sentences: tuple[Span, ...], context: Context, wanted: frozenset[str]
+    text: str, sentences: tuple[Span, ...], lengths: list[Lasting], wanted: frozenset[str]
 ) -> Iterator[Candidate]:
     """Yield each sentence on transfer, on ending without a reason, and on types of loss."""
-    lengths = _lengths(context) if TERMINATION in wanted else []
     for s in sentences:
         if ASSIGNMENT in wanted and (moved := find_assignment(text, s.start, s.end)):
             yield Candidate(
@@ -249,10 +251,9 @@ def _rules(
 
 
 def _dealings(
-    text: str, sentences: tuple[Span, ...], context: Context, wanted: frozenset[str]
+    text: str, sentences: tuple[Span, ...], lengths: list[Lasting], wanted: frozenset[str]
 ) -> Iterator[Candidate]:
     """Yield each sentence on exclusivity, on competing, and on audits."""
-    lengths = [] if wanted.isdisjoint((NON_COMPETE, AUDIT)) else _lengths(context)
     for s in sentences:
         if EXCLUSIVITY in wanted and (only := find_exclusivity(text, s.start, s.end)):
             yield Candidate(
@@ -290,11 +291,9 @@ def _dealings(
 
 
 def _promises(
-    text: str, sentences: tuple[Span, ...], context: Context, wanted: frozenset[str]
+    text: str, sentences: tuple[Span, ...], lengths: list[Lasting], wanted: frozenset[str]
 ) -> Iterator[Candidate]:
     """Yield each sentence on insurance, new rights, first refusal, soliciting and warranties."""
-    timed = not wanted.isdisjoint((REFUSAL, NON_SOLICIT, WARRANTY))
-    lengths = _lengths(context) if timed else []
     for s in sentences:
         if INSURANCE in wanted and (cover := find_insurance(text, s.start, s.end)):
             action = Part("action", cover.start, cover.end)
@@ -336,13 +335,44 @@ def _whole(
     return Candidate(kind=kind, start=s.start, end=s.end, value=value, rule_id=rule, parts=parts)
 
 
-def _lengths(context: Context) -> list[Lasting]:
-    return [
-        Lasting(at.start, at.end, d.value)
-        for d in sorted(context.results("duration"), key=lambda e: e.start)
-        if (at := context.to_view(d.span))
-        and (d.value is None or isinstance(d.value, DurationValue))
-    ]
+def _lengths(context: Context) -> tuple[list[Lasting], list[Lasting]]:
+    """Translate each duration once, in source order, for all the sentence readers."""
+    lengths: list[Lasting] = []
+    windows: list[Lasting] = []
+    for d in sorted(context.results("duration"), key=lambda e: e.start):
+        if not (at := context.to_view(d.span)):
+            continue
+        doubt = None
+        if (words := d.attribute("words_say")) is not None:
+            if isinstance(d.value, DurationValue):
+                doubt = f"the words say {words} and the figures say {d.value.count}"
+            else:
+                doubt = "the words and figures disagree about the length of time"
+        elif d.attribute("choices"):
+            doubt = "the text gives alternative lengths of time"
+        elif d.attribute("check_limits"):
+            doubt = "the two limits do not give a single countable period"
+        clear = bool(d.attribute("clear_days"))
+        if d.value is None or isinstance(d.value, DurationValue):
+            lengths.append(Lasting(at.start, at.end, d.value, doubt, clear))
+        elif isinstance(d.value, RangeValue) and isinstance(d.value.low, DurationValue):
+            high = d.value.high if isinstance(d.value.high, DurationValue) else None
+            low = d.value.low
+            if high and (low.unit, low.business) != (high.unit, high.business):
+                doubt = "the two limits use different units or calendars"
+            windows.append(
+                Lasting(
+                    at.start,
+                    at.end,
+                    low,
+                    doubt,
+                    clear,
+                    high,
+                    lower_open=not d.value.low_inclusive,
+                    upper_open=not d.value.high_inclusive,
+                )
+            )
+    return lengths, windows
 
 
 def _laws(text: str, sentences: tuple[Span, ...]) -> Iterator[Candidate]:
@@ -381,6 +411,7 @@ def _term(
             more = read_notice(text, s.start, s.end, times, own=True) is not None
             renewals.append((renews, renews.score + more, index))
     until: DateValue | None = None
+    date_doubt: str | None = None
     best = max(
         ends,
         # "WHEREAS, the term is to expire on 1 May" tells what was agreed before this contract.
@@ -394,6 +425,19 @@ def _term(
     pointed: Pointed | None = None
     if pointer is not None and not wanted.isdisjoint((END, NOTICE)):
         best, pointed = _join(text, sentences, times, best, pointer)
+    if best is not None:
+        chosen, span = best
+        if chosen.value.length and (doubt := times.doubt_at(chosen.part)):
+            # Keep the original length for review, but do not count from disputed digits.
+            value = replace(chosen.value, outcome="length", date=None)
+            best = (
+                replace(chosen, value=value, doubt=doubt, worked_out=False, alternatives=()),
+                span,
+            )
+        elif date_doubt := chosen.date_doubt:
+            best = replace(chosen, doubt=date_doubt), span
+        if not date_doubt:
+            until = best[0].value.date
     if best is not None and END in wanted:
         find, s = best
         rule = "counted" if find.worked_out else find.value.outcome
@@ -402,6 +446,7 @@ def _term(
             start=s.start,
             end=s.end,
             value=find.value,
+            alternatives=find.alternatives,
             rule_id=f"model-{rule}" if pointed else rule,
             raw_score=1 / (1 + exp(-pointed.score)) if pointed else None,
             parts=(Part("time", *find.part),) if find.part else (),
@@ -410,35 +455,39 @@ def _term(
                 **({"doubt": find.doubt} if find.doubt else {}),
             },
         )
-    if best is not None:
-        until = best[0].value.date
     if not renewals:
         return
     renewal, _, index = max(renewals, key=lambda item: (item[1], -item[2]))
     s = sentences[index]
     if RENEWAL in wanted:
+        doubt = renewal.doubt or times.doubt_at(renewal.part)
         yield Candidate(
             kind=RENEWAL,
             start=s.start,
             end=s.end,
-            value=renewal.value,
+            value=replace(renewal.value, length=None) if doubt else renewal.value,
             rule_id=renewal.value.how,
             parts=(Part("time", *renewal.part),) if renewal.part else (),
+            attributes={
+                **({"doubt": doubt} if doubt else {}),
+                **({"max_renewals": renewal.max_renewals} if renewal.max_renewals else {}),
+            },
         )
     if NOTICE not in wanted or renewal.value.how == "none":
         return
-    if notice := _notice(text, sentences, index, times):
-        value, span, part = notice
-        day = last_day(until, value)
-        by = "last_day" if renewal.value.how == "automatic" else "last_day_to_renew"
+    if found_notice := _notice(text, sentences, index, times):
+        notice, span = found_notice
         yield Candidate(
             kind=NOTICE,
             start=span.start,
             end=span.end,
-            value=value,
+            value=notice.value,
             rule_id="notice",
-            parts=(part,),
-            attributes={by: day.isoformat()} if day else {},
+            parts=(Part("time", notice.start, notice.end),),
+            attributes={
+                **notice.attributes(until, automatic=renewal.value.how == "automatic"),
+                **({"date_doubt": date_doubt} if date_doubt else {}),
+            },
         )
 
 
@@ -483,7 +532,7 @@ def _join(
 
 def _notice(
     text: str, sentences: tuple[Span, ...], index: int, times: Times
-) -> tuple[DurationValue, Span, Part] | None:
+) -> tuple[NoticeFind, Span] | None:
     """Look in the sentence of the renewal, then around it, then in the whole contract."""
     near = range(max(0, index - 2), min(len(sentences), index + 4))
     order = [index, *(i for i in near if i != index)]
@@ -493,33 +542,26 @@ def _notice(
         if i != index and not ends_a_term(text[span.start : span.end]):
             continue
         if notice := read_notice(text, span.start, span.end, times, own=i == index):
-            value, start, end = notice
-            return value, span, Part("time", start, end)
+            return notice, span
     return None
 
 
-def _times(text: str, context: Context) -> Times:
+def _times(text: str, context: Context, lengths: list[Lasting], windows: list[Lasting]) -> Times:
     dates: list[Dated] = []
     made = starts = both = None
     for e in sorted(context.results("date"), key=lambda e: e.start):
         if isinstance(e.value, DateValue) and (at := context.to_view(e.span)):
-            dates.append(Dated(at.start, at.end, e.value))
+            others = tuple(v for v in e.alternatives if isinstance(v, DateValue))
+            day = Dated(at.start, at.end, e.value, others)
+            dates.append(day)
             if e.kind == "date.agreement":
-                made = made or e.value
+                made = made or day
                 if e.attribute("effective"):
-                    both = both or e.value
+                    both = both or day
             elif e.kind == "date.effective":
-                starts = starts or e.value
-    lengths = _lengths(context)
-    lengths.extend(own_lengths(text))
-    lengths.sort(key=lambda item: item.start)
-    windows = [
-        Lasting(at.start, at.end, e.value.low)
-        for e in context.results("duration")
-        if isinstance(e.value, RangeValue)
-        and isinstance(e.value.low, DurationValue)
-        and (at := context.to_view(e.span))
-    ]
+                starts = starts or day
+    if own := own_lengths(text):
+        lengths = sorted([*lengths, *own], key=lambda item: item.start)
     return Times(dates, lengths, made, starts or both, is_loan(text), windows)
 
 

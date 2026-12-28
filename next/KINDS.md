@@ -15,7 +15,7 @@ your folder's README. Rows are added here when it is merged, so that pull reques
 | `payment.schedule` | Instalments and dated payments | `payment.schedule_value` |
 | `date`, `date.effective`, `date.expiry`, `date.signature`, `date.agreement` | Calendar dates. `date.agreement` is the date a contract gives for itself ("is made on 17 December 2004"), `date.signature` the one next to a signature | `DateValue`, `RangeValue` |
 | `duration` | Lengths of time | `DurationValue`, `RangeValue` |
-| `deadline` | A date or period by which something is due, with the parts `offset` and `trigger` | `DeadlineRule` |
+| `deadline` | A date or period by which something is due, with the parts `offset` and `trigger`. A period with both dates written out can also have an `end`. | `DeadlineRule` |
 | `period.lookback` | A period that is measured and not due, such as "the 12 months before the claim" | `DeadlineRule` |
 | `period.event` | A time tied to an event with no amount, such as "during the Term" or "until the Closing". Not a deadline | `EventPeriod` |
 | `recurrence` | A time that repeats: "each calendar quarter" | `RecurrenceValue` |
@@ -87,9 +87,11 @@ Readers mark what a file says about its text with these. The README of each read
 | Annotation | What it marks | Reader |
 | --- | --- | --- |
 | `revision.insert`, `revision.delete`, `revision.move_from`, `revision.move_to` | Tracked changes | Word |
+| `revision.format` | A tracked change to a run's visibility, strike or underline | Word |
 | `comment`, `ref`, `link`, `control`, `placeholder`, `hidden` | Comments, cross-references, links, form fields, blanks and hidden text | Word |
 | `emphasis.bold`, `emphasis.italic`, `emphasis.underline` | How words are printed | Word, web page |
 | `emphasis.double_underline` | Words underlined twice. They get `emphasis.underline` as well | Word, web page |
 | `emphasis.strike` | Struck-out words. They stay in the text, and extractors read them | Word, web page |
 | `footnote.ref` | A note's number in the running text | PDF |
 | `reading.doubtful` | Words of a scan that were probably misread | PDF |
+| `reading.gap` | Break in the body between two nonconsecutive pages. The attributes `before` and `after` give their page numbers | PDF |

@@ -21,6 +21,18 @@ INLINE: Final = (
     | {"sub", "sup", "tt"}
 )
 _LONGEST_STYLE: Final = 5_000
+_IMPORTANT: Final = re.compile(r"!\s*important$")
+_SPECIAL: Final = re.compile(
+    r"""(?s)/\*.*?(?:\*/|\Z)|"(?:[^"\\]|\\.)*(?:"|\Z)|'(?:[^'\\]|\\.)*(?:'|\Z)|\\.|[()]"""
+)
+_DISPLAY: Final = frozenset(
+    {"none", "contents", "block", "inline", "run-in", "flow", "flow-root", "list-item"}
+    | {"inline-block", "flex", "inline-flex", "grid", "inline-grid", "table", "inline-table"}
+    | {"table-row-group", "table-header-group", "table-footer-group", "table-row", "table-cell"}
+    | {"table-column-group", "table-column", "table-caption", "ruby", "ruby-base", "ruby-text"}
+    | {"ruby-base-container", "ruby-text-container", "inherit", "initial", "unset", "revert"}
+    | {"revert-layer"}
+)
 
 
 @dataclass(frozen=True, slots=True)
@@ -46,7 +58,8 @@ class Style:
     underline: bool = False
     double_underline: bool = False
     strike: bool = False
-    hidden: bool = False
+    displayed: bool | None = None
+    visible: bool | None = None
     block: bool | None = None
     keeps_space: bool | None = None
     list_type: str | None = None
@@ -65,34 +78,85 @@ class Style:
         )
 
 
-@lru_cache(maxsize=4096)
+def _properties(text: str) -> dict[str, str]:
+    """Keep the last declaration of each property at the highest priority."""
+    given: dict[str, str] = {}
+    important: set[str] = set()
+    for item in _outside_literals(text.lower()).split(";"):
+        name, colon, value = item.partition(":")
+        if not colon:
+            continue
+        name = name.strip()
+        value = value.strip()
+        priority = _IMPORTANT.search(value)
+        if priority:
+            value = value[: priority.start()].rstrip()
+        if not value or (name == "display" and not _DISPLAY.issuperset(value.split())):
+            continue
+        # A shorthand sets both, even when it gives only one of them.
+        names = (
+            ("text-decoration-line", "text-decoration-style")
+            if name == "text-decoration"
+            else (name,)
+        )
+        for key in names:
+            if priority:
+                important.add(key)
+            elif key in important:
+                continue
+            given[key] = value
+    return given
+
+
+def _outside_literals(text: str) -> str:
+    """Ignore comments, strings and function arguments, including semicolons in them."""
+    out: list[str] = []
+    depth = start = 0
+    for token in _SPECIAL.finditer(text):
+        if not depth:
+            out.append(text[start : token.start()])
+            out.append(" " if token[0].startswith("/*") else "?")
+        if token[0] == "(":
+            depth += 1
+        elif depth and token[0] == ")":
+            depth -= 1
+        start = token.end()
+    if not depth:
+        out.append(text[start:])
+    return "".join(out)
+
+
 def read_style(tag: str, text: str) -> Style:
     """Read what a tag and its ``style`` attribute say."""
-    given: dict[str, str] = {}
-    for item in text[:_LONGEST_STYLE].lower().split(";"):
-        name, colon, value = item.partition(":")
-        if colon:
-            given[name.strip()] = value.replace("!important", "").strip()
-    line = " ".join(
-        given.get(name, "")
-        for name in ("text-decoration", "text-decoration-line", "text-decoration-style")
-    ).split()
+    return _style(tag, text[:_LONGEST_STYLE])
+
+
+@lru_cache(maxsize=4096)
+def _style(tag: str, text: str) -> Style:
+    given = _properties(text) if text else {}
+    line = given.get("text-decoration-line", "").split()
+    default = not line or line[0] in {"revert", "revert-layer"}
+    underline = tag in _UNDERLINE if default else "underline" in line
+    strike = tag in _STRIKE if default else "line-through" in line
     border = given.get("border-bottom", "") + " " + given.get("border-bottom-style", "")
     below = set(border.split()) if tag in INLINE else set[str]()
-    double = "double" in below or ("underline" in line and "double" in line)
-    plain = "none" in line  # <u style="text-decoration: none">
+    double = "double" in below or (
+        underline and "double" in given.get("text-decoration-style", "").split()
+    )
     display = given.get("display", "")
+    visibility = given.get("visibility")
     space = given.get("white-space", "")
     return Style(
         bold=_is_bold(given.get("font-weight", "")) if "font-weight" in given
         else True if tag in _BOLD else None,
         italic=given["font-style"].startswith(("italic", "oblique")) if "font-style" in given
         else True if tag in _ITALIC else None,
-        underline=double or "solid" in below or "underline" in line
-        or (tag in _UNDERLINE and not plain),
+        underline=double or "solid" in below or underline,
         double_underline=double,
-        strike="line-through" in line or (tag in _STRIKE and not plain),
-        hidden=display == "none" or given.get("visibility") in {"hidden", "collapse"},
+        strike=strike,
+        displayed=None if display in {"", "revert", "revert-layer"} else display != "none",
+        visible=False if visibility in {"hidden", "collapse"}
+        else True if visibility in {"visible", "initial"} else None,
         block=None if not display else display in {"block", "list-item", "flex", "grid"},
         keeps_space=None if not space else space.startswith(("pre", "break-spaces")),
         list_type=given.get("list-style-type") or _first_known(given.get("list-style", "")),
