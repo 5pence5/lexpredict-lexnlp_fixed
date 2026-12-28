@@ -21,6 +21,7 @@ from itertools import accumulate
 
 from lexnext.scanning import may_have_words
 
+from .identity import CompanyNames
 from .introduction import Draft, clean
 from .legal_forms import FORM_RE, name_key, strip_form
 from .names import PERSON_RE, has_form, looks_organisational, read_name
@@ -135,10 +136,15 @@ def _surface_patterns(text: str, drafts: list[Draft]) -> list[tuple[re.Pattern[s
 
 def _heads(text: str, start: int, end: int, drafts: list[Draft]) -> list[_Head]:
     found: list[_Head] = []
+    companies = CompanyNames(drafts)
     for pattern, party in _surface_patterns(text, drafts):
         for match in pattern.finditer(text, start, end):
             a, b = match.span()
-            found.append(_Head(party, a, b))
+            if resolved := companies.resolve(text, a, b):
+                if resolved.parties != (party,):
+                    continue
+                b = resolved.end
+            found.append(_Head(party, a, b, full=b > match.end()))
     found.sort(key=lambda h: (h.start, -(h.end)))
     kept: list[_Head] = []
     for head in found:
@@ -148,7 +154,7 @@ def _heads(text: str, start: int, end: int, drafts: list[Draft]) -> list[_Head]:
         after = text[head.end : head.end + 60]
         label = text[head.start : head.end]
         draft = drafts[head.party]
-        full = (
+        full = head.full or (
             bool(re.match(r"[\s,.]*(?:\([A-Z][a-z]+\)[\s,]*)?" + FORM_RE.pattern, after))
             and draft.kind != "individual"
             and draft.name is not None
@@ -221,6 +227,7 @@ def _other_heads(
     A name spelled a little differently from the introduction still counts as the party's.
     """
     out: list[_Head] = []
+    names = [name_key(d.name or "") for d in drafts]
     for form in FORM_RE.finditer(text, start, end):
         clip = max(
             [start, form.start() - 90, *(h.end for h in [*known, *out] if h.end <= form.start())]
@@ -256,12 +263,14 @@ def _other_heads(
             )
         ):
             continue  # part of a sentence
-        squashed = re.sub(r"\W", "", strip_form(label)).lower()
-        party = -1
-        for i, draft in enumerate(drafts):
-            core = re.sub(r"\W", "", strip_form(draft.name or "")).lower()
+        squashed, ending = name_key(label)
+        candidates = []
+        for i, (core, legal) in enumerate(names):
+            if legal and ending and legal != ending:
+                continue
             if _resemble(core, squashed):
-                party = i
+                candidates.append(i)
+        party = candidates[0] if len(candidates) == 1 else -1
         out.append(_Head(party, a, b, full=True))
     return out
 
