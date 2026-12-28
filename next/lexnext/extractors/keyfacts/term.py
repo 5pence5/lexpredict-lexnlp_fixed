@@ -239,7 +239,7 @@ _BEGINS: Final = re.compile(
     re.IGNORECASE,
 )
 _FROM: Final = re.compile(
-    r"\s*[,)]?\s*(?:period\s+|term\s+)?,?\s*(?:from|after|of|following|as\s+of|commencing\s+(?:on|upon|from|as\s+of)|beginning\s+(?:on|upon|from|as\s+of)|starting\s+(?:on|from)|with(?=\s+(?:effect|the)\b))\s+(?:and\s+after\s+)?(?:the\s+)?(?:date\s+of\s+(?:the\s+)?(?=[\"“]?(?i:effective|commencement)))?",
+    r"\s*+(?:[,)]\s*+)?(?:(?:period|term)\s++)?(?:,\s*+)?(?:from|after|of|following|as\s+of|commencing\s+(?:on|upon|from|as\s+of)|beginning\s+(?:on|upon|from|as\s+of)|starting\s+(?:on|from)|with(?=\s+(?:effect|the)\b))\s+(?:and\s+after\s+)?(?:the\s+)?(?:date\s+of\s+(?:the\s+)?(?=[\"“]?(?i:effective|commencement)))?",
     re.IGNORECASE,
 )
 _THIS_DAY: Final = re.compile(
