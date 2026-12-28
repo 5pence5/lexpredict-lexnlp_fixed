@@ -61,7 +61,7 @@ class Span:
 
     def overlaps(self, other: Span) -> bool:
         """Return whether the two spans share at least one position."""
-        return self.start < other.end and other.start < self.end
+        return max(self.start, other.start) < min(self.end, other.end)
 
 
 @dataclass(frozen=True, slots=True)
