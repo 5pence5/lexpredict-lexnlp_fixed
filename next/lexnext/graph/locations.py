@@ -4,10 +4,11 @@
 from __future__ import annotations
 
 import re
+from collections.abc import Callable
 from typing import Final
 
 from . import signature_events
-from .model import ContractGraph, Node, Span
+from .model import ContractGraph, Edge, Node, Span
 
 _ATTACHMENT: Final = r"\b(?:schedule|exhibit|annex|appendix|attachment|addendum)\s+"
 _CONTAINER: Final = re.compile(_ATTACHMENT, re.I)
@@ -114,11 +115,22 @@ def _family(graph: ContractGraph, label: str) -> set[str]:
     return found
 
 
-class Scope:
-    """Limits on the location of a duty or the text offered instead of an answer."""
+type DeadlineFilter = Callable[[Node, Edge], bool]
 
-    def __init__(self, graph: ContractGraph, label: str | None, passages: tuple[Span, ...]) -> None:
+
+class Scope:
+    """Limits on the evidence for a duty, its deadline or a suggested passage."""
+
+    def __init__(
+        self,
+        graph: ContractGraph,
+        label: str | None,
+        passages: tuple[Span, ...],
+        *,
+        deadline: DeadlineFilter | None = None,
+    ) -> None:
         self.graph = graph
+        self.deadline = deadline
         self.clauses = _family(graph, label) if label else None
         self.passages = passages
 
