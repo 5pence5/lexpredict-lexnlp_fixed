@@ -235,11 +235,13 @@ def test_a_word_file_with_tracked_changes(tools, folder):
 def test_a_pdf_gives_the_page(tools, folder):
     pages = [
         "1. The Buyer shall pay the price to the Seller.",
-        "2. The Seller shall send the goods for $500.",
+        "2. The Seller shall send the goods for $500. Handling is $25 per crate.",
     ]
     (folder / "deal.pdf").write_bytes(pdf(*(paragraph(72, 700, words) for words in pages)))
-    (found,) = tools.get_facts("deal.pdf", ["money"])["items"]
+    found, handling = tools.get_facts("deal.pdf", ["money"])["items"]
     assert (found["quote"], found["page"]) == ("$500", 2)
+    assert handling["per"] == "crate"
+    assert (handling["rate"]["quote"], handling["rate"]["page"]) == ("$25 per crate", 2)
 
 
 def test_a_review_keeps_sure_and_doubtful_points_apart(tools, folder):

@@ -31,6 +31,55 @@ def test_no_guess(text):
     assert guess_language(text) is None
 
 
+@pytest.mark.parametrize(
+    ("text", "kind", "unit"),
+    [
+        ("Pay $5 per share.", "money", "share"),
+        ("Fee: £5 per user\r\nper month.", "money", "user per month"),
+        ("USD 25 per Ordinary Share.", "money", "ordinary share"),
+        ("Pay £15 per week.", "money", "week"),
+        ("Rate: 3% per month.", "percent", "month"),
+        ("Interest: 2% per month.", "percent", "month"),
+        ("75 bps per year.", "percent", "year"),
+    ],
+)
+def test_english_prices_use_the_reader_that_knows_the_unit(text, kind, unit):
+    assert guess_language(text.upper()) == "en"
+    result = extract(text, kinds={kind})
+    assert result.locale == "en"
+    (item,) = result
+    assert item.attribute("per") == unit
+
+
+def test_per_can_be_the_only_common_word_in_a_price_list():
+    prices = "\r\n".join(
+        f"{i}. Pay GBP {700 + i} per Ordinary Share per month." for i in range(225)
+    )
+    assert guess_language(prices) == "en"
+    assert guess_language("Price list: $5 per share and $20 per month.") == "en"
+    assert extract("Pay $5 per share.", locale="it", kinds={"money"}).locale == "it"
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Tariffa €5 per mese.",
+        "Paga USD 10 per azione.",
+        "Il prezzo è €5 per share.",
+        "Prezzo €5 per share.",
+        "€5 per share, IVA inclusa.",
+        "€5 per share. €10 per mese.",
+    ],
+)
+def test_an_english_term_does_not_turn_italian_prices_into_english(text):
+    assert guess_language(text) == "it"
+
+
+@pytest.mark.parametrize("text", ["€5 per week", "€5 per maand", "10% per annum", "per share"])
+def test_ambiguous_units_are_not_evidence_of_english(text):
+    assert guess_language(text) != "en"
+
+
 def test_extract_without_a_locale():
     english = engine(finder("t.en", "days", locale="en"))
     result = extract(SENTENCES["en"], engine=english)
