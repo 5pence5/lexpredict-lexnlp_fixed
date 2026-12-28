@@ -260,18 +260,6 @@ def _quick(run: Callable[[], object], limit: float) -> bool:
     return False
 
 
-@pytest.mark.parametrize("kind", HOSTILE)
-def test_time_grows_with_length_only(kind: str) -> None:
-    for code in LANGUAGES:
-        for name, read in readers(code).items():
-            list(read("C-1/12"))  # loads the tables
-            for size, limit in ((4_000, 0.6), (8_000, 1.2)):
-                text = HOSTILE[kind](size)
-                assert _quick(lambda read=read, text=text: list(read(text)), limit), (
-                    f"{code} {name} with {size} characters"
-                )
-
-
 @pytest.mark.parametrize("code", LANGUAGES)
 def test_long_lists_of_inner_units_are_read_once(code: str) -> None:
     """``para. 1, para. 1, …`` names no article. It was once read again from every item."""

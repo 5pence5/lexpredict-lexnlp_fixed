@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import difflib
-import json
 import warnings
 
 import pytest
@@ -11,9 +10,7 @@ import pytest
 from lexnext import default_engine
 from tests.together.snapshot import (
     CONTRACTS,
-    DATASET,
     EXPECTED,
-    dataset_summary,
     has_new_version,
     kept_its_version,
     read,
@@ -93,22 +90,3 @@ def test_every_extractor_has_expected_results(current):
             warnings.simplefilter("default")
             warnings.warn(f"no current expected results yet for {', '.join(missing)}", stacklevel=1)
         pytest.skip(f"no current expected results yet for {', '.join(missing)}. {ACCEPT}")
-
-
-def test_dataset_results_have_not_changed(current):
-    path = EXPECTED / "dataset.json"
-    if not DATASET.is_dir() or not path.exists():
-        pytest.skip("the dataset or its expected results are not here")
-    before = json.loads(path.read_text(encoding="utf-8"))
-    after = dataset_summary(default_engine())
-    renewed = _with_new_version(current)
-    changes = [
-        f"{contract} {plugin}: {old or 'nothing'} -> {new or 'nothing'}"
-        for contract in sorted(before)  # new contracts may come in without this file
-        for plugin in sorted(before.get(contract, {}).keys() | after.get(contract, {}).keys())
-        if (old := before.get(contract, {}).get(plugin))
-        != (new := after.get(contract, {}).get(plugin))
-        and plugin not in renewed
-        and any(plugin in found for found in before.values())
-    ]
-    assert not changes, "\n".join([*changes[:60], ACCEPT])

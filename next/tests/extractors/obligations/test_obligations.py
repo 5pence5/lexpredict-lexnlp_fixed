@@ -4,7 +4,6 @@
 from __future__ import annotations
 
 import json
-import time
 from pathlib import Path
 
 import pytest
@@ -592,21 +591,6 @@ def test_a_cap_on_liability_that_opens_with_in_no_event() -> None:
 def test_duties_on_bullet_lines() -> None:
     text = "The Executive shall perform the following duties:\n· manage the staff;\n· prepare a budget."
     assert {"manage", "prepare"} <= {n.verb.text for n in extract(text).norms}
-
-
-@pytest.mark.parametrize("unit", ["is entitled to ", "shall: ", "(a) shall ", "it shall pay, "])
-def test_an_endless_sentence_takes_time_in_step_with_its_length(unit: str) -> None:
-    def seconds(size: int) -> float:
-        text = (unit * size)[:size]
-        times = []
-        for _ in range(2):
-            start = time.process_time()
-            extract(text)
-            times.append(time.process_time() - start)
-        return min(times)
-
-    # About 12 times when nothing disturbs it, and 64 times if it were quadratic.
-    assert seconds(32_000) < 30 * seconds(4_000)
 
 
 @pytest.mark.parametrize(

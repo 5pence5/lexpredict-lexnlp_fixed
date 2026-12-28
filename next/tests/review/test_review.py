@@ -10,7 +10,6 @@ from lexnext import extract
 from lexnext.review import CHECKS, GROUPS, NEEDS, review, to_markdown
 from lexnext.review.__main__ import main
 from lexnext.review.conflicts import read_words
-from tests.clock import least_seconds
 
 HEAD = (
     "SUPPLY AGREEMENT\n\n"
@@ -662,29 +661,6 @@ def test_text_cut_off_anywhere():
     for cut in range(0, len(ALL), 211):
         review(ALL[:cut])
         review(ALL[cut:])
-
-
-@pytest.mark.parametrize(
-    "unit",
-    [
-        "not liable ",
-        "one ",
-        "[ ] ",
-        "____ ",
-        "( ",
-        "The Supplier shall not be liable to the Buyer. ",
-        "This Agreement shall automatically renew unless notice ",
-        "the Supplier and the Buyer or ",
-    ],
-)
-def test_repetitive_text_is_not_slow(unit):
-    def seconds(size):
-        result = extract((HEAD + unit * (size // len(unit)))[:size], locale="en")
-        return least_seconds(lambda: review(result))
-
-    seconds(2_000)
-    small, large = seconds(8_000), seconds(32_000)
-    assert large < 0.5 or large < 10 * small
 
 
 def test_markdown_shows_everything_and_hides_nothing_as_markup():

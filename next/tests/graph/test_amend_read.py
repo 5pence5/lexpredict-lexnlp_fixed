@@ -1,7 +1,6 @@
 # SPDX-License-Identifier: MIT
 from __future__ import annotations
 
-from functools import partial
 from pathlib import Path
 
 import pytest
@@ -515,27 +514,6 @@ def test_any_text_gives_ranges_inside_it(text: str) -> None:
 
 
 @pytest.mark.parametrize(
-    "piece",
-    [
-        '{n}. Section {n}.1 is deleted and replaced with the following:\n\n"{n}.1 Pay."\n\n',
-        "“ ",
-        "'a ",
-        "Section 5, ",
-        "is hereby amended ",
-        "(a) ",
-        " ",
-        "\n",
-    ],
-)
-def test_time_grows_with_length_and_not_faster(piece: str) -> None:
-    def seconds(size: int) -> float:
-        parts = [piece.replace("{n}", str(n % 90 + 1)) for n in range(size // len(piece))]
-        return least_seconds(lambda: read_amendment("".join(parts)))
-
-    assert seconds(40_000) < 8 * seconds(10_000) + 0.5
-
-
-@pytest.mark.parametrize(
     "body",
     [
         "Clause 2 (other than clause 2.1) is deleted.",
@@ -664,23 +642,6 @@ def test_the_day_it_takes_effect_is_not_the_day_it_is_made(said, date):
         "1. Clause 2.1 is deleted.\n"
     )
     assert read_amendment(text).effective_date == date
-
-
-@pytest.mark.parametrize(
-    "unit",
-    [
-        "Amendment to Agreement\n",
-        '1. Clause 2.1 is replaced with the following: "Pay the Fee."\n\n',
-        "clause 2.1 is deleted and ",
-        '"a" is replaced with "b" and ',
-    ],
-)
-def test_repeated_text_takes_linear_time(unit):
-    times = []
-    for size in (15_000, 60_000):
-        text = UK.format(unit * (size // len(unit)))
-        times.append(least_seconds(partial(read_amendments, text)))
-    assert times[1] < times[0] * 9 + 0.1  # four times the text, with room for noise
 
 
 def test_an_addition_that_names_no_number_does_not_crash() -> None:

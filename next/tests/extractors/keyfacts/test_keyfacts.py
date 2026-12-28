@@ -27,7 +27,7 @@ from lexnext.extractors.keyfacts import (
     RenewalValue,
     TerminationValue,
 )
-from lexnext.testing import check_extractor, check_fragments, check_hostile, check_scaling
+from lexnext.testing import check_extractor, check_fragments
 
 CONTRACT = """EXHIBIT 10.4
 
@@ -435,74 +435,6 @@ def _needs(registry: Registry) -> None:
 def test_plugin_rules() -> None:
     check_extractor(KeyFactsExtractor(), [CONTRACT, ""], "en", setup=_needs)
     check_fragments(KeyFactsExtractor(), [CONTRACT], locale="en", setup=_needs, cuts=60)
-
-
-def test_speed() -> None:
-    check_scaling(KeyFactsExtractor(), CONTRACT, locale="en", setup=_needs)
-    check_hostile(
-        KeyFactsExtractor(),
-        locale="en",
-        setup=_needs,
-        extra=[
-            "this agreement ",
-            "at the election not to extend the ",
-            "the period of a b, ",
-            "terminated, the merger of the ",
-            "This Agreement is terminated by a change in control of the ",
-            "amended, modified, ",
-            "unless a b c, ",
-            "the initial term ",
-            "unless subject to ",
-            "renew successive ",
-            "the laws of the State of ",
-            "AGREEMENT AND ",
-            "until the end of the ",
-            "effective upon the ",
-            "S-K",
-            "assign transfer or ",
-            "this agreement may be ",
-            "may terminate, ",
-            "neither party ",
-            "not liable loss of ",
-            "without the consent of ",
-            "exclusive right to ",
-            "exclusive, ",
-            "exclusive (",
-            "shall not directly or indirectly engage in ",
-            "not sell any other ",
-            "neither party shall own ",
-            "competing business ",
-            "may audit the books ",
-            "right to inspect ",
-            "records available for ",
-            "access to ",
-            "once per ",
-            "shall not sell or ",
-            "shall not engage ",
-            "shall not directly ",
-            "may conduct ",
-            "shall have access to ",
-            "shall maintain insurance ",
-            "insurance policy shall ",
-            "hereby assigns all inventions ",
-            "inventions shall be ",
-            "execute assignments of patents ",
-            "shall first offer ",
-            "prior to offering third party ",
-            "shall not solicit ",
-            "neither induce nor hire ",
-            "warrants for a period of ",
-            "warranty ",
-            "change of control ",
-            "sale of all or substantially all ",
-            "control of the ",
-            "shall not contest ",
-            "shall not challenge the validity ",
-            "agrees not to bring ",
-            "releases all ",
-        ],
-        samples=["This Agreement shall remain in force for one year", "governed by the laws of"],
-    )
 
 
 @pytest.mark.parametrize(

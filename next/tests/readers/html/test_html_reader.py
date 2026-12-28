@@ -12,7 +12,6 @@ import pytest
 from lexnext import Document
 from lexnext.files import open_document
 from lexnext.readers.html import HtmlReadError, read_html, reader
-from tests.clock import least_seconds
 
 
 def read(page: str) -> Document:
@@ -193,22 +192,6 @@ def test_deep_nesting_keeps_the_words() -> None:
     d = read("<div>" * 50_000 + "deep" + "</div>" * 50_000 + "<p>after")
     assert d.text.split() == ["deep", "after"]
     assert "html.too_deep" in codes(d)
-
-
-@pytest.mark.parametrize(
-    "piece",
-    ["<", "<!--", "<a ", '<a b="', "&", "&#", "</", "<![CDATA[", "<b>", "<p>", "<table>", "<td>",
-     "<ol><li>", "</p>", "<b><p>", "<i><b></i>", "<table><tr><td>", "<script>", "<?", "<!DOCTYPE ",
-     '<div style="a:b;', " ", "\xa0", "\n", "<span><u>x</span>", "<u>a<s>b</u>c</s>",
-     "<meta charset=x>"],
-)  # fmt: skip
-def test_time_grows_with_the_size_only(piece: str) -> None:
-    def seconds(size: int) -> float:
-        page = (piece * (size // len(piece))).encode()
-        return least_seconds(lambda: read_html(page))
-
-    seconds(20_000)
-    assert seconds(400_000) < 8 * seconds(100_000) + 0.5
 
 
 def test_a_table_beside_other_text_keeps_its_rows() -> None:

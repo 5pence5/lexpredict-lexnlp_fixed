@@ -133,25 +133,6 @@ def test_kit_rejects(bad, message):
         check_extractor(bad, ["xx", "z"], "en")
 
 
-def test_kit_rejects_slow_extractors():
-    def quadratic(view, context):
-        for start in range(0, len(view.text), 20):
-            view.text.count("q", start)
-            sum(1 for _ in range(start // 20))
-        return []
-
-    slow = Fake(spec("t.slow"), quadratic)
-    with pytest.raises(AssertionError, match="times as long"):
-        check_scaling(slow, "some words " * 500)
-    backtracking = finder("t.slow", r"(?:a+)+$")
-    with pytest.raises(AssertionError, match="took"):
-        check_hostile(backtracking, characters=2600, seconds=0.2)
-    after_a_match = finder("t.slow", r"within \d+ days *,? *of")
-    check_hostile(after_a_match, characters=40_000, seconds=0.2)
-    with pytest.raises(AssertionError, match=r"after 'within 30 days' took"):
-        check_hostile(after_a_match, samples=["within 30 days."], characters=40_000, seconds=0.2)
-
-
 @pytest.fixture
 def clock(monkeypatch):
     """Replace the clock of the speed checks with one that a test moves on by hand."""

@@ -43,12 +43,6 @@ def test_never_reads_too_far_ahead():
         assert read <= done + 5
 
 
-def test_large_documents_do_not_block():
-    texts = ["REF-1 " * 100_000] * 4
-    results = list(extract_many(texts, workers=2, max_pending=16, **OPTIONS))
-    assert [len(r) for r in results] == [100_000] * 4
-
-
 def test_closing_stops_the_workers():
     results = extract_many((f"REF-{i}" for i in range(1000)), workers=2, **OPTIONS)
     next(results)

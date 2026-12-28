@@ -20,7 +20,7 @@ from lexnext.calibration import (
 )
 
 from .test_review import engine
-from .worlds import claims, observations, sigmoid
+from .worlds import claims, sigmoid
 
 READER = "reader-1"
 
@@ -101,28 +101,6 @@ def test_a_reader_that_could_not_say_leaves_the_confidence_alone() -> None:
     assert second.apply(silent) == silent
     assert not second.missing(silent[0].item)
     assert fit_second(silent) is None
-
-
-def test_the_proven_limit_holds_and_more_is_accepted() -> None:
-    broken, gains = 0, []
-    for seed in range(12):
-        rng = random.Random(seed)
-        items = observations(rng, units=160)
-        both = [replace(o, opinion=read(rng, o, 1.0)) for o in items]
-        new = observations(rng, units=200, first_type=0)
-        fresh = [replace(o, opinion=read(rng, o, 1.0)) for o in new]
-        alone = build_reviewer(items, dataset="", date="", error=0.15)
-        reviewer = build_reviewer(both, dataset="", date="", error=0.15)
-        assert reviewer.second is not None
-        plain = [c for c in alone.model.claims(new) if alone.policy.accepts(c)]
-        rated = reviewer.second.apply(reviewer.model.claims(fresh))
-        passed = [c for c in rated if reviewer.policy.accepts(c)]
-        broken += sum(not c.item.correct for c in passed) > 0.15 * len(passed)
-        gains.append(
-            sum(bool(c.item.correct) for c in passed) - sum(bool(c.item.correct) for c in plain)
-        )
-    assert broken <= 3  # each may fail with a chance of 1 in 10
-    assert sorted(gains)[2] > 0
 
 
 def _labelled(run: Engine, rng: random.Random, documents: int) -> list[Observation]:

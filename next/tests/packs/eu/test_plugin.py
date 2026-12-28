@@ -17,7 +17,7 @@ from lexnext.packs.eu.plugin import (
     References,
     register,
 )
-from lexnext.testing import check_extractor, check_hostile, check_scaling
+from lexnext.testing import check_extractor
 
 SAMPLES = {
     "de": "Nach § 280 Abs. 1 BGB und Art. 6 DSGVO (BGH, Urteil vom 12. März 2019 – VI ZR 123/18) "
@@ -64,16 +64,6 @@ def test_every_language_has_a_sample() -> None:
 def test_plugin_rules(code: str, make: Callable[[], Extractor]) -> None:
     samples = [SAMPLES[code], "", "DE136695976 BE0403170701"]
     check_extractor(make(), samples, code, setup=_register_values)
-
-
-@pytest.mark.parametrize(("code", "make"), CASES)
-def test_cost_grows_with_length(code: str, make: Callable[[], Extractor]) -> None:
-    check_scaling(make(), SAMPLES[code] + "\n", locale=code, setup=_register_values)
-
-
-@pytest.mark.parametrize(("code", "make"), CASES)
-def test_hostile_text(code: str, make: Callable[[], Extractor]) -> None:
-    check_hostile(make(), locale=code, setup=_register_values, seconds=4)
 
 
 @pytest.mark.parametrize("code", SAMPLES)

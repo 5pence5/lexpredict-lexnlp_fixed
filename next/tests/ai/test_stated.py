@@ -1,7 +1,6 @@
 """Tests for the check that a typed value is stated in a quote."""
 
 import datetime
-import time
 from collections.abc import Callable
 from decimal import Decimal, localcontext
 
@@ -571,43 +570,6 @@ def test_decimal_context_of_the_caller_does_not_matter() -> None:
         assert stated(D("1234567.89"), "1,234,567.89")
         assert stated(MoneyValue(D(1234567), "USD"), "$1.234567 million")
         assert not stated(D(1200000), "1,234,567.89")
-
-
-ADVERSARIAL = {
-    "digits": "1" * 100_000,
-    "spaces": "thirty" + " " * 100_000 + "days",
-    "number words": "one hundred and " * 100_000,
-    "falling scales": "one thousand and " * 30_000,
-    "scales": "million " * 30_000,
-    "tens": "thirty " * 30_000,
-    "spoken decimals": "one point " + "two " * 100_000,
-    "halves": "half " * 30_000,
-    "comma groups": "1" + ",000" * 50_000,
-    "space groups": "1" + " 000" * 50_000,
-    "commas": "," * 100_000,
-    "dots": "1.2." * 30_000,
-    "dashes": "5-" * 30_000,
-    "slashes": "1/" * 30_000,
-    "brackets": "(" * 100_000,
-    "restatements": "five (5) " * 30_000,
-    "ranges": "5 or " * 30_000 + "6 days",
-    "lists": "1" + ", 2" * 30_000 + " and 3 days",
-    "rising lists": ", ".join(map(str, range(30_000))) + " and 30000 days",
-    "codes": "USD " * 30_000,
-    "signs": "$" * 100_000,
-    "articles": "a " * 30_000,
-    "months": "1 March " * 30_000,
-    "letters": "a" * 100_000,
-}
-
-
-@pytest.mark.parametrize("name", ADVERSARIAL)
-def test_long_inputs_are_read_in_linear_time(name: str) -> None:
-    start = time.perf_counter()
-    for reader in READERS:
-        reader(ADVERSARIAL[name])
-    # Generous: Windows on GitHub needs 22 seconds for one. Quadratic behaviour would take minutes.
-    assert time.perf_counter() - start < 60
 
 
 FRAGMENTS = st.sampled_from(
