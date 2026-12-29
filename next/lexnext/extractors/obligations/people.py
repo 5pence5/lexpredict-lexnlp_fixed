@@ -308,6 +308,8 @@ class People:
         t = self.toks[i]
         if t.low in lx.PRONOUNS:
             return i + 1
+        if len(t.text) > 1 and set(t.text) <= set("IVX") and self.toks[i - 1].cap:
+            return None  # "the fees on Annex IV shall"
         if blank := self._blank(i, b):
             return blank
         if not t.word:

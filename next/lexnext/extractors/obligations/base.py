@@ -115,6 +115,10 @@ class TextReader:
             t = self.toks[j]
             if t.low == "may" and self._month_of_may(j):
                 continue
+            if t.text == "(" and (e := self._paren_close(j, b)) and self._starts_np(e + 2):
+                if self._low(e + 1) in lx.PREPOSITIONS | lx.CONJ | lx.DETERMINERS | lx.RELATIVES:
+                    return None
+                return e + 1  # "without the approval of the Artist (which ...) change"
             if t.text in ".;:" or t.label or t.low in lx.MODALS:
                 return None
             if self._comma(j) or t.low == "nor":
@@ -219,6 +223,8 @@ class TextReader:
                 k = self._time_before_action(k, b, mid)
             elif t.label or self._negative_end(k, b):
                 break
+            elif e := self._through_others(k + (t.text == ","), b):
+                k = e
             elif hit and (hit[0] in PROMPTS or (hit[2] == k + 1 and is_adverb(t))):
                 k = self._timed_adverb(k, hit[0], hit[2], b, mid)
             elif (
@@ -241,17 +247,12 @@ class TextReader:
             elif t.low in LIST_OPENERS and not plain and (e := self._list_after(k, b)):
                 mid.append((k, e))  # "shall not, either during the Term or later: (a) use"
                 k = e
-            elif t.text == ",":
-                e = self._comma_close(k + 1, b)
-                if e is None:
-                    e = self._list_after(k, b)
-                    if e is None:
-                        break
-                    mid.append((k + 1, e))
-                    k = e
-                    continue
-                mid.append((k + 1, e))
-                k = e + 1
+            elif t.text == "," or t.low == "whether":
+                pause = self._pause_end(k, b)
+                if pause is None:
+                    break
+                mid.append((k + 1, pause[0]))
+                k = pause[1]
             elif t.text == "(":
                 e = self._paren_close(k, b)
                 if e is None:
@@ -311,6 +312,46 @@ class TextReader:
             else:
                 break
         return k
+
+    def _pause_end(self, k: int, b: int) -> tuple[int, int] | None:
+        """Return where the words after a comma end, and where the sentence goes on."""
+        if e := self._whether_aside(k, b):
+            return e, e + 1
+        if self.toks[k].text != ",":
+            return None
+        if e := self._comma_close(k + 1, b):
+            return e, e + 1
+        e = self._list_after(k, b)
+        return None if e is None else (e, e)
+
+    def _through_others(self, k: int, b: int) -> int | None:
+        """Pass "itself or through any agent" in "shall not itself or through any agent sell"."""
+        by = k + (self._low(k) == "either")
+        by += self._low(by) == "by"
+        if self._low(by) not in ("itself", "themselves", "himself", "herself"):
+            return None
+        if self._low(by + 1) == "or" and self._low(by + 2) in ("through", "by", "via"):
+            for j in range(by + 4, min(b - 2, by + 24)):
+                if self.toks[j].text in ".;:" or self._low(j) in lx.MODALS:
+                    break
+                verb = self._comma(j) and self._low(j + 1) in lx.ACTION_VERBS
+                if verb and self._low(j + 2) not in ("or", "and", ","):
+                    return j + 1
+            return self._phrase_before_verb(by + 2, b)
+        return k + 1 if by == k else None
+
+    def _whether_aside(self, k: int, b: int) -> int | None:
+        """Close the aside in "shall not, whether as owner, partner or adviser, hire"."""
+        if self._low(k) != "whether" and (self._low(k) != "," or self._low(k + 1) != "whether"):
+            return None
+        for j in range(k + 2, min(b - 1, k + 30)):
+            if self.toks[j].text in ".;:" or self._low(j) in lx.MODALS:
+                return None
+            if self._comma(j) and self._low(j + 1) in lx.ACTION_VERBS:
+                after = self._low(j + 2)
+                if after not in ("and", "or", ",") or self._low(j - 1) in lx.PERSON_NOUNS:
+                    return j
+        return None
 
     def _modifiers(
         self, k: int, b: int, mid: list[tuple[int, int]], *, plain: bool = False
@@ -394,6 +435,8 @@ class TextReader:
         for j in range(k + 1, min(b - 1, k + 25)):
             if self.toks[j].text in ".;" or self.toks[j].low in lx.MODALS:
                 return None
+            if self._low(j) in ("liable", "responsible") and self._low(j - 1) == "be":
+                return None
             if self.toks[j].text in (":", "—"):
                 # In "may at any time request: (a) a change" the verb comes before the list.
                 verb = self.toks[j - 1].low in lx.ACTION_VERBS and self.toks[j - 2].word
@@ -450,6 +493,8 @@ class TextReader:
             or not all(t.word and (t.cap or t.low in ("and", "or", "&")) for t in toks)
         ):
             return False
+        if len(toks) == 1 and len(toks[0].text) > 1 and set(toks[0].text) <= set("IVXLC"):
+            return False  # "the fees on Annex IV"
         if toks[0].low in lx.DETERMINERS or not toks[-1].cap or not toks[0].cap:
             return False
         if len(toks) > 1 and toks[-1].low in (
