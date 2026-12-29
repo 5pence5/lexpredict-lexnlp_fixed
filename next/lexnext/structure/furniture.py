@@ -9,10 +9,12 @@ wording that a term would not use, or for a line that comes back with a higher n
 from __future__ import annotations
 
 import re
+from collections.abc import Iterator
 from itertools import pairwise
 from typing import Final
 
-_LINE: Final = re.compile(r"^[ \t\xa0]*(?P<line>[^\s][^\r\n]{0,159}?)[ \t\xa0]*\r?$", re.MULTILINE)
+_BLANK: Final = " \t\xa0"
+_LONGEST: Final = 160
 # What a line of the contract says, and a footer does not
 _SAYS: Final = re.compile(
     r"\b(?:shall|will|must|(?-i:may|MAY\b(?! \d))|agrees?|"
@@ -50,12 +52,23 @@ _MONTH: Final = re.compile(
 _REFERS: Final = re.compile(r"\b(?:on|see|at|to|from|and|of|in|the|by)\s*$", re.IGNORECASE)
 
 
+def _lines(text: str) -> Iterator[tuple[str, int]]:
+    """Yield each line that is short enough, without the blanks around it, and its place."""
+    start = 0
+    for whole in text.split("\n"):
+        opened = whole.lstrip(_BLANK)
+        line = opened.removesuffix("\r").rstrip(_BLANK)
+        if 0 < len(line) <= _LONGEST and "\r" not in line and not line[0].isspace():
+            yield line, start + len(whole) - len(opened)
+        start += len(whole) + 1
+
+
 def footers(text: str) -> tuple[tuple[int, int], ...]:
     """Return the lines that belong to the page and not to the contract, in order."""
     found: list[tuple[int, int]] = []
     repeats: dict[str, list[tuple[int, int, int]]] = {}
-    for m in _LINE.finditer(text):
-        line, at = m["line"], m.span("line")
+    for line, start in _lines(text):
+        at = (start, start + len(line))
         if _SAYS.search(line):
             continue
         if _SITE.search(line) or _is_menu(line):

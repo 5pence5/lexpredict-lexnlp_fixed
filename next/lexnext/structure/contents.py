@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+from itertools import islice
 from typing import Final
 
 _NEXT_LINE: Final = r"[ \t\r\xa0]*(?:\n[ \t\r\xa0]*){1,3}"  # one cell of a table on each line
@@ -16,6 +17,7 @@ _ROW: Final = re.compile(
     r"(?P<page>\d{1,3})[ \t\r\xa0]*$",
     re.IGNORECASE | re.MULTILINE,
 )
+_ENDS_IN_NUMBER: Final = re.compile(r"\d[ \t\r\xa0]*$", re.MULTILINE)
 _DUTY: Final = re.compile(r"\b(?:shall|will|must|agrees?)\b")
 _FEWEST: Final = 4
 _GAP: Final = 160
@@ -26,6 +28,8 @@ def contents(text: str) -> tuple[tuple[int, int], ...]:
 
     At least four rows are needed, and half of them must have a number of their own.
     """
+    if len(list(islice(_ENDS_IN_NUMBER.finditer(text), _FEWEST))) < _FEWEST:
+        return ()  # a cheap look first, as most texts have no such list
     found: list[tuple[int, int]] = []
     run: list[re.Match[str]] = []
 
