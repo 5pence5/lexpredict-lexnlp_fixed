@@ -14,6 +14,7 @@ from .expr import (
     Expr,
     Fx,
     Input,
+    Mul,
     Quantity,
     Var,
     evaluate,
@@ -24,7 +25,7 @@ from .expr import (
 from .formulas import Formula, FormulaReader
 from .meaning import Cue, MeaningReader
 from .named import LiabilityReader, note_places, statutory_interest
-from .phrases import ADVERBS
+from .phrases import ADVERBS, MONEY_WORDS
 from .purpose import Amount
 from .read import Mention, Reader
 from .schedule import PaymentSchedule, ScheduleReader
@@ -103,7 +104,7 @@ class FoundTerm:
     scope: tuple[int, int] | None = None
     """What a cap covers, when a list gives a cap for each kind of loss."""
     is_note: bool = False
-    """The amount stands in a note to the drafter, not in the terms of the contract."""
+    """The amount stands in a note to the drafter or an example, not in the terms themselves."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -199,7 +200,30 @@ def _with_rates(grammar: FormulaReader, mentions: tuple[Mention, ...]) -> tuple[
     return tuple(found)
 
 
+_UNPAID = frozenset({"ownership", "performance", "other"})
+# A share of time, work or people is nothing that anyone pays.
+_TIME_AND_PEOPLE = word_set(
+    "term period time day days hour hours week weeks month months year years duration workload "
+    "schedule lifetime shift shifts employees workers workforce staff personnel students pupils "
+    "passengers residents households distance length area"
+)
+
+
+def _of_time(expr: Expr) -> bool:
+    """Tell "25% of the fixed term" from a share of money."""
+    base = expr.items[1] if isinstance(expr, Mul) and len(expr.items) == 2 else None
+    if (
+        not isinstance(base, Var)
+        or not isinstance(expr, Mul)
+        or not isinstance(expr.items[0], Const)
+    ):
+        return False
+    words = normal_name(base.name).split()
+    return bool(words) and words[-1] in _TIME_AND_PEOPLE and not MONEY_WORDS & set(words)
+
+
 _BY_WORDS = 0.8  # a guess: payments given only in words are too few to measure this well
+_BY_WORDING = frozenset({"penalty", "grant", "contribution"})
 _BY_RULE = 0.95  # how sure a purpose is when the wording of a liability cap decides it
 
 
@@ -256,6 +280,10 @@ def _ask(text: str, purposes: PurposeReader, terms: list[FoundTerm]) -> None:
     places = [(terms[k].mentions[0].start, terms[k].mentions[0].end) for k in asked]
     for k, (label, probability) in zip(asked, purposes(text, places), strict=True):
         old = terms[k]
+        if old.term.purpose in _BY_WORDING or (
+            old.term.purpose == "other" and _of_time(old.term.formula)
+        ):
+            continue  # the words beside the amount settle it
         terms[k] = replace(
             old,
             term=replace(old.term, purpose=label),
@@ -334,6 +362,8 @@ def _term(
     is_rate = form in {"percent", "bps"} and any(v.hint == "rate" for v in variables(formula.expr))
     if purpose.label == "price" and is_rate:
         purpose = replace(purpose, label="interest")  # "4% a month or the highest lawful rate"
+    if form == "percent" and purpose.label not in _UNPAID and _of_time(formula.expr):
+        purpose = Cue("other", probability=_BY_RULE)  # "if 25% of the term has passed"
     name = _defined_after(reader, formula.last) or _defined_before(reader, formula.first)
     tokens = reader.tokens
 
