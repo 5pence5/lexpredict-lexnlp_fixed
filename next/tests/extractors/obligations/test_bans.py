@@ -132,8 +132,8 @@ def test_whose_promise_it_is() -> None:
             "be unreasonably withheld",
         ),
         (
-            "The Employer shall not ask a Picker to sign a form in which the Picker gives up leave and "
-            "undertakes to work nights.",
+            "The Employer shall not ask a Picker to sign a form in which the Picker gives up "
+            "leave and undertakes to work nights.",
             "ask a Picker to sign a form in which the Picker gives up leave and undertakes to work "
             "nights",
         ),
