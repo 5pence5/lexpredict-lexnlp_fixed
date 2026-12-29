@@ -77,6 +77,7 @@ _LEAVES: Final = re.compile(
 )
 # Proxies, bids and brokers are solicited too
 _NOT_THIS: Final = re.compile(
+    r"\bsolicit\w*\s+(?:any\s+)?(?:tips|gratuit\w+|donations|gifts)\b|"
     r"\b(?:prox(?:y|ies)|securities|shares|tender\s+offers?|acquisition\s+proposal|bids?|purchasers?\s+of\s+the|broker|finder|bona\s+fide|harass\w*|discriminat\w+|bribe\w*|government\s+officials?|third\s+party\s+(?:proposal|offer)|unlawful\w*|debarred|disqualified|convicted|kickbacks?|debtors?|annual\s+meeting|directors?\s+for\s+election|promotional\s+act\w*|reconfigure|"
     r"employ\s+(?:reasonable|commercially|its\s+(?:best|reasonable))|not\s+(?:be\s+)?(?:deemed\s+)?(?:an\s+)?employees?\b(?!\s+of\s+the\s+other)|spam|unsolicited|competing\s+(?:transaction|proposal))\b",
     re.IGNORECASE,
@@ -87,6 +88,10 @@ _FREE: Final = re.compile(
     r"\bsolicit\w*\s+(?:n?or)\s+accept\b|\bgratuit(?:y|ies)\b",
     re.IGNORECASE,
 )
+
+
+# What a union may do during working hours
+_UNION: Final = re.compile(r"\b(?:unions?|dues|shop\s+stewards?)\b", re.IGNORECASE)
 
 
 def find_non_solicit(
@@ -103,6 +108,7 @@ def find_non_solicit(
     first = staff or buyers
     if (
         first is None
+        or _UNION.search(text, start, end)
         or _FREE.search(text, start, first[1])
         or _NOT_THIS.search(text, max(start, first[0] - 40), min(end, first[1] + 60))
     ):

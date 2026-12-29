@@ -39,6 +39,7 @@ from .pointed import read_pointed_end
 from .pointer import EndPointer, Pointed
 from .refusal import find_first_refusal
 from .rights import find_assignment, find_termination
+from .scope import is_insurance, specimens
 from .solicit import find_non_solicit
 from .term import (
     Dated,
@@ -138,7 +139,7 @@ class KeyFactsExtractor:
 
     spec = ExtractorSpec(
         id="keyfacts.rules",
-        version="1.8.0",
+        version="1.9.0",
         kinds=frozenset(
             {
                 TITLE,
@@ -169,6 +170,10 @@ class KeyFactsExtractor:
             name = " ".join(view.text[start:end].split())
             yield Candidate(kind=TITLE, start=start, end=end, value=TextValue(name), rule_id=rule)
         sentences = context.layer("sentences")
+        if shown := specimens(view.text):
+            sentences = tuple(
+                s for s in sentences if not any(f.start <= s.start < f.end for f in shown)
+            )
         if LAW in wanted:
             yield from _laws(view.text, sentences)
         lengths, windows = _lengths(context) if not wanted.isdisjoint(_TIMED) else ([], [])
@@ -294,8 +299,9 @@ def _promises(
     text: str, sentences: tuple[Span, ...], lengths: list[Lasting], wanted: frozenset[str]
 ) -> Iterator[Candidate]:
     """Yield each sentence on insurance, new rights, first refusal, soliciting and warranties."""
+    insures = INSURANCE in wanted and not is_insurance(text)
     for s in sentences:
-        if INSURANCE in wanted and (cover := find_insurance(text, s.start, s.end)):
+        if insures and (cover := find_insurance(text, s.start, s.end)):
             action = Part("action", cover.start, cover.end)
             yield _whole(INSURANCE, s, cover.value, "must_insure", action)
         if OWNERSHIP in wanted and (owned := find_ownership(text, s.start, s.end)):

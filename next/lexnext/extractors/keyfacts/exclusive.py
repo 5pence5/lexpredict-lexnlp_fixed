@@ -118,6 +118,23 @@ _NOT_GRANTED: Final = re.compile(
 )
 
 
+# A union that speaks for the staff, what managers decide, a consent, or no promise at all
+_IN_PASSING: Final = re.compile(
+    r"\bbargaining\b|\bunions?\b(?!\s+(?:products?|marks?))|\bgrievances?\b"
+    r"|\bexclusive\s+(?:\w+\s+){0,3}?(?:rights?|authority|function)\b[^.;]{0,40}?\bto\s+(?:\w+,?\s+){0,2}?(?:hire|fire|disciplin\w+|dismiss|suspend|schedule|classify|lay\s+off)\b"
+    r"|\bnothing\b[^.;]{0,160}?\bexclusiv\w+|\bappl(?:y|ication)\s+for\s+(?:an?\s+)?exclusive\b"
+    r"|\b(?:solely|exclusively|only)\s+through\s+(?:\w+\s+){0,2}?(?:bidding|tender\w*|procurement)\b"
+    r"|\bexclusive\s+(?:use\s+of\s+the\s+(?:staff|members|employees|residents)|agents?\s+of\s+the\s+(?:settlement\s+)?class|benefits)\b"
+    r"|\bsovereign\b[^.;]{0,40}?\bexclusive\b",
+    re.IGNORECASE,
+)
+_A_CONSENT: Final = re.compile(
+    r"\bobtain\w*\s+(?:\w+\s+){0,3}?(?:consents?|approvals?|permission|permits?|authori[sz]ation|licen[cs]es?|orders?)\b",
+    re.IGNORECASE,
+)
+_DEFINES: Final = re.compile(
+    r"^\W*(?:the\s+terms?\s+)?[“\"][^”\"]{2,60}[”\"]\s+(?:shall\s+)?means?\b", re.IGNORECASE
+)
 # What a sentence needs to give the right, and not only to speak of it
 _GIVES: Final = re.compile(
     r"\b(?:grants?|granted|gives?|appoints?|appointed|designat\w+|engages?|retains?|hires?|licen[cs]es|assigns|provides?|accepts?|agrees?|acknowledges?|shall|will|is|are|be|has|have|receives?|entitled|"
@@ -139,9 +156,9 @@ def _is_heading(text: str, start: int, end: int) -> bool:
 def find_exclusivity(text: str, start: int, end: int) -> ExclusivityFind | None:
     """Return the promise of exclusivity that a sentence makes."""
     end = min(end, start + _LONGEST)
-    if _is_heading(text, start, end):
+    if _is_heading(text, start, end) or _IN_PASSING.search(text, start, end):
         return None
-    if found := _PURCHASE.search(text, start, end):
+    if (found := _PURCHASE.search(text, start, end)) and not _A_CONSENT.search(found[0]):
         return ExclusivityFind(ExclusivityValue("purchase"), found.start(), found.end())
     for found in _RIGHTS.finditer(text, start, end):
         around = text[max(start, found.start() - 40) : min(end, found.end() + 60)]
@@ -151,7 +168,8 @@ def find_exclusivity(text: str, start: int, end: int) -> ExclusivityFind | None:
         if _GIVES.search(before) is None or _ONLY_SPEAKS.search(before):
             continue
         return ExclusivityFind(ExclusivityValue("rights"), found.start(), found.end())
-    if found := _ONLY_WITH.search(text, start, end):
+    defines = _DEFINES.match(text[start:end]) is not None
+    if not defines and (found := _ONLY_WITH.search(text, start, end)):
         return ExclusivityFind(ExclusivityValue("others"), found.start(), found.end())
     run = find_chain(text, start, end, _OTHERS) or find_chain(text, start, end, _ENDORSES)
     if run and not _NOT_OTHERS.search(text, run[0], min(end, run[1] + 60)):
@@ -278,8 +296,10 @@ def find_non_compete(
     if _is_heading(text, start, end):
         return None
     ban = _find_ban(text, start, end)
-    if ban is None or _NOT_COMPETING.search(
-        text, max(start, ban[0] - 60), min(ban[1], ban[0] + _NEAR)
+    if (
+        ban is None
+        or _ON_LEAVE.search(text, start, end)
+        or _NOT_COMPETING.search(text, max(start, ban[0] - 60), min(ban[1], ban[0] + _NEAR))
     ):
         return None
     low, high = max(start, ban[0] - 320), min(end, ban[1] + 320)
@@ -290,6 +310,10 @@ def find_non_compete(
     return NonCompeteFind(value, ban[0], ban[1], (lasts.start, lasts.end) if lasts else None)
 
 
+# A rule for staff who are away, not a ban on competing
+_ON_LEAVE: Final = re.compile(
+    r"\bleaves?\s+of\s+absence\b|\bon\s+(?:\w+\s+){0,2}?leave\b", re.IGNORECASE
+)
 _FOR: Final = re.compile(r"\b(?:for|within|during|period|until|and)\b[^.;]{0,40}$", re.IGNORECASE)
 _SHORT: Final = frozenset(["hour", "minute", "second"])
 

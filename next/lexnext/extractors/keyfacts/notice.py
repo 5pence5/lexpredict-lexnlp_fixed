@@ -12,6 +12,7 @@ from typing import Final
 from lexnext import DateValue, DurationValue
 from lexnext.extractors.deadlines.quantities import COUNT, RESTATED, read_count
 
+from .scope import speaks_of_another
 from .term import NOTICE_LENGTH, Lasting, Times, last_day, lengths_in
 
 _NOTICE: Final = re.compile(
@@ -30,6 +31,11 @@ _COUNTED_BACK: Final = re.compile(
 _OPENS: Final = re.compile(
     r"\b(?:beginning|commencing|starting|opening|at\s+any\s+time\s+within|(?:not?|never)\s+(?:earlier|sooner|more)\s+than)\s+"
     r"(?:(?:on|from|at|the|date|day|that|which|is|a|an|period|of)\s+){0,6}(?:[\w-]+\s*)?[(\[]?$",
+    re.IGNORECASE,
+)
+# "The Insurer shall give 60 days' notice of non-renewal of the policy"
+_OF_A_POLICY: Final = re.compile(
+    r"\binsurers?\s+(?:shall|will|must|may)\b|\b(?:renewal|cancell?ation|expir\w+|termination)\s+of\s+(?:the|such|any|each)\s+(?:insurance|polic(?:y|ies)|permit|bond|guarantee)\b",
     re.IGNORECASE,
 )
 _LEAVES: Final = re.compile(r"\b(?:right\s+to|may)\s+(?:terminate|cancel)\b", re.IGNORECASE)
@@ -232,7 +238,9 @@ def read_notice(text: str, start: int, end: int, times: Times, *, own: bool) -> 
     be counted back from the end of a term.
     """
     words = text[start:end]
-    if _NOTICE.search(words) is None:
+    if _NOTICE.search(words) is None or _OF_A_POLICY.search(words):
+        return None
+    if speaks_of_another(text, start, end):
         return None
     windows = lengths_in(times.windows, start, end)
     for item in (*windows, *lengths_in(times.lengths, start, end)):

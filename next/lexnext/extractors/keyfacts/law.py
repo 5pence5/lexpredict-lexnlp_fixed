@@ -76,6 +76,16 @@ _OTHER_PAPER: Final = re.compile(
     r"\bth(?:is|e)\s+(?:warrant|note|letter|debenture|certificate|quality\s+agreement|side\s+letter)\b",
     re.IGNORECASE,
 )
+# "shall comply with the laws of Kenya": what somebody must obey, not what governs the contract
+_OBEYED: Final = re.compile(
+    r"\b(?:compl(?:y|ies|ied|iance)|abide|obey|obser(?:ve|ves|ving|vance)|violat\w+|breach\w*|tax(?:es|ed)?|pa(?:y|id|yable)|"
+    r"permitted|required|award|insurance|punish\w*|prosecut\w+)\b[^.;]{0,120}$",
+    re.IGNORECASE,
+)
+_RULES: Final = re.compile(
+    r"\b(?:govern\w*|constru\w+|interpret\w*|proper\s+law|applicable\s+law|choice\s+of\s+law|enforced|controlled)\b",
+    re.IGNORECASE,
+)
 _WITHIN: Final = {"US": "US-", "CA": "CA-", "AU": "AU-", "GB": "GB-"}
 _REACH: Final = 260
 """How far the place may stand from the word that says it governs."""
@@ -89,9 +99,12 @@ def find_laws(text: str, start: int, end: int) -> list[LawFind]:
         _OWN.search(text, start, end) is not None and _OTHER_PAPER.search(text, start, end) is None
     )
     found: dict[str, LawFind] = {}
+    rules = _RULES.search(text, start, end) is not None
     for value, first, last in _named(text, start, end):
         before = text[max(start, first - _REACH) : first]
         if _LEFT_OUT.search(before) or _FORMED.search(before) or not _near(text, start, end, first):
+            continue
+        if not rules and _OBEYED.search(before):
             continue
         found.setdefault(value.code or value.name or "", LawFind(value, first, last, own))
     return list(found.values())

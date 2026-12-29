@@ -28,7 +28,7 @@ class AuditFind:
 _LONGEST: Final = 2500
 _LOOKS: Final = r"(?:audits?|inspections?|examinations?|reviews?)"
 _RECORDS: Final = (
-    r"(?:(?:books?|records?|accounts?|ledgers?|documentation|documents|receipts|invoices|"
+    r"(?:(?:books?|records?(?!\s+(?:the|its|any|all|such|each)\b)|accounts?|ledgers?|documentation|documents|receipts|invoices|"
     r"time\s+sheets)\b)"
 )
 _PREMISES: Final = (
@@ -113,6 +113,40 @@ _NOT_THIS: Final = re.compile(
     r"acknowledges?\s+that\s+(?:it|he|she|they)\s+ha(?:s|ve))\b",
     re.IGNORECASE,
 )
+# Somebody other than a party looks, or a party looks at something that is no record or premises
+_LOOKS_ELSEWHERE: Final = re.compile(
+    r"\bpublic\s+(?:inspection|examination|viewing|consultation)\b"
+    r"|\b(?:open|available|accessible|inspect\w*)\b[^.;]{0,60}\b(?:by|to)\s+(?:the\s+|any\s+|members?\s+of\s+the\s+|general\s+)*public\b"
+    r"|\binspect(?:ion|ed|ing)?\s+(?:\w+\s+){0,3}?by\s+(?:the\s+|any\s+)?(?:buyers|purchasers|bidders|tenderers|visitors)\b"
+    r"|\b(?:prospective|potential|intending|would-be)\s+(?:buyers?|purchasers?|tenants?|lessees?|bidders?|tenderers?|occupiers?)\b"
+    r"|\b(?:his|her|their|his/her|own)\s+(?:own\s+)?(?:\w+\s+)?(?:personnel|personal|employment|medical)\s+(?:\w+\s+)?(?:files?|records?|folders?)\b"
+    r"|\b(?:inspect|examine|review)\w*\s+(?:the|any|a|such|its|this)\s+(?:\w+\s+){0,2}?(?:list|roster|roll|operation|job|award|grievance|description|application|claim|budget|goods|vehicle|agreement|contract)\b(?![^.;]{0,30}\b(?:records?|books?|accounts?)\b)"
+    r"|\bexamine\s+the\s+locations?\s+of\b"
+    r"|\b(?:inspect|examine|view)\w*\s+(?:the|any|a|such)\s+(?:\w+\s+){0,2}?\w+\s+(?:before|prior\s+to)\s+(?:completion|closing|purchas\w+|accept\w+|buying|bidding|tender\w*|signing|submitting)\b"
+    r"|\bexamine\s+(?:how|whether|if|ways|the\s+possibility)\b"
+    r"|\b(?:courts?|judge|tribunal|committee)\s+(?:may|shall|will|must|can)\s+(?:\w+\s+)?(?:review|examine|inspect)\b"
+    r"|\b(?:their|his|her)\s+(?:own\s+)?time\s+sheets\b"
+    r"|\b(?:inspect|examine|review)\w*\s+(?:the|any|a|such)\s+(?:bids?|tenders?|proposals?|rates?|exchange\s+rate|working\s+conditions|environmental)\b"
+    r"|\b(?:tools|equipment|report)\s+(?:shall|must|will)\s+be\s+(?:made\s+)?available\s+for\s+inspection\b",
+    re.IGNORECASE,
+)
+# "A copy of the by-laws shall be available for inspection at the office"
+_SHOWN: Final = re.compile(
+    r"\b(?:by-?laws|plans?|reports?|tools|drawings|register|maps?|lists?|policy|polic(?:y|ies)|minutes|samples?|vehicles?|goods|"
+    r"awards?|rules|permit|copy\s+of\s+(?:this|the))\b[^.;]{0,120}?\b(?:open|available|accessible)\b",
+    re.IGNORECASE,
+)
+_ONLY_REVIEWS: Final = re.compile(
+    r"\breview(?:s|ed|ing)?\b[^.;]{0,120}?\b(?:documentation|documents|sites?|locations?|offices?|facilit(?:y|ies)|properties|property|plants?)$",
+    re.IGNORECASE,
+)
+_LOOKS_HARDER: Final = re.compile(
+    r"\b(?:audit|inspect|examin)\w*|\baccess\b|\bentitled\b|\brights?\s+to\b|\bon-?site\b",
+    re.IGNORECASE,
+)
+_TRUE_RECORDS: Final = re.compile(
+    r"\b(?:books|records|accounts|ledgers|invoices|receipts)\b", re.IGNORECASE
+)
 _COVERS: Final = re.compile(
     rf"\b(?:(?P<records>{_RECORDS})|(?P<premises>{_PREMISES}))", re.IGNORECASE
 )
@@ -130,6 +164,18 @@ _PER_YEAR: Final = re.compile(
 )
 
 
+def _elsewhere(text: str, start: int, end: int, grant: tuple[int, int]) -> bool:
+    """Tell whether the look is by the public or a buyer, at goods, or at papers sent in."""
+    if _LOOKS_ELSEWHERE.search(text, start, min(end, grant[1] + 120)):
+        return True
+    if _SHOWN.search(text, start, grant[1]) and _TRUE_RECORDS.search(text, start, end) is None:
+        return True
+    return (
+        _ONLY_REVIEWS.search(text[grant[0] : grant[1]]) is not None
+        and _LOOKS_HARDER.search(text, start, end) is None
+    )
+
+
 def find_audit(text: str, start: int, end: int, lengths: Sequence[Lasting]) -> AuditFind | None:
     """Return the right to audit or inspect that a sentence gives."""
     end = min(end, start + _LONGEST)
@@ -139,7 +185,7 @@ def find_audit(text: str, start: int, end: int, lengths: Sequence[Lasting]) -> A
     if not runs:
         return None
     grant = min(runs)
-    if _NOT_THIS.search(text, start, grant[1]):
+    if _NOT_THIS.search(text, start, grant[1]) or _elsewhere(text, start, end, grant):
         return None
     low, high = max(start, grant[0] - 260), min(end, grant[1] + 420)
     covers: tuple[Literal["records", "premises"], ...] = tuple(
