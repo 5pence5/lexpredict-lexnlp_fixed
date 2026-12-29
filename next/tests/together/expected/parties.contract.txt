@@ -1,4 +1,4 @@
-version 1.2.2
+version 1.2.3
 ## amendment-one-line
 1:113 mention.party 'Tarn Software Ltd' null
 1:113 party 'Tarn Software Ltd' {"address": null, "aliases": ["Licensor"], "capacity": "licensor", "capacity_source": "role", "entity_type": null, "former_names": [], "jurisdiction": null, "jurisdiction_code": null, "kind": "company", "name": "Tarn Software Ltd", "registration_number": null, "role": "Licensor", "short_names": [], "signatories": [], "type": "party.record"}
@@ -108,12 +108,12 @@ version 1.2.2
 34:12 mention.party --mention.refers_to--> 8:5 party
 34:47 mention.party --mention.refers_to--> 7:5 party
 42:32 mention.party --mention.refers_to--> 7:5 party
-48:5 mention.reference --mention.refers_to--> 7:5 party
 48:5 mention.reference --mention.refers_to--> 8:5 party
+48:5 mention.reference --mention.refers_to--> 7:5 party
 50:9 mention.party --mention.refers_to--> 8:5 party
 50:51 mention.party --mention.refers_to--> 7:5 party
-54:1 mention.reference --mention.refers_to--> 7:5 party
 54:1 mention.reference --mention.refers_to--> 8:5 party
+54:1 mention.reference --mention.refers_to--> 7:5 party
 70:43 mention.party --mention.refers_to--> 7:5 party
 71:43 mention.party --mention.refers_to--> 8:5 party
 

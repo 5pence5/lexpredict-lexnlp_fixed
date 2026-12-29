@@ -1,4 +1,4 @@
-version 1.2.0
+version 1.6.0
 ## amendment-one-line
 1:43 term.use 'Amendment' {"normalized": "Amendment", "type": "text"}
 1:65 term.definition 'Amendment' {"normalized": "Amendment", "type": "text"}
@@ -342,7 +342,7 @@ version 1.2.0
     heading='Limitation'
 53:50 reference.clause '3.02' {"keyword": "section", "label": "3.02", "relation": "refers_to", "status": "resolved", "type": "terms.reference"}
     mention='SECTION 3.02'
-56:32 clause.numbered 'ARTICLE IV GENERAL Section 4.01 Governing Law. This Agr ... Title: Chief Executive Officer' {"form": "article", "label": "Article IV", "marks": [], "number": [4], "type": "terms.clause"}
+56:32 clause.numbered "ARTICLE IV GENERAL Section 4.01 Governing Law. This Agr ... 0) days' prior written notice." {"form": "article", "label": "Article IV", "marks": [], "number": [4], "type": "terms.clause"}
     heading='GENERAL'
 59:6 clause.numbered 'Section 4.01 Governing Law. This Agreement is governed  ... . Baxendale, 9 Ex. 341 (1854).' {"form": "clause", "label": "4.01", "marks": [], "number": [4, 1], "type": "terms.clause"}
     heading='Governing Law'
@@ -352,7 +352,7 @@ version 1.2.0
 64:30 term.use 'Agreement' {"normalized": "Agreement", "type": "text"}
 65:34 reference.clause '4.03' {"keyword": "section", "label": "4.03", "relation": "refers_to", "status": "resolved", "type": "terms.reference"}
     mention='Section 4.03'
-67:6 clause.numbered 'Section 4.03 Termination. Either Party may terminate th ... Title: Chief Executive Officer' {"form": "clause", "label": "4.03", "marks": [], "number": [4, 3], "type": "terms.clause"}
+67:6 clause.numbered "Section 4.03 Termination. Either Party may terminate th ... 0) days' prior written notice." {"form": "clause", "label": "4.03", "marks": [], "number": [4, 3], "type": "terms.clause"}
     heading='Termination'
 67:64 term.use 'Agreement' {"normalized": "Agreement", "type": "text"}
 70:57 term.use 'Agreement' {"normalized": "Agreement", "type": "text"}

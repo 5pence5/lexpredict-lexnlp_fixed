@@ -1,4 +1,4 @@
-version 1.3.0
+version 1.4.0
 ## amendment-one-line
 1:1 clause.amendments 'AMENDMENT NO. 2 TO LICENCE AGREEMENT This Amendment No. ...  January 2022 (the "Licence").' {"heading": null, "name": "amendments", "number": null, "title": "Amendments", "type": "clause.label"}
 1:257 clause.definitions '1. Defined terms. Capitalised terms not defined here ha ...  meaning given in the Licence.' {"heading": null, "name": "definitions", "number": "1", "title": "Definitions", "type": "clause.label"}
@@ -13,7 +13,6 @@ version 1.3.0
 ## data-terms
 1:1 clause.data_protection 'DATA PROCESSING TERMS Contents' {"heading": "DATA PROCESSING TERMS", "name": "data_protection", "number": null, "title": "Data protection", "type": "clause.label"}
 4:1 clause.unknown '1. Scope' {"heading": "Scope", "name": "unknown", "number": "1", "title": "Unknown", "type": "clause.label"}
-5:1 clause.data_protection '2. Duties of the processor 3. Transfers' {"heading": null, "name": "data_protection", "number": "2", "title": "Data protection", "type": "clause.label"}
 5:1 clause.duties '2. Duties of the processor 3. Transfers' {"heading": null, "name": "duties", "number": "2", "title": "Duties and services", "type": "clause.label"}
 7:1 clause.unknown '4. Breaches' {"heading": "Breaches", "name": "unknown", "number": "4", "title": "Unknown", "type": "clause.label"}
 8:1 clause.unknown 'Annex A' {"heading": null, "name": "unknown", "number": "Annex A", "title": "Unknown", "type": "clause.label"}
@@ -31,7 +30,6 @@ version 1.3.0
 1:1 clause.unknown 'SERVICES AGREEMENT This Agreement is dated 3 March 2026.' {"heading": "SERVICES AGREEMENT", "name": "unknown", "number": null, "title": "Unknown", "type": "clause.label"}
 5:1 clause.unknown 'BETWEEN (1) HARTWELL ANALYTICS LIMITED, a company regis ... ber SC999992 (the "Customer").' {"heading": "BETWEEN", "name": "unknown", "number": null, "title": "Unknown", "type": "clause.label"}
 12:1 clause.definitions '1.1 In this Agreement: "Business Day" means a day other ... vices described in Schedule 2.' {"heading": "Definitions", "name": "definitions", "number": "1.1", "title": "Definitions", "type": "clause.label"}
-21:1 clause.data_protection '2.1 The Supplier shall: (a) provide the Services with r ... s after the end of each month.' {"heading": "Services", "name": "data_protection", "number": "2.1", "title": "Data protection", "type": "clause.label"}
 21:1 clause.duties '2.1 The Supplier shall: (a) provide the Services with r ... s after the end of each month.' {"heading": "Services", "name": "duties", "number": "2.1", "title": "Duties and services", "type": "clause.label"}
 21:1 clause.financial_reporting '2.1 The Supplier shall: (a) provide the Services with r ... s after the end of each month.' {"heading": "Services", "name": "financial_reporting", "number": "2.1", "title": "Financial statements and reports", "type": "clause.label"}
 26:1 clause.assignment "2.2 The Supplier may appoint a sub-contractor with the Customer's prior written consent." {"heading": "Services", "name": "assignment", "number": "2.2", "title": "Assignment", "type": "clause.label"}
@@ -54,7 +52,6 @@ version 1.3.0
 56:1 clause.governing_law '7. Governing law This Agreement is governed by the law  ... ause 9.4 survives termination.' {"heading": "Governing law", "name": "governing_law", "number": "7", "title": "Governing law", "type": "clause.label"}
 56:1 clause.jurisdiction '7. Governing law This Agreement is governed by the law  ... ause 9.4 survives termination.' {"heading": "Governing law", "name": "jurisdiction", "number": "7", "title": "Jurisdiction and venue", "type": "clause.label"}
 60:1 clause.fees 'SCHEDULE 1 Fees £10,000 per month, payable in advance o ... st Business Day of each month.' {"heading": "Fees", "name": "fees", "number": "SCHEDULE 1", "title": "Fees and price", "type": "clause.label"}
-65:1 clause.fees 'SCHEDULE 2 Services Monthly analysis of sales data.' {"heading": "Services", "name": "fees", "number": "SCHEDULE 2", "title": "Fees and price", "type": "clause.label"}
 65:1 clause.financial_reporting 'SCHEDULE 2 Services Monthly analysis of sales data.' {"heading": "Services", "name": "financial_reporting", "number": "SCHEDULE 2", "title": "Financial statements and reports", "type": "clause.label"}
 70:1 clause.unknown 'Signed by A. Example for and on behalf of HARTWELL ANALYTICS LIMITED' {"heading": null, "name": "unknown", "number": null, "title": "Unknown", "type": "clause.label"}
 71:1 clause.unknown 'Signed by B. Example for and on behalf of Northmoor Foods plc' {"heading": "Signed by B", "name": "unknown", "number": null, "title": "Unknown", "type": "clause.label"}
