@@ -47,7 +47,7 @@ _ENDS: Final = re.compile(
     rf"\b(?:terminat(?:e|es|ed|ing|ion)|cancel(?:led|lation)?)\b(?:\s+of)?"
     rf"(?:\s+(?!by\b)[^\s.;]+){{0,8}}?\s+[“\"]?{_PAPER}\b"
     rf"|\b{_PAPER}\b[^.;]{{0,80}}?\b(?:terminat(?:e|es|ed|ion)|cancel(?:led)?)\b"
-    r"|\b(?:may|shall|will|can|to)\s+(?:\w+\s+){0,3}?(?:terminate|cancel)\b"
+    r"|\b(?:may|shall|will|can|to)\s+(?:\w+\s+){0,3}?(?:terminate|cancel)\b|\bcomes?\s+to\s+an\s+end\b"
     r"|\btermination\s+(?:right|event|by|for|upon|without)\b|\bterminat\w+\W+(?:\([a-z1]+\)|upon|if)",
     re.IGNORECASE,
 )
@@ -88,12 +88,32 @@ _ALLOWED: Final = re.compile(
     r"|\bmay\s+(?:\w+\s+){0,3}?assign\b",
     re.IGNORECASE,
 )
+# "No change in control shall be allowed without approval"
+_FORBIDS: Final = re.compile(
+    r"\W*(?:\d[\d.]*\s+)?no\s+(?:direct\s+|indirect\s+)?change\s+(?:of|in)\b", re.IGNORECASE
+)
+# "shall not allow a change of control without the Port's approval"
+_NOT_WITHOUT: Final = re.compile(
+    r"\b(?:shall|may|will|must)\s+not\s+(?!be\b|require\b)[^.;]{0,140}?\bchange\s+(?:of|in)\s+(?:\w+\s+)?control\b[^.;]{0,80}?\bwithout\b",
+    re.IGNORECASE,
+)
+# "a register of holders, with all changes of ownership"
+_WRITTEN_DOWN: Final = re.compile(
+    r"\b(?:registers?|lists?|records?)\s+of\b[^.;]{0,140}$", re.IGNORECASE
+)
+# "may terminate this Agreement if you undergo a change of control without our consent"
+_IN_ITEM: Final = re.compile(
+    r"\b(?:terminate|cancel|comes?\s+to\s+an\s+end)\b[^.;]{0,80}?\b(?:if|where|when|upon|in\s+the\s+event)\b",
+    re.IGNORECASE,
+)
 _ASSIGNS: Final = re.compile(r"\bassign(?:s|ed|ment)?\b", re.IGNORECASE)
 _NOTIFIES: Final = re.compile(
-    r"\b(?:shall|will|must|agrees?\s+to)\b[^.;]{0,80}?\b(?:notify|notice|inform)\b", re.IGNORECASE
+    r"\b(?:shall|will|must|agrees?\s+to)\b[^.;]{0,80}?\b(?:notify|notice|inform|report|tell|advise)\b",
+    re.IGNORECASE,
 )
 _PAYS: Final = re.compile(
-    r"\b(?:pay|payment|payable|vest(?:s|ed|ing)?|accelerat\w+)\b", re.IGNORECASE
+    r"\b(?:(?:pre|re)?pay|(?:pre|re)?payment|payable|vest(?:s|ed|ing)?|accelerat\w+)\b",
+    re.IGNORECASE,
 )
 _DEFINES: Final = re.compile(
     r"(?:[“\"][^”\"]{2,60}[”\"]|\bchange\s+(?:in|of)\s+control)\s+(?:shall\s+)?"
@@ -103,6 +123,19 @@ _DEFINES: Final = re.compile(
 _LIST: Final = re.compile(r"\((?:a|i|1)\)|\bfollowing\b", re.IGNORECASE)
 _NOT_THIS: Final = re.compile(
     r"\b(?:employ\w*|whereas|warrants?|options?|directors|prospectus|registration\s+statement)\b",
+    re.IGNORECASE,
+)
+# "ownership of the horse", "control method", "control of the vessel": a thing, and not a party
+_OF_A_THING: Final = re.compile(
+    r"\s+(?:of\s+)?(?:(?:the|a|an|any|such|its|this|said|leased)\s+){0,2}(?:\w+\s+)?"
+    r"(?:titles?|films?|horses?|animals?|cattle|cars?|vehicles?|vans?|boats?|vessels?|ships?|yachts?|barges?|aircraft|buildings?|houses?|flats?|land|lots?|"
+    r"propert(?:y|ies)|premises|equipment|goods|products?|materials?|site|plates?|account|domain|works|units?)\b"
+    r"|\s+(?:methods?|measures?|room|station)\b",
+    re.IGNORECASE,
+)
+# "a voluntary liquidation for the purposes of amalgamation": an exception to insolvency
+_SOLVENT: Final = re.compile(
+    r"\b(?:for\s+(?:the\s+)?purposes?\s+of|by\s+way\s+of|except|other\s+than|not\s+being)\b[^.;]{0,60}?\b(?:amalgamation|reconstruction)\b",
     re.IGNORECASE,
 )
 _FEWEST: Final = 8
@@ -121,6 +154,12 @@ def find_change_of_control(text: str, start: int, end: int) -> ControlFind | Non
     end = min(end, start + _LONGEST)
     named = _first(_NAMED, text, start, end)
     words = named or _first(_SALE, text, start, end)
+    if named is not None and _OF_A_THING.match(text, named.end(), end):
+        return None
+    if named is not None and _WRITTEN_DOWN.search(text[start : named.start()]):
+        return None
+    if named is None and _SOLVENT.search(text, start, end):
+        return None
     if words is None or len(text[start:end].split()) < _FEWEST:
         return None
     said = _OTHER_END.sub(lambda m: " " * len(m[0]), text[start:end])
@@ -135,6 +174,10 @@ def find_change_of_control(text: str, start: int, end: int) -> ControlFind | Non
         effect = "defined"
     elif ends and _LIST.search(text, start, end):
         effect = "ends"  # one of several reasons
+    elif _FORBIDS.match(text, start, end) or _NOT_WITHOUT.search(text, start, end):
+        effect = "transfer"
+    elif ends and _IN_ITEM.search(text, start, words.start()):
+        effect = "ends"
     elif _ALLOWED.search(text, start, end):
         effect = "allowed"
     elif ends:

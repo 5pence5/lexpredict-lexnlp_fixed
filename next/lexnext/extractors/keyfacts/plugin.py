@@ -34,6 +34,7 @@ from .control import find_change_of_control
 from .exclusive import find_exclusivity, find_non_compete
 from .insurance import find_insurance
 from .law import find_laws, is_wider
+from .leads import Item, items
 from .liability import find_exclusion
 from .notice import NoticeFind, read_notice
 from .ownership import find_ownership
@@ -119,6 +120,17 @@ _TIMED = frozenset(
     {END, RENEWAL, NOTICE, TERMINATION, NON_COMPETE, AUDIT, REFUSAL, NON_SOLICIT, WARRANTY}
 )
 _OWNERS = frozenset({CONTROL, NO_CHALLENGE})
+_LISTED = frozenset({ASSIGNMENT, AUDIT, INSURANCE, CONTROL})
+_NEAR = 300
+_INCLUDES = re.compile(
+    r"\b(?:includ\w+|consist\w*|ways|requirements)\b[^:]{0,60}$|\b(?:events?|defaults?|breach)\b[^:]{0,220}$",
+    re.IGNORECASE,
+)
+_TO_HOLD = re.compile(
+    r"\b(?:shall|will|must|agrees?\s+to)\b[^:;.]{0,120}?"
+    r"\b(?:maintain|obtain|procure|carry|hold|take\s+out|effect|insure)\b[^:;.]{0,120}$",
+    re.IGNORECASE,
+)
 _RECITAL = re.compile(r"\s*(?:\(?[A-Z0-9]{1,2}[.)]\s*)?WHEREAS\b", re.IGNORECASE)
 _GOES_ON = re.compile(r"(?:\b(?:or|and|of)|:|;|,)\s*$", re.IGNORECASE)
 
@@ -141,7 +153,7 @@ class KeyFactsExtractor:
 
     spec = ExtractorSpec(
         id="keyfacts.rules",
-        version="1.12.0",
+        version="1.13.0",
         kinds=frozenset(
             {
                 TITLE,
@@ -183,13 +195,20 @@ class KeyFactsExtractor:
         if LAW in wanted:
             yield from _laws(text, sentences)
         lengths, windows = _lengths(context) if not wanted.isdisjoint(_TIMED) else ([], [])
-        yield from _rules(text, sentences, lengths, wanted)
+        plain = list(_rules(text, sentences, lengths, wanted))
         if not wanted.isdisjoint((EXCLUSIVITY, NON_COMPETE, AUDIT)):
-            yield from _dealings(text, sentences, lengths, wanted)
+            plain += _dealings(text, sentences, lengths, wanted)
         if not wanted.isdisjoint(_PROMISES):
-            yield from _promises(text, sentences, lengths, wanted)
+            plain += _promises(text, sentences, lengths, wanted)
         if not wanted.isdisjoint(_OWNERS):
-            yield from _owners(text, sentences, wanted)
+            plain += _owners(text, sentences, wanted)
+        listed: dict[tuple[str, int], Candidate] = {}
+        if not wanted.isdisjoint(_LISTED):
+            listed = _in_lists(text, sentences, lengths, wanted)
+        for c in plain:
+            read = listed.pop((c.kind, c.start), None)
+            yield read if read and _says_more(c, read) else c
+        yield from listed.values()
         if not wanted.isdisjoint((END, RENEWAL, NOTICE)):
             times = _times(text, context, lengths, windows)
             yield from _term(text, sentences, times, wanted, self._pointer())
@@ -333,6 +352,53 @@ def _owners(text: str, sentences: tuple[Span, ...], wanted: frozenset[str]) -> I
         if NO_CHALLENGE in wanted and (peace := find_no_challenge(text, s.start, s.end)):
             action = Part("action", peace.start, peace.end)
             yield _whole(NO_CHALLENGE, s, peace.value, peace.value.form, action)
+
+
+def _says_more(alone: Candidate, read: Candidate) -> bool:
+    """Tell whether the opening words of a list add to what its item says alone."""
+    if isinstance(alone.value, ChangeOfControlValue):
+        return read.rule_id == "ends" != alone.rule_id
+    return isinstance(alone.value, InsuranceValue)
+
+
+def _in_lists(
+    text: str, sentences: tuple[Span, ...], lengths: list[Lasting], wanted: frozenset[str]
+) -> dict[tuple[str, int], Candidate]:
+    """Read the items of lists together with the words that open the list.
+
+    A reading that needs the opening words takes the place of what the item says alone.
+    """
+    out: dict[tuple[str, int], Candidate] = {}
+    insures = INSURANCE in wanted and not is_insurance(text)
+    for item in items(text, sentences):
+        s = item.sentence
+        for kind, value, rule, at in _read_item(item, lengths, wanted, insures=insures):
+            if at[1] > item.opening + 2 and (kind, s.start) not in out:
+                out[kind, s.start] = _whole(kind, s, value, rule, Part("action", *item.place(*at)))
+    return out
+
+
+def _read_item(
+    item: Item, lengths: list[Lasting], wanted: frozenset[str], *, insures: bool
+) -> Iterator[tuple[str, object, str, tuple[int, int]]]:
+    words, end = item.text, len(item.text)
+    if ASSIGNMENT in wanted and (moved := find_assignment(words, 0, end)):
+        yield ASSIGNMENT, moved.value, moved.value.rule, (moved.start, moved.end)
+    near = min(end, item.opening + _NEAR)
+    if (
+        AUDIT in wanted
+        and _INCLUDES.search(words, 0, item.opening) is None
+        and (look := find_audit(words, 0, near, item.lengths(lengths)))
+    ):
+        yield AUDIT, look.value, "right_to_look", (look.start, look.end)
+    if (
+        insures
+        and _TO_HOLD.search(words, 0, item.opening)
+        and (cover := find_insurance(words, 0, end))
+    ):
+        yield INSURANCE, cover.value, "must_insure", (cover.start, cover.end)
+    if CONTROL in wanted and (sold := find_change_of_control(words, 0, end)):
+        yield CONTROL, sold.value, sold.value.effect, (sold.start, sold.end)
 
 
 def _whole(

@@ -10,6 +10,7 @@ from dataclasses import dataclass
 from typing import Final, Literal
 
 from .chain import Step, find_chain
+from .looks import PLACES, find_look
 from .rights import EITHER, notice_near
 from .term import Lasting
 from .values import AuditValue
@@ -138,12 +139,30 @@ _SHOWN: Final = re.compile(
 )
 # A check of oneself, a look before the contract, what a law or a list says, and a doctor's look
 _NO_RIGHT: Final = re.compile(
-    r"\baudits?\s+(?:will|shall)\s+consist\b"
+    r"\bno\s+(?:\w+\s+)?rights?\s+to\s+(?:\w+\s+){0,2}?(?:audit|inspect|examine|review)\b"
+    r"|\bnot\s+(?:always\s+)?be\s+(?:able|entitled|permitted|allowed)\s+to\s+(?:\w+\s+){0,2}?(?:audit|inspect|examine|review)\b"
+    r"|\b(?:recommendations?|findings|results?)\s+(?:of|from)\s+(?:the|an?|any|such)\s+(?:[\w-]+\s+){0,3}?(?:audit|inspection|review)\b(?![^.;]{0,200}?\brights?\s+to\b)"
+    r"|^\W*(?:\d[\d.]*\s+)?(?:the|this|these|any|all)\s+(?:[\w-]+\s+){0,3}?(?:fees?|rents?|prices?|charges?|rates?|salar(?:y|ies)|wages?|agreement|deed|contract|treaty)\s+"
+    r"(?:(?:for|of|in)\s+(?:\w+\s+){1,4}?)?(?:shall|will|may|must|is|are)\s+(?:\w+\s+)?(?:be\s+)?(?:\w+\s+)?(?:reviewed|subject\s+to\s+(?:an?\s+)?(?:\w+\s+)?review)\b"
+    r"|\b(?:gives?\s+up|loses?|forfeits?|waives?)\b[^.;]{0,60}?\brights?\b"
+    r"|\bnothing\b[^.;]{0,80}?\b(?:gives?|grants?|confers?|entitles?)\b"
+    r"|\breview\s+(?:the|its|their)\s+(?:\w+\s+)?(?:prices?|fees?|rates?|rents?|charges?|salar(?:y|ies)|wages?)\b"
+    r"|\b(?:inspect|examine|check)\s+(?:the|its|their|each)\s+(?:[\w-]+\s+){1,4}?(?:every|each|daily|weekly|before\s+(?:(?:each|every|any)\s+)?(?:use|shift|trip|voyage|flight))\b"
+    r"|\baccess\s+to\s+(?:his|her|their|its)\s+own\b"
+    r"|\bany\s+review\s+or\s+(?:variation|amendment|modification|change)\b"
+    r"|\b(?:cause|have)\s+(?:its|their)\s+(?:[\w-]+\s+){0,4}?(?:accounts|statements|books)\s+(?:to\s+be\s+)?audited\b"
+    r"|\baudited\s+by\s+(?:its|their|the\s+\w+['’]s)\s+own\b"
+    r"|\b(?:patients?|medical|health|student|pupil)['’]?s?\s+records\b|\brecords\s+of\s+(?:their|his|her)\s+(?:own\s+)?(?:child(?:ren)?|pupils?)\b"
+    r"|\baccessible\s+for\s+(?:inspection|maintenance|cleaning|repairs?)(?:,|\s+and|\s+or)\s+(?:\w+\s+)?(?:inspection|maintenance|cleaning|repairs?|servicing|upkeep|reading|replacement)\b"
+    r"|\b(?:our|these|general|standard)\s+(?:terms|conditions)\b[^.;]{0,160}?\bavailable\s+for\s+inspection\b"
+    r"|\b(?:shall|will|must)\s+(?:conduct|perform|carry\s+out|undertake)\s+an?\s+(?:[\w-]+\s+){0,2}?audit\s+of\s+(?:the|its|their)\s+(?:skills|needs|website|energy|safety|security|accessibility|[\w-]+\s+website)\b"
+    r"|\b(?:accessibility|energy|skills|safety|waste|environmental|design|website)\s+audits?\s+of\b"
+    r"|\baudits?\s+(?:will|shall)\s+consist\b"
     r"|\b(?:perform|conduct|undertake|carry\s+out|satisfy)\s+(?:\w+\s+){0,2}?internal\s+audits?\b"
     r"(?!\s+of\s+(?:the|an?|each|any)\s+[^.;]{0,40}?['’])"
     r"|\bcontrols?,?\s+and\s+(?:internal\s+)?audit\s+functions?\b"
     r"|\bcontact\s+for\s+(?:\w+\s+){0,3}?audit[\s-]+related\b"
-    r"|\bretain\b(?:(?!\b(?:access|audit\s+by|inspect|examin|available))[^.;]){0,250}?\baudit\s+findings\b"
+    r"|\b(?:retain(?:ed)?|kept|keep|preserved?|maintain(?:ed)?)\b(?:(?!\b(?:access|audit\s+by|inspect|examin|available))[^.;]){0,250}?\baudit\s+findings\b"
     r"|\bshall\s+have\s+(?:an?|its|their)\s+(?:\w+\s+){0,3}?audits?\s+(?:performed|made|conducted|carried\s+out|prepared)\b"
     r"|\b(?:prepar\w+|submit\w*|solicit\w*|mak\w+)\s+(?:\w+\s+){0,2}?(?:bids?|tenders?|quotes?|quotations?|proposals?)\b"
     r"|\b(?:quoters?|bidders?|tenderers?|offerors?)\s+(?:may|shall|must|should|will|can|is|are)\b"
@@ -183,8 +202,22 @@ _TRUE_RECORDS: Final = re.compile(
     r"\b(?:books|records|accounts|ledgers|invoices|receipts)\b", re.IGNORECASE
 )
 _COVERS: Final = re.compile(
-    rf"\b(?:(?P<records>{_RECORDS})|(?P<premises>{_PREMISES}))", re.IGNORECASE
+    rf"\b(?:(?P<records>{_RECORDS})|(?P<premises>{_PREMISES})|(?P<place>{PLACES}\b))", re.IGNORECASE
 )
+# Somebody goes to the place itself
+_GOES_THERE: Final = re.compile(
+    rf"\b(?:enter(?!\s+into)\w*|entry|visit\w*|on[\s-]?site|access\b{_IN}{{0,80}}?\bto\s+"
+    r"(?:the|its|their|any|all|such|\w+['’]s)\s+(?:\w+,?\s+){0,3}?"
+    rf"(?:{_PREMISES}|{PLACES}\b)|(?:inspect|examine|audit|view|(?:inspection|examination|audit|condition|state)s?\s+of)\s+"
+    rf"(?:(?!(?:in|on|at|from|of|to|under|with|for|by|and)\b)[\w'’-]+,?\s+){{0,4}}?(?:{_PREMISES}|{PLACES}\b))",
+    re.IGNORECASE,
+)
+# "sales made on the", "in relation to the Leased", "the repair of the"
+_LIES_THERE: Final = re.compile(
+    r"\b(?:in|on|at|from|of|to|under|with)\s+(?:(?:the|its|their|his|her|such|any|said|each|one|or|an?|[\w-]+['’]s?)\s+)*(?:[\w-]+\s+){0,2}?$",
+    re.IGNORECASE,
+)
+_BESIDE: Final = 40
 _ANY_MEMBER: Final = re.compile(
     r"\b(?:any|each|every)\s+(?:participant|member|partner)\b", re.IGNORECASE
 )
@@ -202,7 +235,7 @@ _PER_YEAR: Final = re.compile(
 def _elsewhere(text: str, start: int, end: int, grant: tuple[int, int]) -> bool:
     """Tell whether the look is by the public or a buyer, at goods, or at papers sent in."""
     near = min(end, grant[1] + 120)
-    if _LOOKS_ELSEWHERE.search(text, start, near) or _NO_RIGHT.search(text, start, near):
+    if _LOOKS_ELSEWHERE.search(text, start, near) or _NO_RIGHT.search(text[start:near]):
         return True
     if _OWN_AUDITORS.search(text[start : grant[1]]):
         return True
@@ -216,23 +249,38 @@ def _elsewhere(text: str, start: int, end: int, grant: tuple[int, int]) -> bool:
     )
 
 
+def _covers(
+    text: str, start: int, low: int, high: int
+) -> tuple[Literal["records", "premises"], ...]:
+    """Tell what may be looked at. "Records of sales made on the Premises" are only records."""
+    named = list(_COVERS.finditer(text, low, high))
+    going = [m.span() for m in _GOES_THERE.finditer(text, start, high)]
+    # A word like "equipment" or "area" is a place only next to a word for going there
+    named = [
+        m for m in named if not m["place"] or any(a < m.start() <= b + _BESIDE for a, b in going)
+    ]
+    if not going:
+        named = [
+            m for m in named if m["records"] or not _LIES_THERE.search(text[start : m.start()])
+        ]
+    return tuple(dict.fromkeys("records" if m["records"] else "premises" for m in named))
+
+
 def find_audit(text: str, start: int, end: int, lengths: Sequence[Lasting]) -> AuditFind | None:
     """Return the right to audit or inspect that a sentence gives."""
     end = min(end, start + _LONGEST)
     runs = [run for steps in _GRANTS if (run := find_chain(text, start, end, steps))]
     if opens := _OPENS.search(text, start, end):
         runs.append(opens.span())
+    if not runs and (look := find_look(text, start, end)):
+        runs.append(look)
     if not runs:
         return None
     grant = min(runs)
     if _NOT_THIS.search(text, start, grant[1]) or _elsewhere(text, start, end, grant):
         return None
     low, high = max(start, grant[0] - 260), min(end, grant[1] + 420)
-    covers: tuple[Literal["records", "premises"], ...] = tuple(
-        dict.fromkeys(
-            "records" if m["records"] else "premises" for m in _COVERS.finditer(text, low, high)
-        )
-    )
+    covers = _covers(text, start, low, high)
     notice = notice_near(lengths, text, low, high)
     often = _PER_YEAR.search(text, start, end)
     scope: Literal["both", "one"] = (
