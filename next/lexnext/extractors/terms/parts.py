@@ -128,6 +128,9 @@ def _titles(text: str) -> Iterator[_Title]:
             yield _Title(start, start + len(name), name)
 
 
+_OPENS_NUMBERED = re.compile(r"[ \t\xa0:.]*+\n\s*+(?:\d{1,3}[.)]|\(\d{1,3}\))[ \t\xa0]")
+
+
 class _Parts:
     """The titles of one text, and the clauses made for those that are cited."""
 
@@ -192,8 +195,19 @@ class _Parts:
 
     def _end(self, start: int, end: int) -> int:
         """Where the part stops: at the next title of the same style, or at an attachment."""
-        upper = self.text[start:end].isupper()
-        return max(end, min(_next(self.styles[upper], end), _next(self.boxes, end), len(self.text)))
+        stop = min(_next(self.boxes, end), len(self.text))
+        titles = self.styles[self.text[start:end].isupper()]
+        # Numbered clauses belong to the part when they follow its title at once.
+        covers = _OPENS_NUMBERED.match(self.text, end)
+        for at in titles[bisect.bisect_left(titles, end) :]:
+            if at >= stop:
+                break
+            line = self.text.rfind("\n", 0, at) + 1
+            numbered = bool(self.text[line:at].strip())
+            if not (numbered and covers):
+                stop = line
+                break
+        return max(end, stop)
 
     def best(self, name: str, at: int) -> _Title | None:
         """Return the title with this name that has the most text under it."""

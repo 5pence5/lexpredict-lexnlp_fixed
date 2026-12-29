@@ -205,3 +205,35 @@ def test_part_b_of_a_schedule_with_lettered_headings() -> None:
         "2. Prices are fixed.\n\nB. Works\n1. Works are bought by tender.\n"
     )
     assert ("B", "resolved") in [(w, s) for w, s, _ in cited(text)]
+
+
+def test_sections_a_to_j_that_each_restart_at_one() -> None:
+    names = [
+        "Duties",
+        "Term",
+        "Fees",
+        "Reports",
+        "Records",
+        "Cover",
+        "Notices",
+        "Taxes",
+        "General",
+        "Signing",
+    ]
+    text = "Agency\n\n" + "".join(
+        f"{letter}. {name.upper()}\n\n1. The Agent works.\n\n2. The Agent reports.\n\n"
+        for letter, name in zip("ABCDEFGHIJ", names, strict=True)
+    )
+    clauses = analyze(text).clauses
+    assert [c.full for c in clauses if c.parent is None and c.full[0] == "("] == [
+        f"({letter})" for letter in "ABCDEFGHIJ"
+    ]
+    eighth = next(c for c in clauses if c.full == "(H)")
+    last = next(c for c in clauses if c.full == "2" and c.start > eighth.start)
+    assert text[last.end :].strip().startswith("I. GENERAL")
+
+
+def test_roman_list_under_section_h() -> None:
+    letters = "".join(f"{c}. PART {c}\n\n1. The Agent works.\n\n" for c in "ABCDEFG")
+    text = f"{letters}H. TAXES\n\n1. The Agent pays:\n\nI. FIRST\n\nII. SECOND\n\nIII. THIRD\n"
+    assert "(I)" not in {c.full for c in analyze(text).clauses if c.parent is None}

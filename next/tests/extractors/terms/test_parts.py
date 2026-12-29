@@ -82,3 +82,20 @@ def test_the_part_ends_at_the_next_title() -> None:
 )
 def test_a_defined_word_a_list_and_the_contracts_own_title(text: str) -> None:
     assert pointed(text) == []
+
+
+@pytest.mark.parametrize("first", ["1. FEES", "1. The hall is open"])
+def test_a_part_covers_the_numbered_terms_under_its_title(first: str) -> None:
+    text = (
+        f"{HEAD}Read the attached terms and conditions.\n\nTERMS AND CONDITIONS\n{first}\n"
+        "The Hirer pays.\n2. CARE\nThe Hirer sweeps.\n\nSIGNATURES\nThe Parish signs.\n"
+    )
+    (part,) = [c for c in analyze(text).clauses if c.kind == "part"]
+    assert text[part.start : part.end].startswith("TERMS AND CONDITIONS")
+    assert text[part.end :].startswith("SIGNATURES")
+
+
+def test_a_part_stops_before_the_number_of_the_next_clause() -> None:
+    text = f"{HEAD}See Table 1.\n\nTABLE 1\nTen pounds a day.\n4. CARE\nThe Hirer sweeps.\n"
+    (part,) = [c for c in analyze(text).clauses if c.kind == "part"]
+    assert text[part.end :].startswith("4. CARE")

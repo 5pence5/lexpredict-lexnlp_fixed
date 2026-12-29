@@ -1022,8 +1022,12 @@ class _Builder:
                 or (mark.line and (mark.kind == "bracket" or _is_loud(self.text, mark.end)))
             ):
                 fits.append((10 if not self._starts_list(i, style) else 5, None, style, value))
-        if not fits and (closed := self._closed_letter(mark)):
-            fits = [closed]
+        if all(node is None for _, node, _, _ in fits) and (closed := self._closed_letter(mark)):
+            _, _, style, value = closed
+            letter = self._next_at(i, style, value + 1)
+            # "I. General" after "H. Taxes" is the letter, unless "II." comes before "J."
+            if all(letter <= self._next_at(i, f[2], f[3] + 1) for f in fits):
+                fits = [closed]
         if not fits:
             return
         if len(fits) > 1 and self._carries_on(mark, fits):
