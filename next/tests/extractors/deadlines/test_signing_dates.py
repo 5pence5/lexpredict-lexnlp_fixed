@@ -52,6 +52,7 @@ def test_dates_of_signatures(ending: str, expected: list[str]) -> None:
         "NAME J. Roe   A. Poe   B. Coe\nDATE   05/15/17   05/16/17   05/18/17\n",
         "The first payment is due on 5 May 2030.\n",
         "“Agreed Minutes” means the minutes entitled “Agreed Minutes”, signed in Paris on 5 May 2030;\n",
+        "SIGNED for Alder Ltd under a resolution passed on 3 May 2031\nDate: ____________\n",
         "THE ALDER TRUST DATED 11/04/98\n\nBy: /s/ Jo Roe\n",
         "Signature ____________\nHall form v1.3: Published 18/11/2025\n",
         "By: ____________\nJo Roe, Trustee U/A/T of Jo Roe, Jr.; dated 2/9/67\n",
@@ -60,6 +61,19 @@ def test_dates_of_signatures(ending: str, expected: list[str]) -> None:
 )
 def test_other_dates(ending: str) -> None:
     assert signed(f"{BODY}\n\n{ending}") == []
+
+
+def test_a_resolution_to_sign_does_not_date_the_contract() -> None:
+    text = f"{BODY}\n\nSIGNED for Alder Ltd under a resolution passed on 3 May 2031\nName: Jo Roe\nDate: 5 May 2031\n"
+    found = lexnext.extract(text, locale="en-GB", kinds={"date"}).extractions
+    assert {e.text for e in found if e.kind == "date.agreement"} <= {"5 May 2031"}
+    assert signed(text) == ["5 May 2031"]
+
+
+def test_the_last_change_of_a_page_does_not_date_the_contract() -> None:
+    text = f"{BODY}\n\nSigned: ____________\nDate: ____________\n\nThis page was last updated on 9 June 2032\n"
+    found = lexnext.extract(text, locale="en-GB", kinds={"date"}).extractions
+    assert [e.kind for e in found] == ["date"]
 
 
 def test_the_cover_is_no_signature() -> None:
