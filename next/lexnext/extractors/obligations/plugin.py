@@ -14,7 +14,7 @@ from lexnext.extractors.parties.plugin import PartyRecord, to_record
 from lexnext.models import read_manifest
 
 from . import neural
-from .bearers import Bearers, KnownParty, find_bearers, points_only, with_actors
+from .bearers import Bearers, KnownParty, find_bearers, points_only, with_actors, with_other_side
 from .engine import extract
 from .model import Consequence, Norm, Span
 
@@ -40,6 +40,8 @@ class NormValue:
     """The parties to the contract that it falls on, by name. Only the model fills this in."""
     parties_named: bool | None = None
     """Whether the text names them. If not, the model worked them out, and is wrong more often."""
+    owed_to: tuple[str, ...] = ()
+    """The parties on the other side: who gets what is owed, or who gave the leave."""
 
 
 class ObligationExtractor:
@@ -52,7 +54,7 @@ class ObligationExtractor:
 
     spec = ExtractorSpec(
         id="obligations.rules",
-        version="1.26.0",
+        version="1.28.0",
         kinds=frozenset({*KINDS.values(), "consequence"}),
         locales=frozenset({"en"}),
         nested=True,
@@ -62,7 +64,7 @@ class ObligationExtractor:
         self._model: LazyResource[neural.Model] | None = None
         if model is None:
             return
-        version, self._model = _lazy("3.18.0", model)
+        version, self._model = _lazy("3.20.0", model)
         self.spec = replace(
             self.spec,
             id="obligations.model",
@@ -85,6 +87,7 @@ class ObligationExtractor:
         if judge:
             parties = with_actors(_parties(text, context), result.norms)
             found = find_bearers(text, parties, result.norms, judge)
+            found = with_other_side(text, parties, result.norms, found)
         for norm, bearers in zip(result.norms, found, strict=True):
             yield _norm(norm, bearers)
         for effect in result.consequences:
@@ -156,6 +159,7 @@ def _norm(norm: Norm, bearers: Bearers | None = None) -> Candidate:
             label=norm.label,
             parties=bearers.parties if bearers else (),
             parties_named=bearers.named if bearers else None,
+            owed_to=bearers.owed_to if bearers else (),
         ),
         raw_score=norm.confidence,
         rule_id=norm.rule,

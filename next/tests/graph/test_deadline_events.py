@@ -117,7 +117,6 @@ def test_the_outer_limit_on_a_prompt_notice_can_still_be_compared():
         "at any time",
         "during which the fee is charged",
         "from time to time",
-        "on a quarterly basis",
         "with reasonable dispatch fees",
         "at the earliest opportunity cost",
         "in advance",

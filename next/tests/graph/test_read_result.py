@@ -239,8 +239,10 @@ def test_a_duty_to_cure_has_a_deadline():
 
 
 def test_timing_words_that_set_no_limit_are_left_out():
-    b = Builder("The Seller shall report monthly. The Seller shall call immediately.")
-    b.add("obligation", "The Seller shall report monthly", action="report", timing="monthly")
+    b = Builder("The Seller shall report at any time. The Seller shall call immediately.")
+    b.add(
+        "obligation", "The Seller shall report at any time", action="report", timing="at any time"
+    )
     b.add("obligation", "The Seller shall call immediately", action="call", timing="immediately")
     limit = only(b.facts().deadlines)
     assert b.text[limit.start : limit.end] == "immediately"

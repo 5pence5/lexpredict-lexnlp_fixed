@@ -10,15 +10,17 @@ words decide, because they are right more often.
 from __future__ import annotations
 
 import re
+from bisect import bisect_left
 from collections import Counter, defaultdict
 from collections.abc import Callable, Iterable, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from math import isfinite
 from typing import Final, Protocol
 
 from lexnext.models import LocalModel, ModelFileError, Tokens
 
-from .model import Norm
+from .lexicon import PERSON_NOUNS
+from .model import Norm, Span
 
 type Scores = dict[int, float]
 """How sure the model is of each party, by its place in the list."""
@@ -38,6 +40,7 @@ MARKS: Final = tuple(f"[unused{k}]" for k in range(MOST_PARTIES))
 
 _ARTICLE: Final = re.compile(r"^(?:the|a|an)\s+", re.I)
 _YOU: Final = {"you": "you", "your": "you", "we": "we", "our": "we", "us": "we"}
+_READER: Final = re.compile(r"\b(?:you|we|us)\b", re.I)
 _POINTERS: Final = frozenset(("it", "they", "he", "she", "who", "which", "such party"))
 _SAYS_WHO: Final = re.compile(
     r"[\"\u201c\u2018'(]\s*(?:the )?(?:you|we|us|our)\b[^.\n]{0,40}[\"\u201d\u2019')]", re.I
@@ -49,6 +52,7 @@ _ALL: Final = re.compile(
 )
 _NOT_ALL: Final = re.compile(r"\bthird part|\bother part|^the \w+ party$|^such\b", re.I)
 
+_OPENING: Final = 6000
 ENOUGH: Final = 2
 """With this many known parties, the list is taken as it is."""
 _LEAD: Final = re.compile(
@@ -85,6 +89,8 @@ class Bearers:
     parties: tuple[str, ...]
     named: bool
     """Whether the text names the party. Otherwise it was worked out, and is less certain."""
+    owed_to: tuple[str, ...] = ()
+    """The parties on the other side: who gets what is owed, or who gave the leave."""
 
 
 class Judge(Protocol):
@@ -103,7 +109,7 @@ def find_bearers(
     if not parties:
         return [None] * len(norms)
     phrases = [_phrase(n) for n in norms]
-    plain = _by_name(set(phrases), parties)
+    plain = _by_name(set(phrases), parties, _sides(text, parties))
     if all(phrase in plain for phrase in phrases):
         return [plain[phrase] for phrase in phrases]
     scores = judge.scores(text, parties, norms)
@@ -122,8 +128,14 @@ def find_bearers(
         if phrase in plain:
             out.append(plain[phrase])
             continue
-        chosen = _choose(means.get(_YOU.get(phrase.lower(), ""), one))
-        if chosen:
+        word = _YOU.get(phrase.lower(), "")
+        chosen = _choose(means.get(word, one))
+        if word and not chosen:
+            # A sender or reader whom the contract never names. "You" still says who it is.
+            out.append(Bearers((word,), named=False))
+        elif _unlisted(phrase) and not _ends_like_a_name(phrase, parties):
+            out.append(Bearers((_LEAD.sub("", phrase),), named=True))
+        elif chosen:
             out.append(Bearers(tuple(parties[k].name for k in chosen), named=False))
         else:
             out.append(None)
@@ -205,7 +217,9 @@ def _name_key(name: str) -> str:
     return _ARTICLE.sub("", name.lower().replace("\u2019", "'"))
 
 
-def _by_name(phrases: set[str], parties: Sequence[KnownParty]) -> dict[str, Bearers | None]:
+def _by_name(
+    phrases: set[str], parties: Sequence[KnownParty], sides: dict[int, tuple[int, ...]]
+) -> dict[str, Bearers | None]:
     """Read each distinct actor once. An exact role beats a shorter name inside it."""
     exact: dict[str, set[int]] = defaultdict(set)
     for k, party in enumerate(parties):
@@ -215,7 +229,10 @@ def _by_name(phrases: set[str], parties: Sequence[KnownParty]) -> dict[str, Bear
     for phrase in phrases:
         if not phrase:
             continue
-        if len(parties) == 2 and _means_all(phrase):
+        side = _side(phrase)
+        if side is not None and side in sides:
+            out[phrase] = Bearers(tuple(parties[k].name for k in sides[side]), named=True)
+        elif len(parties) > 1 and _means_all(phrase):
             out[phrase] = Bearers(tuple(p.name for p in parties), named=True)
         elif ids := exact.get(_name_key(phrase)):
             # A score cannot settle which of two parties a shared alias denotes.
@@ -224,7 +241,136 @@ def _by_name(phrases: set[str], parties: Sequence[KnownParty]) -> dict[str, Bear
             )
         elif len(named := _named(phrase, parties)) == 1:
             out[phrase] = Bearers((parties[named[0]].name,), named=True)
+        elif len(named) > 1 and _only_names(phrase, parties):
+            out[phrase] = Bearers(tuple(parties[k].name for k in named), named=True)
     return out
+
+
+def with_other_side(
+    text: str,
+    parties: Sequence[KnownParty],
+    norms: Sequence[Norm],
+    found: Sequence[Bearers | None],
+) -> list[Bearers | None]:
+    """Add to whom each norm is owed.
+
+    That is the party that its words name. If they name none, it is the other one of
+    two parties, or among more the ones that have most of the duties and rights.
+    """
+    names = [p.name for p in parties]
+    spots = mentions(parties)(text)
+    places = [at for at, _ in spots]
+    speakers = {
+        word: one.parties[0]
+        for norm, one in zip(norms, found, strict=True)
+        if one and len(one.parties) == 1 and (word := _YOU.get(_phrase(norm).lower()))
+    }
+    everyone = list(dict.fromkeys([*names, *speakers.values()]))
+    often = Counter(p for one in found if one for p in one.parties)
+
+    def named_in(span: Span) -> list[str]:
+        low, high = bisect_left(places, span.start), bisect_left(places, span.end)
+        said = [_YOU[word.lower()] for word in _READER.findall(span.text)]
+        return [names[k] for _, k in spots[low:high]] + [
+            speakers[word] for word in said if word in speakers
+        ]
+
+    out: list[Bearers | None] = []
+    for norm, one in zip(norms, found, strict=True):
+        if not one:
+            out.append(None)
+            continue
+        named = [n for span in norm.counterparties for n in named_in(span)] or named_in(norm.action)
+        rest = [n for n in everyone if n not in one.parties]
+        other = [n for n in dict.fromkeys(named) if n not in one.parties]
+        if not rest and len(one.parties) > 1:
+            other = list(one.parties)
+        elif len(everyone) == ENOUGH or (named and not other):
+            other = rest
+        elif not named:
+            most = max((often[n] for n in rest), default=0)
+            other = [n for n in rest if 0 < most <= 2 * often[n]] if len(rest) > 1 else rest
+        out.append(replace(one, owed_to=tuple(other)))
+    return out
+
+
+def _only_names(phrase: str, parties: Sequence[KnownParty]) -> bool:
+    """Return whether nothing but joining words is left of a phrase without the names in it."""
+    left = phrase.lower().replace("\u2019", "'")
+    for name in sorted({_name_key(n) for p in parties for n in p.all_names}, key=len, reverse=True):
+        left = re.sub(rf"(?<!\w){re.escape(name)}(?!\w)", " ", left)
+    return not re.sub(r"\b(?:the|and|or|both|each|of|either|neither|nor|jointly)\b|[\W_]", "", left)
+
+
+_ORDINALS: Final = {
+    "first": 1,
+    "1st": 1,
+    "second": 2,
+    "2nd": 2,
+    "third": 3,
+    "fourth": 4,
+    "fifth": 5,
+}
+_ORDINAL: Final = "|".join(_ORDINALS)
+_SIDE: Final = re.compile(
+    rf"\bpart(?P<many>y|ies)\b(?:\s+\w+){{0,2}}\s+of\s+the\s+(?P<a>{_ORDINAL})\s+part\b"
+    rf"|\b(?P<b>{_ORDINAL})\s+(?:named\s+)?part(?P<few>y|ies)\b",
+    re.I,
+)
+
+
+def _side(phrase: str) -> int | None:
+    """Return 2 for "the party of the second part" or "the second party"."""
+    match = _SIDE.search(phrase)
+    if not match or re.search(r"\b(?:and|or|other)\b", phrase, re.I) or match["b"] == "third":
+        return None
+    return _ORDINALS[(match["a"] or match["b"]).lower()]
+
+
+def _sides(text: str, parties: Sequence[KnownParty]) -> dict[int, tuple[int, ...]]:
+    """Find who the parties of the first and second part are, from their names or the opening."""
+    out: dict[int, set[int]] = defaultdict(set)
+    for k, party in enumerate(parties):
+        for name in party.all_names:
+            if number := _side(name):
+                out[number].add(k)
+    if len(out) < 2:
+        out.clear()
+        start = 0
+        opening = text[:_OPENING]
+        seen = mentions(parties)(opening)
+        for match in _SIDE.finditer(opening):
+            if not match["a"]:
+                continue
+            number = _ORDINALS[match["a"].lower()]
+            if number in out:
+                continue
+            here = list(dict.fromkeys(k for at, k in seen if start <= at < match.start()))
+            if here:
+                out[number].update(here if match["many"].lower() == "ies" else here[:1])
+            start = match.end()
+    if len(out) < 2:
+        return {}
+    return {number: tuple(sorted(ks)) for number, ks in out.items()}
+
+
+def _ends_like_a_name(phrase: str, parties: Sequence[KnownParty]) -> bool:
+    """Return whether the last word is in a listed name, but for an ending: "Eligible Customers"."""
+    last = phrase.rsplit(maxsplit=1)[-1].lower().rstrip("s")
+    return any(
+        last == word.lower().rstrip("s") for p in parties for n in p.all_names for word in n.split()
+    )
+
+
+def _unlisted(phrase: str) -> bool:
+    """Return whether the words name somebody, rather than a thing or the parties as a group."""
+    name = _LEAD.sub("", phrase)
+    if points_only(name) or not name or len(name) > _LONGEST_NAME or _NOT_A_NAME.search(name):
+        return False
+    words = name.split()
+    last = words[-1].lower().rstrip("s")
+    people = last in PERSON_NOUNS or words[-1].lower() in PERSON_NOUNS
+    return name[0].isupper() and people
 
 
 def _named(phrase: str, parties: Sequence[KnownParty]) -> list[int]:

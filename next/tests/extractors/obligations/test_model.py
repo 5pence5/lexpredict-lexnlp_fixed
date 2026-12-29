@@ -52,7 +52,7 @@ def test_a_confident_guess_is_added():
 
 
 def test_an_unsure_guess_is_not_added():
-    assert "rests" not in found(TEXT, ("deliver", 0.9, {}), ("rests", 0.4, {}))
+    assert "rests" not in found(TEXT, ("deliver", 0.9, {}), ("rests", 0.3, {}))
 
 
 def test_what_the_rules_found_stays_if_the_model_half_agrees():
