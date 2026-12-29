@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-import time
-
 import pytest
 from hypothesis import given, settings
 from hypothesis import strategies as st
@@ -377,14 +375,11 @@ def test_a_schedule_title_printed_on_each_page_does_not_break_a_list():
 def test_long_text_takes_time_in_proportion():
 
     def seconds(times):
-        document = Document(CONTRACT * times)
-        start = time.process_time()  # other programs on the machine do not count
-        sentences(document)
-        return time.process_time() - start
+        return least_seconds(lambda: sentences(Document(CONTRACT * times)))
 
     seconds(5)
     # Linear cost gives 4, quadratic gives 16.
-    assert min(seconds(400) for _ in range(3)) < 9 * min(seconds(100) for _ in range(3))
+    assert seconds(400) < 9 * seconds(100)
 
 
 def _clauses(text: str) -> list[tuple[str, str | None]]:
