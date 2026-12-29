@@ -108,3 +108,80 @@ def test_engine_says_which_reading_found_a_party():
 )
 def test_long_texts_are_read_quickly(text: str):
     find_candidates(text, [])
+
+
+def _picked(text: str, *likely: str) -> list[str | None]:
+    """Give the named candidates a high chance and see which are kept."""
+    text = prepare(text)
+    found = find_candidates(text, [])
+    chances = [0.9 - likely.index(c.name) / 100 if c.name in likely else 0.0 for c in found]
+    sure = picker._without_misreadings(text, found, chances)
+    return [c.name for c, _ in choose(found, sure, 0.3, 0.05)]
+
+
+def test_blanks_for_an_address_and_names_of_documents_are_no_parties():
+    text = (
+        "GRAZING CONTRACTS\n\nBetween [Name of owner] of [address of the owner] and Alder Trust.\n"
+        "Alder Trust shall answer the Marlow Farm Survey each year.\n"
+    )
+    likely = ("GRAZING CONTRACTS", "[address of the owner]", "Marlow Farm Survey")
+    assert _picked(text, *likely, "[Name of owner]", "Alder Trust") == [
+        "[Name of owner]",
+        "Alder Trust",
+    ]
+
+
+def test_short_form_goes_to_the_name_it_abbreviates():
+    text = (
+        "1. Eastmere is a growing city, and Transport for Eastmere (TfE) runs its trams. "
+        "TfE shall report to the Department each year.\n"
+    )
+    assert _picked(text, "Eastmere", "Transport for Eastmere") == ["Transport for Eastmere"]
+
+
+def test_trading_name_is_the_same_party():
+    text = (
+        "Further to your request to the Alder and Birch Agency (trading as Alder Homes), "
+        "Alder Homes agrees as follows. You must keep records.\n"
+    )
+    assert _picked(text, "Alder Homes", "Alder and Birch Agency") == ["Alder Homes"]
+
+
+_MORE = "1. The boards shall meet each year to look at the pay of their staff. " * 30
+
+
+def test_one_board_name_inside_another():
+    boards = ["South Eastmere Water Board", "Eastmere Water Board", "Marlow Water Board"]
+    text = prepare("PAY AGREEMENT\n\nParties\n\n" + "\n\n".join(boards) + "\n\n" + _MORE)
+    drafts = [picker.Draft(n, text.index(f"\n{n}") + 1, 0, source="introduction") for n in boards]
+    for d in drafts:
+        d.end = d.start + len(d.name or "")
+    every = {c.key for c in find_candidates(text, drafts) if c.draft}
+    assert len(every) == 3
+    found = [c for c in find_candidates(text, drafts) if c.draft]
+    assert len(choose(found, [0.9] * 3, 0.3, 0.05)) == 3
+
+
+def test_filed_exhibit_and_long_list_keep_the_rules_list():
+    never = Weights((9.0,), 0.5, 0.5)
+    filed = prepare("EXHIBIT 10.12\n\nLEASE between Alder Oil and Birch Energy.\n\n" + _MORE)
+    assert pick(filed, [], never) == []
+    names = [
+        f"{n} Water Board"
+        for n in ["Alder", "Birch", "Cedar", "Elm", "Hazel", "Larch", "Maple", "Rowan"]
+    ]
+    text = prepare("PAY AGREEMENT between " + ", ".join(names) + ".\n\n" + _MORE)
+    drafts = [picker.Draft(n, text.index(n), text.index(n) + len(n)) for n in names]
+    assert pick(text, drafts, never) is drafts
+    assert pick(text, drafts[:3], never) is not drafts
+
+
+def test_letter_to_you():
+    text = (
+        "Dear colleague\n\nWe refer to your request for the Alder Homes Agency to fund homes.\n\n"
+        "1. You must keep records. You must not sell the homes. You shall answer our letters.\n\n"
+        + _MORE.replace("The boards", "You")
+        + "\n\nYours sincerely\n\nAlder Homes Agency\n"
+    )
+    you = [p for p in extract_parties(text).parties if p.name is None]
+    assert {a.text.lower() for p in you for a in p.aliases} == {"you"}

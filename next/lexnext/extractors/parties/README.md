@@ -108,19 +108,22 @@ every name in the contract, about 120 of them, and 300 small decision trees give
 party. The weights are in `picker.json` (100 KB). There is nothing to download or install, and it adds about 25
 thousandths of a second.
 
-The rules' list is kept when each side has its own label, when two parties have a company ending, and when the
-text is shorter than 1,500 characters. Otherwise the picker decides, and the rules add addresses, signatories
+The rules' list is kept when each side has its own label, when two parties have a company ending, when it has
+eight or more parties, and when the text is shorter than 1,500 characters. It is also kept when the text begins with the
+exhibit heading of a US company filing ("EXHIBIT 10.12"), since the rules do better there. Otherwise the picker decides, and the rules add addresses, signatories
 and mentions. For the picker's lists `party.rules_agree` says whether the rules found a party too.
 
 | Contracts | Rules alone, every party right | With the picker | F1, rules alone | F1, with the picker |
 | --- | --: | --: | --: | --: |
 | 30 unused ones: loans, union agreements, settlements and others. Scored once | 12 | 13 | 56.9 | 59.5 |
 | 122 varied ones, mostly public. Looked at several times during the work | 33 | 55 | 48.3 | 60.6 |
-| 84 filings of US companies. Looked at several times during the work | 51 | 44 | 87.6 | 86.6 |
+| 84 filings of US companies. Looked at several times during the work | 51 | 50 | 87.6 | 87.4 |
 
 **The only fair test, the first row, shows no clear gain**: with the contracts drawn again the change in F1 lies between -0.3
 and +6.0. The large gain in the second row comes from forms, terms and agreements between public bodies, and
-part of it may be luck in choosing between versions. For contracts of US companies, use `picker=False`. All labels in this table were
+part of it may be luck in choosing between versions. The first row was scored before the exhibit heading and a few filters for
+misread names were added, and those contracts were not scored again. Without its exhibit heading a US company contract is
+not recognised, so use `picker=False` if yours have lost it. All labels in this table were
 made by AI and no person has checked them.
 
 [What it learned from, and credits](PICKER.md). To train it on your own contracts, see `tools/parties/train_picker.py`.

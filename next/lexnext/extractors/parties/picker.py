@@ -37,6 +37,23 @@ _OFFICE: Final = re.compile(
 _SHORTEST: Final = 1500
 _SMALL_WORDS: Final = frozenset({"of", "the", "and", "for"})
 
+# The heading of a contract that a US company filed: "EXHIBIT 10.12", "EX-10.1".
+_FILED: Final = re.compile(r"(?im)^\W*(?:exhibit|ex)[\s.-]*(?:10|4|2|1|99)\.\d")
+# With this many names, the rules read a list, and a list is their strength.
+_LONG_LIST: Final = 8
+# Blanks for something other than a name, and names of documents and of things done.
+_NO_NAME: Final = re.compile(
+    r"(?i)[\[<].*\b(?:address|date|number|amount|sum|office|country|postcode|telephone|email|title"
+    r"|signature|description|period|days?|months?|years?)\b"
+)
+_THING: Final = re.compile(
+    r"(?i)\b(?:agreements?|contracts?|schedules?|memorandum|survey|act|regulations|terms|conditions"
+    r"|appendix|annex|exhibits?|recitals|information|introduction|background|purpose)$"
+)
+_TRADING_AS: Final = re.compile(
+    r"\s*\(\s*(?:trading|known|now\s+known|formerly|formerly\s+known|operating)\s+as\s+(?:the\s+)?([^()\n]{3,80})\)"
+)
+
 
 @dataclass(frozen=True, slots=True)
 class Weights:
@@ -79,9 +96,9 @@ def chance(weights: Weights, row: Sequence[float]) -> float:
     return 1 / (1 + math.exp(-total))
 
 
-def _initials(name: str) -> str:
+def _initials(name: str, *, every: bool = False) -> str:
     words = re.findall(r"[A-Za-z]+", name)
-    return "".join(w[0] for w in words if w.lower() not in _SMALL_WORDS).lower()
+    return "".join(w[0] for w in words if every or w.lower() not in _SMALL_WORDS).lower()
 
 
 def _same_party(a: Candidate, b: Candidate) -> bool:
@@ -89,6 +106,9 @@ def _same_party(a: Candidate, b: Candidate) -> bool:
     core = key_of(_OFFICE.sub("", a.name))
     if len(core) > 3 and core == key_of(_OFFICE.sub("", b.name)):
         return True
+    if a.draft and b.draft and (a.key.endswith(b.key) or b.key.endswith(a.key)):
+        # The rules tell "Eastern Water Board" from "South Eastern Water Board".
+        return a.start < b.end and b.start < a.end
     if a.key.startswith(b.key) or b.key.startswith(a.key):
         return True
     if (a.label_key and a.label_key in (b.key, b.label_key)) or (
@@ -116,11 +136,36 @@ def choose(
     return out
 
 
+def _without_misreadings(
+    text: str, candidates: Sequence[Candidate], chances: Sequence[float]
+) -> list[float]:
+    """Give no chance to names that the text itself shows to be something else."""
+    out = list(chances)
+    short = {
+        c.label_span: c.end
+        for c in candidates
+        if c.label_span and c.label_key in (_initials(c.name), _initials(c.name, every=True))
+    }
+    at = {c.key: i for i, c in enumerate(candidates)}
+    for i, c in enumerate(candidates):
+        if not c.draft and (_NO_NAME.match(c.name) or _THING.search(c.name)):
+            out[i] = 0.0
+        # In "London grows, and Transport for London (TfL) runs trains", TfL is not London.
+        if c.label_span in short and c.end < short[c.label_span]:
+            out[i] = 0.0
+        if (other := _TRADING_AS.match(text, c.end)) and (
+            j := at.get(key_of(other[1]))
+        ) is not None:
+            out[min(i, j, key=lambda k: chances[k])] = 0.0
+    return out
+
+
 def _draft(candidate: Candidate, sure: float) -> Draft:
     name: str | None = clean(candidate.name)
     aliases: list[Alias] = []
-    if name and (only_role(name) or name[0].islower()):
-        role = name.lower() not in {"you", "we", "us", "i"}
+    spoken = name is not None and name.lower() in {"you", "we", "us", "i"}
+    if name and (spoken or only_role(name) or name[0].islower()):
+        role = not spoken
         aliases.append(Alias(name, candidate.start, candidate.end, role))
         name = None
     if candidate.label_span and (label := clean(candidate.label)) not in {
@@ -143,16 +188,21 @@ def _draft(candidate: Candidate, sure: float) -> Draft:
 def _is_clear(drafts: list[Draft]) -> bool:
     """Tell whether the rules read an opening in full, so that their list is the better one."""
     labelled = len(drafts) > 1 and all(d.aliases for d in drafts)
-    return labelled or sum(has_form(d.name) for d in drafts if d.name) > 1
+    if len(drafts) > 1 and not any(d.name or d.aliases for d in drafts):
+        return True  # a form with a blank for each side
+    return (
+        labelled or len(drafts) >= _LONG_LIST or sum(has_form(d.name) for d in drafts if d.name) > 1
+    )
 
 
 def pick(text: str, drafts: list[Draft], weights: Weights | None = None) -> list[Draft]:
     """Return the parties: the rules' own list, or a better one from the picker."""
-    if len(text) < _SHORTEST or _is_clear(drafts):
+    if len(text) < _SHORTEST or _FILED.search(text, 0, 1500) or _is_clear(drafts):
         return drafts
     weights = weights or _weights()
     candidates = find_candidates(text, drafts)
     chances = [chance(weights, c.row()) for c in candidates]
+    chances = _without_misreadings(text, candidates, chances)
     chosen = choose(candidates, chances, weights.take, weights.least)
     if not chosen:
         return drafts
