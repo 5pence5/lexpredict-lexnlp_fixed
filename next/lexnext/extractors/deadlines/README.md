@@ -25,7 +25,7 @@ text[trigger.start : trigger.end]  # "receipt of notice"
 | `recurrence` | "each calendar quarter", "the first day of each month", "twice a year". In "the annual funding agreement" the word only describes something and the attribute `role` is `name` |
 | `date`, `date.effective` | "5th day of March, 2020", "15-Mar-2021", and "14^(th) day of October, 2014", as raised letters come out of a web page. The start of the contract is `date.effective` when it is not the day the contract is made: "shall come into force on 1 May 2020", "the term shall commence on ..." |
 | `date.agreement` | The day the contract is made or dated: "THIS DEED is made on 17 December 2004", "entered into as of June 2, 2009". The attribute `effective` is true when it also starts that day. A date in the heading, or beside "Executed this" at the end when the start has none, counts too. `timeline` uses it for "the date hereof" |
-| `date.signature` | A day on which somebody signed: "Date: 1/26/2020" beside a signature, "Done at Havana, this 29th day of April 2016", a digital signature's stamp, a notary's day, the date of a letter in an exchange of notes. "Executed as of 1 May" is not one. A day that is also `date.agreement` or `date.effective` is returned under both kinds. A blank line is not returned |
+| `date.signature` | A day on which somebody signed: "Date: 1/26/2020" beside a signature, "Done at Havana, this 29th day of April 2016", a digital signature's stamp, a notary's day, the date of a letter that greets its reader or is part of an exchange of notes. "Executed as of 1 May" is not one. A day that is also `date.agreement` or `date.effective` is returned under both kinds. A blank line is not returned |
 | `calendar.business_day` | the contract's definition of Business Day, matched to a holiday calendar |
 | `calendar.roll` | "if it is not a Business Day, the next Business Day" |
 
@@ -123,7 +123,11 @@ The tuning half is current. The test half was not measured again after `period.e
 
 ### Signature dates
 
-90 contracts that nobody had tuned on (50 US filings, 40 UK documents, half of them treaties), labelled by two AI readers apart. This is agreement with AI labels, not accuracy. The rules before 1.15.0 returned no signature dates. The first version of this reader, scored once, found 50 of the 67 (95% range 59 to 88%), and 51 of the 54 it returned were right. The mistakes were then used to improve it, so its score of 60 of 67 on the same contracts is not a fair one. It misses dates on a letter's first page, "executed on" in the opening words, and dates broken across table cells.
+90 contracts that nobody had tuned on (50 US filings, 40 UK documents, half of them treaties), labelled by two AI readers apart. This is agreement with AI labels, not accuracy. The rules before 1.15.0 returned no signature dates. The first version of this reader, scored once, found 50 of the 67 (95% range 59 to 88%), and 51 of the 54 it returned were right. The mistakes were then used to improve it, so its score of 60 of 67 on the same contracts is not a fair one.
+
+Version 1.16.0 added dates at the top of letters, "is executed on 1 May" in the opening words and dates split across table cells. It was scored once on 128 other contracts (100 US filings, 28 UK documents), labelled the same way. Of 50 signature dates, 1.15.0 found 42 and 1.16.0 found 46 (95% range 82 to 98%). Of the dates returned, 42 of 45 and 46 of 49 were right (85 to 100%). The step from 42 to 46 rests on few dates. With contract facts model 2.0.0 the old version was right in 46 of 61 and the new one in 46 of 51. Afterwards two of the wrong dates were fixed.
+
+It still misses a page signed "as of" a day, "Negotiated at Berlin on 1 May" before a notary, and the label "Time:". It does not say who signed on each date: a trial of that named the wrong person too often.
 
 ### Due dates
 

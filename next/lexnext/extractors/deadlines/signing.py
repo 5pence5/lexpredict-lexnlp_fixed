@@ -13,6 +13,8 @@ import re
 from collections.abc import Sequence
 from typing import Final
 
+from lexnext.core.values import DateValue
+
 from .dates import DateMention
 
 _MONTHS: Final = r"(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*"
@@ -27,7 +29,7 @@ _LABEL: Final = re.compile(
 )
 """The words that name the date that follows."""
 _LINE_LABEL: Final = re.compile(
-    rf"(?:^|\n|\|)[^\S\n]*(?:Dated?|DATED?)[^\S\n]*[:.]?{_FILL}{_WEEKDAY}$"
+    rf"(?:^|\n|\||[^\S\n]{{3}})[^\S\n]*(?:Dated?|DATED?)[^\S\n]*[:.]?{_FILL}{_WEEKDAY}$"
 )
 """The same, where a line starts."""
 _LABEL_AFTER: Final = re.compile(
@@ -52,8 +54,8 @@ _AFTER: Final = 220
 # "In witness whereof ... this 14th day of April", "Done at Havana, this", "Signed this"
 _ATTESTED: Final = re.compile(
     r"(?:\bin\s+(?:witness|testimony|faith)\s+(?:whereof|of\s+which|thereof)\b(?:[^;.]|\.(?=\S|\s[a-z,])|(?<=\bSt)\.){0,400}?"
-    r"|(?:^|[\n.;:|\u201d\"]\s*)(?-i:\(?(?:Signed|SIGNED)(?:[^\S\n]+(?:and|AND)[^\S\n]+\w+)?\)?|Executed|EXECUTED|Done|DONE|Given|GIVEN|Agreed|AGREED|Made\s+and\s+(?:signed|executed)|Subscribed|SUBSCRIBED|Sworn|SWORN|Accepted|ACCEPTED)\b(?:(?!\d{4})[^;.]|(?<=\bSt)\.){0,200}?"
-    r"|\bthis\s+(?:[\w-]+\s+){1,6}?(?:is|was|has\s+been|have\s+been)\s+(?:duly\s+)?(?:executed|signed)\b[^;.]{0,120}?"
+    r"|(?:^|[\n.;:|\u201d\"]\s*)(?-i:\(?(?:Signed|SIGNED)(?:[^\S\n]+(?:and|AND)[^\S\n]+\w+)?\)?|Executed|EXECUTED|Done|DONE|Given|GIVEN|Agreed(?!\s+Minutes)|AGREED|Made\s+and\s+(?:signed|executed)|Subscribed|SUBSCRIBED|Sworn|SWORN|Accepted|ACCEPTED)\b(?:(?!\d{4})[^;.]|(?<=\bSt)\.){0,200}?"
+    r"|\bthis\s+(?:[\w-]+\s+){1,6}?(?:\([^()\n]{3,60}\)\s*)?(?:is|was|has\s+been|have\s+been)\s+(?:duly\s+)?(?:executed|signed)\b[^;.]{0,120}?"
     r"|\bhereunto\s+[^;.]{0,120}?|\bwitness\s+(?:my|our|the)\s+hands?\b[^;.]{0,120}?"
     r"|\b(?:sworn|subscribed|acknowledged)\b[^;.]{0,60}\bbefore\s+me\b[^;.]{0,60}?"
     # "acknowledged before me by Jo Roe, Jr. on the"
@@ -72,11 +74,20 @@ _AS_OF: Final = re.compile(
 _ANOTHER: Final = re.compile(
     r"\b(?:agreement|lease|contract|letter|deed|amendment|note|order|plan|report|invoice|proposal|schedule|filed|exhibit|"
     r"attorney|understanding|born|birth|expir\w+|effective|start|end|due|delivery|issue|revision|version|review|closing|completion|print(?:ed)?|"
-    r"commencement|termination|distribution|cut-?off|determination|renewal|payment|maturity|record|hearing|application|update[d]?|modified|created|received)"
+    r"commencement|termination|distribution|cut-?off|determination|renewal|payment|maturity|record|hearing|application|update[d]?|modified|created|published|received)"
     r"(?:[^\S\n]*,)?\s{1,4}\(?(?:dated?|on|date)[\s:]*(?:the\s+)?$",
     re.IGNORECASE,
 )
 """A label for some other date: "Expiry Date:", "the Lease dated"."""
+
+# "Trustees U/A/T of Russell Roe, Jr.; dated 2/9/67": the trust, not the signature
+_TRUST: Final = re.compile(
+    r"(?:\bU/A|\bu/t/a\b|\bU/D/T\b|\b(?:under|by)\s+(?:an?\s+|the\s+)?(?:trust|will|declaration|indenture)\b)"
+    r"[^:]{0,120}\bdated\s*$|\btrust\s+dated\s*$",
+    re.IGNORECASE,
+)
+_PAGE_HEAD: Final = re.compile(r"\s{1,20}(?:Page|PAGE)\b")
+"""What follows the date at the top of each later page of a letter."""
 
 _SENTENCE: Final = re.compile(r"(?:\b[a-z]{2,}[ \t,]+){6}")
 # "Agreement signed at Vienna June 29, 2010", in the heading that a treaty series adds
@@ -113,13 +124,20 @@ _SALUTATION: Final = re.compile(r"\s*(?:Dear|Sirs?|Madam|To|Gentlemen|Re)\b")
 _REVISION: Final = re.compile(r"(?i:\b(?:rev(?:ision)?|version|form|page|ver)\b)[^\n]{0,20}$")
 _LEFT_BLANK: Final = re.compile(r"_{3,}[^\S\n]*\n\s*$")
 _LEADS_ON: Final = re.compile(
-    r"(?:\b(?:by|on|to|in|into\s+force|until|from|of|after|before|than|and|or|between)|(?i:\bexpires?(?:\s+on)?|(?:updated|revised|printed|modified|received)(?:\s+on)?)):?\s+$"
+    r"(?:\b(?:by|on|to|in|into\s+force|until|from|of|after|before|than|and|or|between)|(?i:\bexpires?(?:\s+on)?|(?:updated|revised|published|printed|modified|received)(?:\s+on)?)):?\s+$"
 )
 # "Note No. 2 ... Buenos Aires, 11 April 2023, I have the honour": letters that make a treaty
 _NOTE: Final = re.compile(r"(?:^|\n)[^\S\n]*(?:Note\s+)?No\.?\s*[1-9I]{1,3}\b")
 _HONOUR: Final = re.compile(
     r"\.?\s*(?:Dear\b|(?:Your\s+)?Excellency|Sir|Madam|I\s+have\s+the\s+honou?r)\b"
 )
+# "September 29, 2004", then the address of the reader and "Dear Ms. Roe:"
+_LETTER_OPENS: Final = re.compile(
+    r"(?:^|\n)[^\S\n]*(?:Dear\s+[A-Z]|(?:Ladies|LADIES)\s+(?:and|AND)\s+(?:Gentlemen|GENTLEMEN)|(?:Gentlemen|Sirs?|Madam)\s*[:,])"
+)
+_LETTER_TOP: Final = 2500
+_ADDRESS: Final = 1000
+"""How far the greeting of a letter may stand below its date."""
 _FORMAL_LETTER: Final = re.compile(r"\bhave\s+the\s+honou?r\s+to\b", re.IGNORECASE)
 _COMPLIMENTS: Final = re.compile(r"\bpresents?\s+(?:its|their|his|her)\s+compl[ie]ments\b")
 _AND_THEN: Final = re.compile(r",?\s+and\s+(?:(?:at|in)\s+)?(?:[A-Z]\w+\s+){1,3}on\s+(?:the\s+)?")
@@ -189,7 +207,7 @@ def _is_signing(text: str, dates: Sequence[DateMention], number: int) -> bool:
     if _LEFT_BLANK.search(before[-60:]) and _HAS_LABEL.search(before[-90:]):
         return False  # "Date ______", then a date of the page itself
     if _LABEL.search(before[-120:]):
-        if _ANOTHER.search(before[-60:]):
+        if _ANOTHER.search(before[-60:]) or _TRUST.search(before[-160:]):
             return False
         return bool(
             _SIGN.search(before)
@@ -202,8 +220,29 @@ def _is_signing(text: str, dates: Sequence[DateMention], number: int) -> bool:
     return (
         year is not None
         and year.year is not None
+        and year.day is not None
         and _in_block(text, start, end, before, late=late)
     )
+
+
+def _opens_letter(text: str, end: int) -> bool:
+    """Tell whether a greeting follows, with only an address and a subject between."""
+    greeting = _LETTER_OPENS.search(text, end, end + _ADDRESS)
+    return greeting is not None and not _SENTENCE.search(text, end, greeting.start())
+
+
+def near_signature(text: str, start: int, end: int, value: object) -> bool:
+    """Tell whether a whole date stands where people sign, whoever says that it is one."""
+    if not isinstance(value, DateValue) or None in (value.year, value.month, value.day):
+        return False
+    before = text[max(0, start - _BEFORE) : start]
+    if (
+        _AS_OF.search(before[-60:])
+        or _ANOTHER.search(before[-60:])
+        or _LEADS_ON.search(before[-40:])
+    ):
+        return False
+    return bool(_SIGN.search(before) or _SIGN.search(text, end, end + _AFTER))
 
 
 def _under_label(text: str, dates: Sequence[DateMention], number: int) -> bool:
@@ -218,7 +257,12 @@ def _under_label(text: str, dates: Sequence[DateMention], number: int) -> bool:
 
 def _in_block(text: str, start: int, end: int, before: str, *, late: bool) -> bool:
     """Tell whether a date with no label stands among names and signatures."""
-    if _REVISION.search(before[-40:]) or _LEADS_ON.search(before[-40:]):
+    if (
+        _REVISION.search(before[-40:])
+        or _LEADS_ON.search(before[-40:])
+        or _TRUST.search(before[-160:])
+        or _PAGE_HEAD.match(text, end)
+    ):
         return False
     if _NAME_THEN_DATE.match(text, end) and _SIGN.search(before):
         return True
@@ -238,6 +282,8 @@ def _in_block(text: str, start: int, end: int, before: str, *, late: bool) -> bo
         return True
     if alone and _NOTE.search(before) and _COMPLIMENTS.search(text, end, end + 300):
         return True  # a note from one embassy to another opens with these words
+    if alone and start < _LETTER_TOP and _opens_letter(text, end):
+        return True
     after = text[end : end + 160]
     closing = _CLOSING.match(after) is not None
     if (start < _LETTERHEAD and not closing) or _SALUTATION.match(after):

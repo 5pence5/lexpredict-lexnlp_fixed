@@ -32,6 +32,7 @@ def signed(text: str, locale: str = "en-GB") -> list[str]:
         ("On the 20th day of December, 2007, before me personally came Jo Roe.\n", ["20th day of December, 2007"]),
         ("Dated: July 25, 1996.\n\nHarbour Commission.\n\nJo Roe,\n\nChair.\n", ["July 25, 1996"]),
         ("Hamburg, 19 November 2012\n\n/s/ Jo Roe   /s/ Al Poe\n", ["19 November 2012"]),
+        ("Signed ~this 14/th/ day of\n        --------\nMarch, 1997.\n\nBy: /s/ Jo Roe\n", ["14/th/ day of -------- March, 1997"]),
         ("Jo Roe\n\nMinister for Harbours\n\n14 August 1996\n\nSCHEDULE 1\n", ["14 August 1996"]),
     ],
 )  # fmt: skip
@@ -50,6 +51,10 @@ def test_dates_of_signatures(ending: str, expected: list[str]) -> None:
         "Name: Jo Roe\nTitle: Chair\nDate ____________\n\n7 February 2001\n",
         "NAME J. Roe   A. Poe   B. Coe\nDATE   05/15/17   05/16/17   05/18/17\n",
         "The first payment is due on 5 May 2030.\n",
+        "“Agreed Minutes” means the minutes entitled “Agreed Minutes”, signed in Paris on 5 May 2030;\n",
+        "THE ALDER TRUST DATED 11/04/98\n\nBy: /s/ Jo Roe\n",
+        "Signature ____________\nHall form v1.3: Published 18/11/2025\n",
+        "By: ____________\nJo Roe, Trustee U/A/T of Jo Roe, Jr.; dated 2/9/67\n",
         f"{SIGNED}Date: ____________\n",
     ],
 )
@@ -77,3 +82,17 @@ def test_long_runs_take_little_time(filler: str) -> None:
 
     text = f"{SIGNED}{filler * 3000}5 May 2030{filler * 3000}5 May 2030{filler * 200}"
     assert least_seconds(lambda: signed(text)) < 2
+
+
+@pytest.mark.parametrize(
+    ("opening", "expected"),
+    [
+        ("5 May 2030\n\nMs Jo Roe\n1 Mill Lane\nAlder\n\nDear Ms Roe:\n\n", ["5 May 2030"]),
+        ("5 May 2030\n\nAlder Ltd\n\nLadies and Gentlemen:\n\n", ["5 May 2030"]),
+        ("This Lease (this “Lease”) is executed by Alder Ltd and Birch Ltd on 5 May 2030.\n\n", ["5 May 2030"]),
+        ("HALL LEASE\n\n5 May 2030\n\n", []),
+        ("This Lease is made as of 5 May 2030 between Alder Ltd and Birch Ltd.\n\n", []),
+    ],
+)  # fmt: skip
+def test_first_pages(opening: str, expected: list[str]) -> None:
+    assert signed(opening + BODY) == expected

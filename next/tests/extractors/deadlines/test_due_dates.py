@@ -359,9 +359,8 @@ def test_missing_codes_ignore_the_words_of_the_contract() -> None:
     ],
 )
 def test_own_date_and_dates_of_other_papers(text: str, kind: str) -> None:
-    assert [e.kind for e in lexnext.extract(text, locale="en", kinds={"date"}).extractions] == [
-        kind
-    ]
+    kinds = [e.kind for e in lexnext.extract(text, locale="en", kinds={"date"}).extractions]
+    assert [k for k in kinds if k != "date.signature"] == [kind]
 
 
 def test_made_on_date_is_the_date_hereof() -> None:
@@ -485,7 +484,10 @@ def test_filing_footers_are_not_contract_dates() -> None:
         ),
         (
             "A. Letter No 1\n\nBrussels, 17 November 2004\n\nSir,\n\nI have the honour",
-            [("date.agreement", "17 November 2004", None)],
+            [
+                ("date.agreement", "17 November 2004", None),
+                ("date.signature", "17 November 2004", None),
+            ],
         ),
         (
             "This Agreement shall become effective on June 2, 2009.",

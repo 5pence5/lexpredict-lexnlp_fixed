@@ -83,6 +83,9 @@ _WORD_DAY: Final = "|".join(
 
 _WEEKDAY: Final = r"(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day"
 
+# "14th day of", a ruled line, "March, 1997": the line under a blank that was filled in by hand
+_RULE: Final = r"(?:[^\S\n]*\n[^\S\n]*(?:[-_]{2,80}+[^\S\n]*){1,4}+(?=\n))?"
+
 # A page number above a date is no day: "1", a blank line, "May 3, 2016".
 _PAGE_BREAK: Final = r"[^\S\n]*\n[^\S\n]*\n"
 _MONTH_FIRST: Final = rf"{_MONTH}\s+{_DAY}{_SUFFIX}\s*,?\s*{_YEAR}"
@@ -93,7 +96,7 @@ _DATE: Final = re.compile(
     # "the 5th day of March, 1999", "____ day of June, 2001"
     rf"(?:(?P<d1>{_DAY}){_SUFFIX}|(?P<w1>(?i:{_WORD_DAY}))(?:\s*\(\d+[a-z ]*\))?"
     rf"|(?P<b1>{_BLANK}))"
-    rf"\s+(?i:day)\s+(?i:of)\s*,?\s*(?:{_WEEKDAY}\s*,?\s*)?(?:(?P<m1>{_MONTH})|(?P<bm1>{_BLANK}))"
+    rf"\s+(?i:day)\s+(?i:of){_RULE}\s*,?\s*(?:{_WEEKDAY}\s*,?\s*)?(?:(?P<m1>{_MONTH})|(?P<bm1>{_BLANK}))"
     rf"\s*[,.]?\s*(?:(?:in\s+the\s+year\s+(?:of\s+(?i:our)\s+Lord\s*,?\s+)?)?(?P<y1>{_YEAR}|{_YEAR_IN_WORDS})|(?P<by1>(?:20)?(?:{_BLANK})))"
     # "the 1st day of July", with no year and no list of months after it
     rf"|(?:(?P<d9>{_DAY}){_SUFFIX}|(?P<w9>(?i:{_WORD_DAY})))\s+(?i:day)\s+(?i:of)\s+(?P<m9>{_MONTH})"
