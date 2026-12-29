@@ -27,6 +27,9 @@ def _kinds(sentence: str) -> set[str]:
     [
         "The Company shall have an annual audit performed by its accountants.",
         "The internal audit staff shall have access to any records that they need.",
+        "The Company shall perform an internal audit of its compliance with this policy.",
+        "During the first year, the internal auditors shall review each shop's financial records.",
+        "The Agent may keep copies of the records to satisfy existing internal audit requirements.",
         "Bidders may inspect the site at their own expense before they submit bids.",
         "The Buyer shall allow time to inspect the property and prepare bids.",
         "The regulations state that officials may have access to records in connection with an audit.",
@@ -145,6 +148,30 @@ def test_passing_words_set_nothing_off(sentence: str) -> None:
             "The Contractor shall keep its records open to inspection by the Agency.",
         ),
         ("contract.audit", "The Licensor may enter the premises to inspect the plant."),
+        (
+            "contract.audit",
+            "The Recipient shall allow the Department, its agents and Department Internal Audit the right to inspect the records.",
+        ),
+        (
+            "contract.audit",
+            "The Recipient shall allow the Funder's audit department to inspect the records.",
+        ),
+        (
+            "contract.audit",
+            "The Funder's internal audit staff may inspect the books and records of the Recipient.",
+        ),
+        (
+            "contract.audit",
+            "The Supplier shall give the Buyer and its internal auditors access to its books and records.",
+        ),
+        (
+            "contract.audit",
+            "The Buyer may inspect the Supplier's records to carry out its audit functions.",
+        ),
+        (
+            "contract.audit",
+            "The Supplier shall retain its records and make them available for inspection by the Buyer until all audit findings are resolved.",
+        ),
         (
             "contract.insurance",
             "The Contractor shall maintain public liability insurance of not less than $1,000,000.",
