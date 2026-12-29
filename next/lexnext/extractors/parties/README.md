@@ -56,7 +56,8 @@ smaller model, trained for this one task, comes close to it at under half the si
 | `read_parties` with **Gemma 4 E4B** | 315 of 391 (81%) | 94% | 96 of 122 | 5 GB file, 6 to 8 GB of memory, about 40 seconds a contract |
 | `read_parties` with the small party model 1.0.0 (not published yet) | 297 of 391 (76%) | 91% | 90 of 122 | 1.8 GB file, about 3.5 GB of memory, about 23 seconds a contract |
 | Rules plus the [contract facts model](../facts/README.md) (not published yet) | 197 of 391 (50%) | 77% | 43 of 122 | 37 MB file, under a second a contract |
-| `extract_parties`, rules alone | 138 of 391 (35%) | 77% | 33 of 122 | nothing |
+| `extract_parties`: rules and the [party picker](#the-party-picker). Scored more than once, see below | 197 of 391 (50%) | 76% | 55 of 122 | nothing |
+| `extract_parties(text, picker=False)`, rules alone | 138 of 391 (35%) | 77% | 33 of 122 | nothing |
 
 Times are for 4 cores of a server with fast matrix instructions (AMX). On one without them the small
 model took about 60 seconds a contract. Five of the contracts have nine or more parties and hold 90 of the
@@ -72,7 +73,7 @@ contracts of [CUAD](https://www.atticusprojectai.org/cuad), scored once against 
 | On 283 CUAD test contracts | Named parties found | Returned names that are parties | Every party right |
 | --- | --: | --: | --: |
 | `read_parties` with the small party model 1.0.0 | 608 of 758 (80%) | 95% | 217 of 283 |
-| `extract_parties`, rules alone | 570 of 758 (75%) | 92% | 195 of 283 |
+| `extract_parties(text, picker=False)`, rules alone | 570 of 758 (75%) | 92% | 195 of 283 |
 
 F1 is .869 against .827. The difference is between 0.6 and 8.4 points when the contracts are drawn again,
 so the gain may be small. A name counts as found when it is the same without its legal form, or when one name is
@@ -99,6 +100,33 @@ to_check = [party for party in found.parties if not party.rules_agree]
 ```
 
 [More about this reader](#letting-a-small-model-list-the-parties), with the settings that make it twice as fast.
+
+## The party picker
+
+`extract_parties` has a second reader for contracts whose opening the rules can't read in full. It looks at
+every name in the contract, about 120 of them, and 300 small decision trees give each a chance of being a
+party. The weights are in `picker.json` (100 KB). There is nothing to download or install, and it adds about 25
+thousandths of a second.
+
+The rules' list is kept when each side has its own label, when two parties have a company ending, when it has
+eight or more parties, and when the text is shorter than 1,500 characters. It is also kept when the text begins with the
+exhibit heading of a US company filing ("EXHIBIT 10.12"), since the rules do better there. Otherwise the picker decides, and the rules add addresses, signatories
+and mentions. For the picker's lists `party.rules_agree` says whether the rules found a party too.
+
+| Contracts | Rules alone, every party right | With the picker | F1, rules alone | F1, with the picker |
+| --- | --: | --: | --: | --: |
+| 30 unused ones: loans, union agreements, settlements and others. Scored once | 12 | 13 | 56.9 | 59.5 |
+| 122 varied ones, mostly public. Looked at several times during the work | 33 | 55 | 48.3 | 60.6 |
+| 84 filings of US companies. Looked at several times during the work | 51 | 50 | 87.6 | 87.4 |
+
+**The only fair test, the first row, shows no clear gain**: with the contracts drawn again the change in F1 lies between -0.3
+and +6.0. The large gain in the second row comes from forms, terms and agreements between public bodies, and
+part of it may be luck in choosing between versions. The first row was scored before the exhibit heading and a few filters for
+misread names were added, and those contracts were not scored again. Without its exhibit heading a US company contract is
+not recognised, so use `picker=False` if yours have lost it. All labels in this table were
+made by AI and no person has checked them.
+
+[What it learned from, and credits](PICKER.md). To train it on your own contracts, see `tools/parties/train_picker.py`.
 
 ## Links to public registers
 
@@ -137,14 +165,16 @@ with the small party model 1.0.0, against labels made by AI:
 | --- | --: | --: | --: |
 | `read_parties` before this step | 159 of 242 | 159 of 203 | 47 of 84 |
 | `read_parties` with it | 181 of 242 | 181 of 228 | 47 of 84 |
-| `extract_parties`, rules alone | 212 of 242 | 212 of 242 | 51 of 84 |
+| `extract_parties(text, picker=False)`, rules alone | 212 of 242 | 212 of 242 | 51 of 84 |
 
 Four filings changed: 35 of their 45 parties are found instead of 13. No party found before was lost. On the 122 varied contracts above it changed
 no total. **On US company filings like these the rules alone still do better than the small model, so use
-`extract_parties` there.** The model is ahead on other kinds of contract. Adding the parties that only the rules
+`extract_parties(text, picker=False)` there.** The model is ahead on other kinds of contract. Adding the parties that only the rules
 found to the model's list was tried on the tuning contracts and did not help.
 
 ## How well it works
+
+The scores in this part are for the rules alone, before the picker was added.
 
 "Agreement" below means agreement with labels made by AI models, which no person has checked. It is
 not accuracy.

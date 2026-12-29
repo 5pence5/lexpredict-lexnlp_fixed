@@ -546,6 +546,14 @@ _PUBLIC = re.compile(
 )
 
 
+# "Smith and Jones Agency" and "Sons of Leeds Transport" are firms, so the words must stand right.
+_PUBLIC_WORD = re.compile(
+    r"(?i)^Transport\s+for\s|(?<!\blaw\s)\b(?:bureau|office|comptroller|secretary|superintendent|commission(?:er)?"
+    r"|council|count(?:y|ies)|tribes?|corps|minister|ministry|authority|agency)\s+(?:of|for|on)\s"
+    r"|\b(?:health|safety|drug)\s(?:administration|executive)$|\btrade\sbureau$"
+)
+
+
 def kind_of(name: str | None, described: bool) -> PartyKind:
     """Classify a party from its name and whether a legal form was described."""
     if name is None:
@@ -556,6 +564,8 @@ def kind_of(name: str | None, described: bool) -> PartyKind:
         return "company"
     if has_form(name) or described or looks_organisational(name):
         return "company"
+    if re.search(r"(?i)\s(?:of|for|and)\s", name):  # "Transport for Leeds" is no person
+        return "government" if _PUBLIC_WORD.search(name) else "company"
     if (PERSON_RE.fullmatch(name) and not name.isupper()) or (
         PERSON_RE.fullmatch(name.title()) and len(name.split()) in (2, 3, 4)
     ):

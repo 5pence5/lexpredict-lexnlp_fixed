@@ -6,6 +6,8 @@ from __future__ import annotations
 import pytest
 
 from lexnext.extractors.parties import extract_parties
+from lexnext.extractors.parties.extract import complete
+from lexnext.extractors.parties.introduction import Draft, kind_of
 
 
 def _names(text: str) -> list[str | None]:
@@ -97,3 +99,35 @@ def test_person_beside_another_body_is_left_out():
 )
 def test_long_texts_are_read_quickly(text: str):
     extract_parties("This Agreement is made between " + text)
+
+
+@pytest.mark.parametrize(
+    ("name", "place"),
+    [("Transport for Leeds", "Leeds"), ("Eastmere City Council", "Eastmere")],
+)
+def test_place_in_a_name_is_no_short_name(name: str, place: str):
+    text = (
+        f"This letter is from {name}.\n\n{place} is a growing city. "
+        f"Transport matters to it. Notices go to 1 Mill Road, {place}. {name} shall reply.\n"
+    )
+    start = text.index(name)
+    draft = Draft(name, start, start + len(name), kind_of(name, described=False))
+    found = complete(text, [draft])
+    body = found.parties[0]
+    assert (body.name, body.kind, body.aliases) == (name, "government", ())
+    assert [text[m.start : m.end] for m in found.mentions_of(body.id)] == [name, name]
+
+
+@pytest.mark.parametrize(
+    ("name", "kind"),
+    [
+        ("Office for River Safety", "government"),
+        ("River and Mine Safety Executive", "government"),
+        ("Smith and Jones Agency", "company"),
+        ("Law Office of Ann Alder", "company"),
+        ("Friends of Eastmere", "company"),
+        ("Ann Alder", "individual"),
+    ],
+)
+def test_name_with_of_or_for_is_no_person(name: str, kind: str):
+    assert kind_of(name, described=False) == kind

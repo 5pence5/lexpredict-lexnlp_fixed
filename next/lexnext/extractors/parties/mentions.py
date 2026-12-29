@@ -109,6 +109,12 @@ def _signed_stem(text: str, draft: Draft, core: str, taken: set[str]) -> Alias |
     return None
 
 
+_AFTER_PLACE = frozenset(
+    {"city", "county", "town", "borough", "parish", "district", "council", "tribe"}
+)
+_OFFICES = frozenset({"office", "secretary", "minister", "ministry", "department", "agency"})
+
+
 def short_names(text: str, draft: Draft, taken: set[str]) -> list[Alias]:
     """Find short forms of a name that the contract uses without defining them."""
     if not draft.name or BLANK_RE.fullmatch(draft.name):
@@ -127,6 +133,12 @@ def short_names(text: str, draft: Draft, taken: set[str]) -> list[Alias]:
         words = core.split()
         # "Wire" is the trade of the Wire Makers Union, and not a name for it.
         least = 1 if words[-1:] and words[-1].lower() in {"union", "federation"} else 0
+        # "Transport for Leeds" is not "Transport", and "Leeds City Council" is not "Leeds".
+        # "The Office" and "the Government" do stand for the longer name.
+        second = words[1].lower() if len(words) > 1 else ""
+        joined = second == "for" and words[0].lower() not in _OFFICES
+        if second in _AFTER_PLACE or joined or (second == "and" and draft.kind == "government"):
+            least = 1
         for size in range(len(words) - 1, least, -1):
             options.append(" ".join(words[:size]).rstrip(" ,&"))
         initials = "".join(
