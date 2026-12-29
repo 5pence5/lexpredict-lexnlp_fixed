@@ -74,7 +74,7 @@ _AS_OF: Final = re.compile(
 _ANOTHER: Final = re.compile(
     r"\b(?:agreement|lease|contract|letter|deed|amendment|note|order|plan|report|invoice|proposal|schedule|filed|exhibit|"
     r"attorney|understanding|born|birth|expir\w+|effective|start|end|due|delivery|issue|revision|version|review|closing|completion|print(?:ed)?|"
-    r"commencement|termination|distribution|cut-?off|determination|renewal|payment|maturity|record|hearing|application|update[d]?|modified|created|published|received)"
+    r"commencement|termination|distribution|cut-?off|determination|renewal|payment|maturity|record|hearing|application|update[d]?|modified|created|published|received|passed|adopted|resolutions?)"
     r"(?:[^\S\n]*,)?\s{1,4}\(?(?:dated?|on|date)[\s:]*(?:the\s+)?$",
     re.IGNORECASE,
 )

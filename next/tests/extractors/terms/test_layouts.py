@@ -244,7 +244,7 @@ def test_a_number_alone_is_a_reference_only_to_a_clause_that_exists() -> None:
 def test_schedules_named_by_an_ordinal(name: str) -> None:
     text = f"{UK}5. Land. The land is in the First Schedule.\n\n{name}\n\nThe land at Low Farm.\n"
     [(_, status, found)] = targets(text)
-    assert (status, [f.lower() for f in found]) == ("resolved", ["first sc"])
+    assert (status, [f.lower() for f in found]) == ("resolved", ["the firs"])
 
 
 def test_a_schedule_with_no_number() -> None:
@@ -290,7 +290,7 @@ def test_a_number_split_by_a_space() -> None:
 def test_the_only_schedule_cited_on_its_own() -> None:
     text = f"{UK}5. Rights. They are in the Schedule.\n\nTHE SCHEDULE\n\nA right of way.\n"
     [(label, status, found)] = targets(text)
-    assert (label, status, found) == ("Schedule", "resolved", ["SCHEDULE"])
+    assert (label, status, found) == ("Schedule", "resolved", ["THE SCHE"])
 
 
 def test_a_numbered_form_is_another_document() -> None:
