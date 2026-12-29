@@ -58,7 +58,7 @@ class FactExtractor:
     def __init__(self, model: FactModel | str | Path) -> None:
         self._rules = (parties.PartyExtractor(), deadlines.TimeExtractor())
         people, times = (rule.spec for rule in self._rules)
-        version = f"1.3.0+parties.{people.version}.times.{times.version}"
+        version = f"1.4.0+parties.{people.version}.times.{times.version}"
         self._model: LazyResource[FactModel]
         if isinstance(model, (str, Path)):
             # Confidence tables go by version, and each model needs its own.
@@ -90,10 +90,11 @@ class FactExtractor:
         facts = self._model.get().facts(view.text)
         new, marked = _limits(view.text, facts.times, known)
         dates = Intervals(facts.dates)
+        signed = {found.start for found in known if found.kind == "date.signature"}
         for found in known:
             named = _with_purpose(found, dates) if found.kind == "date" else found
             yield _limited(named) if id(found) in marked else named
-            if found.kind == "date.agreement":
+            if found.kind == "date.agreement" and found.start not in signed:
                 # The day of the last signature is often the only date that a contract has.
                 named = _with_purpose(found, dates)
                 if named.kind == "date.signature":

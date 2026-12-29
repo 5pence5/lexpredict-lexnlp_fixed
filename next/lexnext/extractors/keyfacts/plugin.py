@@ -553,7 +553,8 @@ def _times(text: str, context: Context, lengths: list[Lasting], windows: list[La
         if isinstance(e.value, DateValue) and (at := context.to_view(e.span)):
             others = tuple(v for v in e.alternatives if isinstance(v, DateValue))
             day = Dated(at.start, at.end, e.value, others)
-            dates.append(day)
+            if not dates or (dates[-1].start, dates[-1].end) != (day.start, day.end):
+                dates.append(day)  # the day of a signature can also be the date of the contract
             if e.kind == "date.agreement":
                 made = made or day
                 if e.attribute("effective"):

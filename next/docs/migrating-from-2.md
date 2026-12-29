@@ -51,7 +51,7 @@ Ask for several kinds in one call: it is faster than one call for each.
 |---|---|---|
 | `get_money` | `money`. What it is for: `payment.term`, `payment.cap`, `payment.floor` | Seven. Meaning in English |
 | `get_percents` | `percent` | Seven |
-| `get_dates` | `date`, with `date.agreement` and `date.effective` | Seven. Sub-kinds in English |
+| `get_dates` | `date`, with `date.agreement`, `date.effective` and `date.signature` | Seven. Sub-kinds in English |
 | `get_durations` | `duration`. When something is due: `deadline` | English |
 | `get_ratios` | `ratio`, and `number.multiple` for "3.5x" | English |
 | `get_definitions` | `term.definition`. Each use: `term.use` | English |

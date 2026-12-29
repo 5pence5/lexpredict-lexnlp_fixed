@@ -316,7 +316,11 @@ _IN_MONTHS: Final = {"month": 1, "quarter": 3, "year": 12}
 def term_dates(contract: Contract) -> Iterator[Point]:
     """Find "three years from 1 January 2020 to 31 December 2021"."""
     result = contract.result
-    dates = [e for e in result.of_kind("date") if isinstance(e.value, DateValue)]
+    dates = [
+        e
+        for e in result.of_kind("date")
+        if isinstance(e.value, DateValue) and e.kind != "date.signature"
+    ]
     lengths = [
         e
         for e in result.of_kind("duration")
