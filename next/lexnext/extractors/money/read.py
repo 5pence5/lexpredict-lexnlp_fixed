@@ -56,7 +56,8 @@ class Mention:
     ``quantity`` is ``None`` when the number is redacted or left blank. ``currency_basis`` says
     how the currency is known: "stated" next to the amount, "document" from a statement elsewhere,
     "table" from the rest of the table the figure is in, "country" from the locale, "law" from the
-    governing law, or "assumed" when nothing says.
+    governing law, "places" from where the places and public bodies named are, or "assumed" when
+    nothing tells.
     ``alternatives`` holds other valid readings, best first.
     """
 
@@ -1727,7 +1728,7 @@ def _column_currency(mention: Mention, code: str | None) -> Mention:
     if (
         not code
         or not mention.quantity
-        or mention.currency_basis not in {"assumed", "country", "law"}
+        or mention.currency_basis not in {"assumed", "country", "law", "places"}
     ):
         return mention
     if mention.currency != code and not any(q.currency == code for q in mention.alternatives):
