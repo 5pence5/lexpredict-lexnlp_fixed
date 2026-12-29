@@ -539,11 +539,18 @@ def _is_short_form(label: str, name: str) -> bool:
     return bool(low) and (low in full or initials.startswith(low))
 
 
+_PUBLIC = re.compile(
+    r"(?i)\bcounty$|\bdepartment\s+of\b|\bcorporation\s+of\s+the\s+(?:city|town|village|county|district|municipality)"
+    r"|\boffice\s+of\s+(?:the\s+)?.*\b(?:prosecutor|attorney)|\b(?:attorney|prosecutor)['’]?s?['’]?\s+office$"
+    r"|\battorney\s+general$|\b(?:city|town|county|borough|parish|district)\s+council$"
+)
+
+
 def kind_of(name: str | None, described: bool) -> PartyKind:
     """Classify a party from its name and whether a legal form was described."""
     if name is None:
         return "company" if described else "other"
-    if GOVERNMENT_RE.match(name) or re.search(r"(?i)\bcounty$|\bdepartment\s+of\b", name):
+    if GOVERNMENT_RE.match(name) or _PUBLIC.search(name):
         return "government"
     if re.match(r"(?i)the\s", name):
         return "company"

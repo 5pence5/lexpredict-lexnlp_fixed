@@ -218,3 +218,61 @@ def test_the_name_of_a_group_gives_way_to_its_members(group):
     text = _LOAN.replace("the banks and other lenders party hereto", group)
     found = read_parties(text, model=_Fake([_said("Alder Foods, Inc.", None), _said(group, None)]))
     assert [p.name for p in found.parties][1:] == ["BIRCH BANK, N.A.", "CEDAR BANK, N.A."]
+
+
+def _names(text: str, *said: dict[str, object]) -> list[str | None]:
+    return [p.name for p in read_parties(text, model=_Fake(list(said))).parties]
+
+
+def test_states_listed_after_being():
+    text = (
+        "NATIONAL PARTNERSHIP AGREEMENT\n\nAn agreement between\n\n"
+        "the Commonwealth of Lomaria; and\n\n"
+        "the States and Territories, being:\n\n• New Alder\n• Birchland\n• South Marlow\n\n"
+        "The outcome of this agreement will be better roads.\n"
+    )
+    group = _said("the States and Territories")
+    names = _names(text, _said("the Commonwealth of Lomaria"), group)
+    assert names == ["Commonwealth of Lomaria", "New Alder", "Birchland", "South Marlow"]
+
+
+def test_group_that_a_definition_lists():
+    text = (
+        "PRIZE RULES\n\nEntrants must keep to these rules. "
+        "“Prize Organizers” means Alder Foundation, "
+        "Birch University and Marlow Trust. The Prize Organizers may end the prize.\n"
+    )
+    assert _names(text, _said("Prize Organizers")) == [
+        "Alder Foundation",
+        "Birch University",
+        "Marlow Trust",
+    ]
+
+
+def test_group_without_a_list_stays_as_it_is():
+    text = "The Tribes shall keep the river clean. The Agency shall pay the Tribes each year.\n"
+    found = read_parties(text, model=_Fake([_said("the Tribes"), _said("the Agency")]))
+    assert len(found.parties) == 2
+
+
+@pytest.mark.parametrize("name", ["N/A", "none", "Not applicable", "-"])
+def test_no_name_is_not_a_name(name: str):
+    text = "The Customer shall pay. N/A. None - not applicable. The Customer shall lock the door.\n"
+    found = read_parties(text, model=_Fake([_said(name), _said(name, "Customer")]))
+    assert [(p.name, p.role) for p in found.parties] == [(None, "Customer")]
+
+
+def test_blank_to_fill_in_is_the_role():
+    text = "Between <insert full legal Supplier name> and Alder Council. The Supplier shall pay.\n"
+    blank, council = read_parties(
+        text, model=_Fake([_said("insert full legal Supplier name"), _said("Alder Council")])
+    ).parties
+    assert (blank.name, blank.role) == (None, "Supplier")
+    assert council.name == "Alder Council"
+
+
+def test_short_form_in_brackets_is_a_label():
+    text = "An agreement between Alder Housing Agency (AHA) and Birch Borough Council. AHA pays.\n"
+    agency = read_parties(text, model=_Fake([_said("Alder Housing Agency (AHA)")])).parties[0]
+    assert agency.name == "Alder Housing Agency"
+    assert [a.text for a in agency.aliases] == ["AHA"]

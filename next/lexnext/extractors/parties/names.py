@@ -250,7 +250,7 @@ _PUBLIC_BODY = re.compile(
 )
 # "the Health and Safety Executive", "Office of Rail and Road (ORR)": one body, not two.
 _JOINED_BODY = re.compile(
-    rf"(?:{_CAP}\s){{1,2}}(?i:and)\s(?:{_CAP}\s){{1,3}}(?i:{_OFFICE})\b"
+    rf"(?:{_CAP}\s){{1,3}}(?i:and)\s(?:{_CAP}\s){{1,3}}(?i:{_OFFICE}|Union|Association|Federation|Society|Guild)\b"
     rf"|(?i:office|department|ministry|institute)\s(?i:of|for)\s{_CAP}(?:\s{_CAP})?\s(?i:and)\s{_CAP}(?:\s{_CAP})?(?=\s*(?:[(,.\n]|(?i:in|for|concerning|regarding|relating)\b))"
 )
 # Countries with "and" in their names.
@@ -263,6 +263,14 @@ _NAMED_BODY = re.compile(
     r"(?i:the\s+)?(?i:(?:(?:his|her)\s+majesty,?\s+(?:the\s+)?(?:king|queen)|sovereign|crown|(?:king|queen))\s+in\s+right\s+of\s+(?:the\s+)?)(?:(?i:(?:state|province|commonwealth)\s+of\s+))?[A-Z][A-Za-z]+(?:\s(?!(?i:and|acting)\b)[A-Z][A-Za-z]+){0,2}"
     r"|(?i:the\s+)?(?i:(?:lords\s+)?commissioners\s+(?:for|of)\s+)?(?i:(?:his|her)\s+majesty['’]?s?\s+|hm\s+)(?:(?i:revenue\s+(?:and|&)\s+customs|treasury)\b"
     r"|(?i:government)\s+(?i:in|of)\s+(?i:the\s+)?(?:(?i:commonwealth|dominion|republic|union|kingdom)\s+(?i:of)\s+(?i:the\s+)?)?[A-Z][A-Za-z]+(?:\s(?!(?i:and)\b)[A-Z][A-Za-z]+){0,3})"
+)
+# "The Corporation of the Town of Eastmere"
+_TOWN_CORPORATION = re.compile(
+    rf"(?i:the\s+)?(?i:(?:municipal\s+)?corporation{_GAP}of{_GAP}the{_GAP}(?:united{_GAP})?(?:city|town|townships?|village|count(?:y|ies)|(?:regional{_GAP}|district{_GAP})?municipality|district|borough){_GAP}of){_GAP}{_CAP}(?:[ ]{_CAP}){{0,3}}"
+)
+# "International Bank for Roads and Bridges", "Marlow Fund for Roads, Lakes and Bridges"
+_BODY_FOR = re.compile(
+    rf"(?i:the\s+)?(?:{_CAP}{_GAP}){{0,4}}(?i:bank|fund|association|union|agency|organi[sz]ation|institute|foundation|council|cent(?:er|re)|society|federation){_GAP}(?i:for){_GAP}(?:(?i:the){_GAP})?{_LIST}(?:(?:,{_GAP}{_LIST}){{1,4}}(?=,?{_GAP}(?i:and|&){_GAP}))?(?P<last>,?{_GAP}(?i:and|&){_GAP}{_LIST})?"
 )
 _MINISTRY = re.compile(rf"\s+(?i:for)\s+(?:(?i:the)\s+)?{_LIST}")
 _OF_DEPARTMENT = re.compile(
@@ -311,14 +319,41 @@ def _joined_body(text: str, start: int, limit: int) -> int | None:
     return None if own or has_form(match[0]) else match.end()
 
 
+# A heading above signatures, alone on its line.
+_SIGNED = re.compile(r"(?i)(?:signed|agreed|accepted|executed)(?:[ \t]+by)?[ \t]*:?[ \t]*\n")
+
+
+# "John Example / Manager / Harbour Mills Ltd"
+_SIGNER = re.compile(
+    r"[A-Z][\w'’.\-]*(?:[ ][A-Z][\w'’.\-]*){1,3}[ \t]*\n[ \t]*(?:[A-Z][a-z]+[ ]){0,2}(?:Manager|Director|President|Secretary|Chairman|Chair|Officer|Mayor|Minister|Treasurer)[ \t]*\n"
+)
+
+
+def _body_for(text: str, start: int, limit: int) -> int | None:
+    match = _BODY_FOR.match(text, start, min(limit, start + 220))
+    if match is None:
+        return None
+    end = match.end()
+    if match["last"]:
+        # "... for Roads and Harbour Mills Ltd" names two parties.
+        right = re.sub(r"(?i)^,?\s*(?:and|&)\s+", "", match["last"])
+        if looks_organisational(right) or FORM_RE.match(text[end : end + 30].lstrip(" ,")):
+            end = match.start("last")
+    return None if FORM_RE.match(text[end : end + 30].lstrip(" ,")) else end
+
+
 def read_name(text: str, pos: int, limit: int) -> tuple[int, int] | None:
     """Read a party name that starts at ``pos``; return its range, or ``None``."""
     pos = _skip_space(text, pos, limit)
+    if _SIGNED.match(text, pos, limit) or _SIGNER.match(text, pos, limit):
+        return None
     start = pos + 4 if text.startswith("the ", pos) else pos
     named = _NAMED_BODY.match(text, start, limit)
     end = named.end() if named else _public_body(text, start, limit)
+    if end is None and (town := _TOWN_CORPORATION.match(text, start, limit)):
+        end = town.end()
     if end is None:
-        end = _joined_body(text, start, limit)
+        end = _joined_body(text, start, limit) or _body_for(text, start, limit)
     span = (start, end) if end else _read_name(text, pos, limit)
     if (
         span

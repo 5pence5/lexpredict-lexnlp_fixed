@@ -17,7 +17,7 @@ from collections import Counter
 from dataclasses import dataclass, field, replace
 from difflib import SequenceMatcher
 from functools import lru_cache
-from itertools import accumulate
+from itertools import accumulate, pairwise
 
 from lexnext.scanning import may_have_words
 
@@ -382,7 +382,65 @@ def read_signatures(text: str, drafts: list[Draft]) -> dict[int, list[Signatory]
             known = best.setdefault(party, [])
             if not known:
                 known.extend(people)
+    if not best:
+        best = _plain_blocks(text, drafts)
     return best
+
+
+_SIGNING = re.compile(
+    r"(?m)^[ \t]*(?:(?:SIGNED|Signed|AGREED|Agreed|EXECUTED|Executed)\b[^\n]{0,60}|(?i:in\s+witness\s+whereof)\b[^\n]*)$"
+)
+_JOB = re.compile(
+    rf"(?:{_TITLE.pattern}|(?:[A-Z][a-z]+\s){{0,3}}(?:Mayor|Minister|Commissioner|Superintendent|Ambassador|Administrator"
+    r"|Clerk|Governor|Chancellor|Dean|Rector|Solicitor|Attorney\s+General)\b(?:\s+(?:of|for|and|the|[A-Z][\w,]*)){0,9})"
+)
+
+
+def _plain_blocks(text: str, drafts: list[Draft]) -> dict[int, list[Signatory]]:
+    """Read blocks without "By:" or "Name:", as "John Example / Manager / Harbour Mills Ltd".
+
+    The person stands above the party or below it, and the first line tells which.
+    """
+    start = next((m.end() for m in _SIGNING.finditer(text, max(0, len(text) - 6000))), None)
+    if start is None:
+        return {}
+    names = {clean(d.name).lower(): i for i, d in enumerate(drafts) if d.name}
+    # Each line is a party, a person with a job, or something else, which parts two blocks.
+    lines: list[int | Signatory | None] = []
+    person: tuple[str, int, int] | None = None
+    for line in re.finditer(r"[^\n]*\S[^\n]*", text[start:]):
+        printed = line[0].strip()
+        shown = re.sub(r"^(?i:for\s+the|the|for|by:?)\s+", "", clean(printed)).strip(" ,.:")
+        shown = re.sub(r"\s+(?i:date)$", "", shown)
+        first, _, rest = shown.partition(", ")
+        at = start + line.start() + line[0].index(shown.split(" ")[0]) if shown else 0
+        waiting, person = person, None
+        if re.search(r"\S\s{3,}\S", printed) or not shown:
+            lines.append(None)  # two columns
+        elif shown.lower() in names:
+            lines.append(names[shown.lower()])
+        elif rest and PERSON_RE.fullmatch(first) and _is_job(rest):
+            lines.append(Signatory(first, at, at + len(first), rest))
+        elif waiting and _is_job(shown):
+            lines.append(Signatory(*waiting, shown))
+        elif PERSON_RE.fullmatch(shown) and not looks_organisational(shown):
+            person = shown, at, at + len(shown)
+        else:
+            lines.append(None)
+    told = [x for x in lines if x is not None]
+    if not told:
+        return {}
+    if isinstance(told[0], int):
+        lines.reverse()
+    return {
+        party: [who]
+        for who, party in pairwise(lines)
+        if isinstance(who, Signatory) and isinstance(party, int)
+    }
+
+
+def _is_job(words: str) -> bool:
+    return len(words.split()) < 11 and words.count(",") < 2 and _JOB.fullmatch(words) is not None
 
 
 def _read_zone(text: str, start: int, end: int, drafts: list[Draft]) -> dict[int, list[Signatory]]:

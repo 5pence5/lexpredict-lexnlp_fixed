@@ -26,4 +26,7 @@ examples and the development split of the [linked contracts](../../../dataset/RE
 See the [source manifest](../../../dataset/sources.toml) and [reuse terms](../../../dataset/LICENCES.md)
 for the text licences and the CC BY 4.0 labels.
 
+The rules for long names, signature blocks without labels and members of a group (`names.py`,
+`signatures.py`, `members.py`) were written here on 2026-12-29 under the MIT licence, from invented examples.
+
 The contracts and people in the tests are invented.
