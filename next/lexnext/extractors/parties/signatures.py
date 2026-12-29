@@ -48,12 +48,18 @@ _TITLE = re.compile(
 _GARBAGE = re.compile(r"^[\s_\-–—.*:;,\[\]()/]+|[\s_\-–—*:;,\[\](/]+$")
 _NOT_NAME = re.compile(
     r"(?i)\b(?:agreement|exhibit|page|signature|company|title|date|schedule|agreed|accepted|authorized|authorised|president|officer|director|chairman|manager|inc|llc|corporation|limited|ltd|secretary|confidential|"
-    r"article|section|source|vice|counsel|treasurer|name|address|attachment|witness|parties|party|annex|appendix|seal|chief|executive|general|partner|member|by)\b"
+    r"article|section|source|vice|counsel|treasurer|name|address|attachment|witness|parties|party|annex|appendix|seal|chief|executive|general|partner|member|by|acting|regional|divisional|representative)\b"
 )
 
 
 _ANNEX = re.compile(
     r"\n\s*(?:EXHIBIT|SCHEDULE|APPENDIX|ANNEX|ATTACHMENT|Exhibit|Schedule|Appendix|Annex|Attachment)\s+(?:[A-Z]|\d{1,2}|[IVX]+)\b(?!\s*\n?\s*(?:signature|Signature))"
+)
+
+
+# A lawyer who approves the form, or a notary, signs for no party.
+_OFFICIAL = re.compile(
+    r"(?i)\n\s*(?:approved\s+as\s+to\s+(?:legal\s+)?(?:form|legality)|subscribed\s+and\s+sworn)\b"
 )
 
 
@@ -102,6 +108,8 @@ def find_zones(text: str, drafts: list[Draft]) -> list[tuple[int, int]]:
             continue
         end = start + len(body)
         # What follows the signatures is usually a schedule, which only looks like more of them.
+        if official := _OFFICIAL.search(text, start + 60, end):
+            end = official.start()
         for heading in _ANNEX.finditer(text, start + 60, end):
             if re.search(
                 r"/[sS]/|\b(?:By|BY|Name|NAME|Title|TITLE)\s*:", text[start : heading.start()]
@@ -374,7 +382,7 @@ def _stop_at_name(value: str, drafts: list[Draft]) -> str:
     return value.strip(" ,;")
 
 
-def read_signatures(text: str, drafts: list[Draft]) -> dict[int, list[Signatory]]:
+def _read_all_signatures(text: str, drafts: list[Draft]) -> dict[int, list[Signatory]]:
     """Return the signatories of each party, by position in ``drafts``."""
     best: dict[int, list[Signatory]] = {}
     for start, end in find_zones(text, drafts):
@@ -385,6 +393,31 @@ def read_signatures(text: str, drafts: list[Draft]) -> dict[int, list[Signatory]
     if not best:
         best = _plain_blocks(text, drafts)
     return best
+
+
+_JOB_WORD = r"(?:Managing\s|Company\s|Sole\s)?(?:Director|Secretary|President|Manager|Chairman|Partner|Attorney|Trustee)"
+_WITNESS = re.compile(
+    r"(?i)\b(?:witnessed\s+by|in\s+the\s+presence\s+of)\s*:?[\s._]*(?:name\s*:\s*)?\(?$"
+)
+# "EXECUTED as a deed by HARBOUR MILLS LIMITED acting by / Hugh Lane, Director"
+_ACTING_BY = re.compile(
+    rf"\s+acting\s+by\s*:?\s+(?P<who>[A-Z][\w.'’\-]+(?:\s[A-Z][\w.'’\-]*){{1,3}}),\s(?P<job>{_JOB_WORD})"
+)
+
+
+def read_signatures(text: str, drafts: list[Draft]) -> dict[int, list[Signatory]]:
+    """Return who signs for each draft, without the witnesses."""
+    found = {
+        party: [s for s in people if not _WITNESS.search(text[max(0, s.start - 60) : s.start])]
+        for party, people in _read_all_signatures(text, drafts).items()
+    }
+    for index, draft in enumerate(drafts):
+        if found.get(index) or not draft.name:
+            continue
+        for match in re.finditer(re.escape(draft.name), text):
+            if acting := _ACTING_BY.match(text, match.end()):
+                found[index] = [Signatory(acting["who"], *acting.span("who"), acting["job"])]
+    return {party: people for party, people in found.items() if people}
 
 
 _SIGNING = re.compile(

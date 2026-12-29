@@ -128,6 +128,19 @@ made by AI and no person has checked them.
 
 [What it learned from, and credits](PICKER.md). To train it on your own contracts, see `tools/parties/train_picker.py`.
 
+## Layouts the rules can read
+
+Besides "This agreement is between A and B", the rules read:
+
+- a role on the line above or before a name ("Seller: Mara Quill"), and numbered lists of parties
+- the countries or provinces of a treaty, listed one after another
+- "herein called the Grantor", and openings in German, French, Spanish and Portuguese
+- a side that is described and not named, such as "the several banks party hereto (the "Lenders")". It has
+  `name=None`, and its place is taken by the companies that sign as lenders
+
+People and ministries that only act for a party ("represented by the Minister of Roads") are left out. By-laws,
+codes of conduct and guidance speak to anyone, so a lone role in them ("the Owner") is not a party.
+
 ## Links to public registers
 
 `registers.link_party(party, [Gleif(), CompaniesHouse(key)])` looks a company up in the register of

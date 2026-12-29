@@ -19,7 +19,18 @@ from .introduction import (
     clean,
     read_introduction,
     settle_labels,
+    share_with_pair,
     unnamed_label,
+)
+from .layouts import (
+    called_pairs,
+    foreign_pair,
+    granted,
+    joining_parties,
+    label_lines,
+    loose_opening,
+    numbered_items,
+    state_lists,
 )
 from .legal_forms import name_key, same_name, strip_form
 from .mentions import find_mentions, find_references, short_names, used_short_names
@@ -183,6 +194,19 @@ def _find_drafts(text: str) -> list[Draft]:
     drafts = tidy(text, bind_states(text, _merge(read_introduction(text))))
     drafts = _without_bare_roles(drafts)
     drafts = _with_bodies(text, drafts)
+    for layout in (
+        label_lines,
+        numbered_items,
+        called_pairs,
+        foreign_pair,
+        state_lists,
+        granted,
+    ):
+        if len(drafts) >= 2 and any(d.name for d in drafts):
+            break
+        found = tidy(text, layout(text))
+        if len(found) >= 2 and len(found) >= len(drafts):
+            drafts = found
     if len(drafts) < 2:
         # Of two readings, keep the one that finds more, and add what only the other has.
         others = read_openings(text)
@@ -216,6 +240,9 @@ def _find_drafts(text: str) -> list[Draft]:
         drafts = named if len(named) >= 2 else drafts
     if len(drafts) < 2:
         drafts += role_parties(text, drafts)
+    if len(drafts) < 2:
+        loose = _without_bare_roles(tidy(text, loose_opening(text)))
+        drafts = loose if len(loose) >= 2 and any(d.name for d in loose) else drafts
     if len(drafts) < 2:
         drafts = sorted([*drafts, *acting_parties(text, drafts)], key=lambda d: d.start)
     return drafts
@@ -255,11 +282,48 @@ def find_drafts(text: str) -> list[Draft]:
     if not_a_contract(text):
         return []
     drafts = tidy(text, _find_drafts(text))
+    share_with_pair(text, drafts)
     if not drafts:
         return []
-    drafts = tidy(text, [*drafts, *signing_parties(text, drafts)])
+    drafts = _signers_of(text, drafts)
+    drafts = tidy(text, [*drafts, *joining_parties(text, drafts)])
     _add_unnamed(text, drafts)
+    if all(d.name is None and _binds_nobody(text, d) for d in drafts):
+        return []
     return [d for d in drafts if not _repeats(text, d, drafts)]
+
+
+def _signers_of(text: str, drafts: list[Draft]) -> list[Draft]:
+    """Add the companies that sign, in place of a side such as "the lenders party hereto"."""
+    named = [d for d in drafts if d.source != "described"]
+    signed = signing_parties(text, named)
+    if signed and len(named) < len(drafts):
+        return tidy(text, [*named, *signed])
+    for draft in drafts:
+        if draft.source == "described":
+            draft.source = "introduction"
+    return tidy(text, [*drafts, *signed])
+
+
+# "BY-LAW ON DOGS. The Owner shall keep the dog on a lead."
+_RULES_FOR_ALL = re.compile(
+    r"(?i)\b(?:by-?laws?|guidance|guidelines|staff\s+(?:code|handbook)|code\s+of\s+(?:conduct|practice|ethics))\b(?![^\n]{0,40}\bagreement\b)"
+)
+
+
+def _binds_nobody(text: str, draft: Draft) -> bool:
+    """Tell whether a lone role is anyone a rule speaks to, or either side in turn."""
+    if draft.source != "form":
+        return False
+    if _RULES_FOR_ALL.search(text, 0, min(len(text), 120)):
+        return True
+    return any(
+        re.search(
+            rf"(?i)\b(?:a|the|each|any|either)\s+party\s+(?:that|which|who|giving|getting|receiving|disclosing|\()[^.;]{{0,120}}[\"“](?:the\s+)?{re.escape(a.text)}[\"”]",
+            text,
+        )
+        for a in draft.aliases
+    )
 
 
 def _repeats(text: str, draft: Draft, drafts: list[Draft]) -> bool:
