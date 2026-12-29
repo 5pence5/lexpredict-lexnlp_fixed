@@ -15,10 +15,10 @@ from lexnext.scanning import Scanner
 from .labels import NUMBER_WORDS, ORDINALS, readings
 
 _KEYWORDS = {
-    "section": r"(?:sub-?)?sections?|secs?\.|§{1,2}",
+    "section": r"(?:sub[-‐‑]?)?sections?|secs?\.|§{1,2}",
     "article": r"articles?|arts?\.",
-    "clause": r"(?:sub-?)?clauses?|conditions?",
-    "paragraph": r"(?:sub-?)?paragraphs?|paras?\.?",
+    "clause": r"(?:sub[-‐‑]?)?clauses?|conditions?",
+    "paragraph": r"(?:sub[-‐‑]?)?paragraphs?|paras?\.?|points?|provisos?",
     "part": r"parts?",
     "item": r"items?",
     "recital": r"recitals?",
@@ -40,8 +40,12 @@ _KEYWORD = re.compile(
 _S = r"[ \t\xa0\u200b-\u200f\ufeff]"
 _GAP = rf"{_S}*+(?:\r?\n{_S}*+)?+"
 _ANY_GAP = re.compile(_GAP)
+_WIDE = r"[ \t\xa0]*+(?:\r?\n[ \t\xa0]*+){0,3}+"  # with an empty line, as at the end of a page
 _WRAPPED_ATTACHMENT = re.compile(r"\s{2,16}(?=\d{1,3}(?:\.\d{1,3})*[,;])")
-_MARK = r"(?:[ \xa0]{0,2}\((?:[a-z]{1,2}|[ivxl]{3,5}|\d{1,2}|[A-Z]{1,2}|[IVXL]{3,5})\))"
+_MARK = (  # also "(1.)" and "( b )", as older agreements print them
+    r"(?:[ \xa0]{0,2}\([ \xa0]?(?:[a-z]{1,2}|[ivxl]{3,5}|\d{1,2}|[A-Z]{1,2}|[IVXL]{3,5})"
+    r"\.?[ \xa0]?\))"
+)
 _DECIMAL = (
     r"\d{1,4}(?:\.\d{1,4})*"
     r"(?:[A-Z](?![A-Za-z])(?:\.\d{1,3})*|(?!(?:is|in|of|to|or|as|by|if"
@@ -63,16 +67,19 @@ _CLAUSE_LABEL = re.compile(
     r"|(?<=\.\d\d)(?=[a-z]{2,}\b))"  # "Section 3.3shall mean"
     rf"|(?P<roman>[IVXL]{{1,7}}(?:\.\d{{1,3}})*{_MARK}*)(?![\w-])"
     rf"|(?P<word>(?:{_WORD}))\b"
+    r"|(?P<nth>\d{1,2}(?:st|nd|d|rd|th))(?!\w)"  # "Article 3d"
     rf"|(?P<coded>[A-Z]{{1,2}}\d{{1,2}}(?:\.\d{{1,3}})+{_MARK}*)(?![\w-]|\.\d)"  # "clause S2.16"
     rf"|(?P<letter>[A-Z](?:\.\d{{1,3}})*{_MARK}*)(?![\w'’&-])"
 )
+_SCORE = re.compile(r"(?:\b(?:basis|percentage|decimal)|\d)[ \t\xa0]+$", re.IGNORECASE)
 # "pursuant to Clause", a page break, "13.2 the date"
 _OVER_BREAK = re.compile(
     r"\s{2,8}(?P<label>\d{1,2}(?:\.\d{1,2})*"
-    r"|[IVX]{1,5}(?:\.[A-Z](?:\.\d{1,2})?))(?![\w]|\.\w|\)?[ \t]+[A-Z])"
+    r"|[IVX]{1,5}(?:\.[A-Z](?:\.\d{1,2})?))(?![\w]|\.\w|\)?[ \t]+(?!PROVIDED\b)[A-Z])"
 )
 _INTO_BREAK = re.compile(
-    r"\b(?:to|under|with|in|at|per|of|by)[ \t\xa0]+(?:sub-?)?(?:clauses?|sections?|paragraphs?)$",
+    r"\b(?:to|under|with|in|at|per|of|by|and|or)[ \t\xa0]+(?:sub-?)?"
+    r"(?:clauses?|sections?|paragraphs?)$",
     re.IGNORECASE,
 )
 _ORDINAL = Scanner(
@@ -86,8 +93,41 @@ _ONLY_TITLE = re.compile(
     re.MULTILINE,
 )
 _NEIGHBOUR = re.compile(
-    rf"\bthe{_GAP}(?:(?:last|immediately|next){_GAP})?(?P<way>foregoing|preceding|previous|following"
-    rf"|next){_GAP}(?:sub-?)?(?P<word>paragraph|clause|section)(?!\w|\s*[-–—:])",
+    rf"\bthe{_GAP}(?:(?:last|immediately|next){_GAP})?(?P<way>foregoing|preceding|previous|following|succeeding"
+    rf"|next){_GAP}(?P<sub>sub[-‐‑]?)?(?P<word>paragraph|clause|section|article)(?!\w|\s*[-–—:])",
+    re.IGNORECASE,
+)
+# "this provision" and "under that clause"
+_THIS_PROVISION = re.compile(rf"\bthis{_GAP}(?P<word>provision)(?!\w)", re.IGNORECASE)
+_THAT_ONE = re.compile(
+    rf"\b(?:in|to|of|under|by|with){_GAP}that{_GAP}"
+    r"(?P<word>(?:sub[-‐‑]?)?(?:clause|section|paragraph|article)|schedule|annex|exhibit|appendix)(?!\w)"
+    r"(?![ \t\xa0]+(?:[\d(]|of\b|[A-Z]))"
+)
+# "including the attached Exhibits"
+_ALL_ATTACHED = re.compile(
+    rf"\b(?:the|its|all|any|said|these|and|or|attached){_GAP}(?P<list>(?P<word>schedules|exhibits|annexes"
+    r"|annexures|appendices|attachments))(?![\w’'-])(?![ \t\xa0]*(?:[\d(]|[A-Z]{1,2}\b))",
+    re.IGNORECASE,
+)
+_SINGULAR = {
+    "schedules": "schedule",
+    "exhibits": "exhibit",
+    "annexes": "annex",
+    "annexures": "annex",
+    "appendices": "appendix",
+    "attachments": "attachment",
+}
+# "the third article"
+_ORDINAL_CLAUSE = re.compile(
+    rf"\bthe{_GAP}(?P<id>{'|'.join(ORDINALS)}){_GAP}(?P<word>article|section|clause|paragraph)(?!\w)"
+    r"(?!\s+of\s+(?:the|an?|each|such)\s+(?-i:[a-z]))",  # "the first section of the road"
+    re.IGNORECASE,
+)
+# "the first paragraph of this Agreement" is the opening, before any number.
+_OPENING = re.compile(
+    r"\s+(?:hereof|hereto|above|of\s+(?:this|the)\s+"
+    r"(?:agreement|amendment|contract|deed|lease|letter|licen[cs]e|plan))\b",
     re.IGNORECASE,
 )
 _IN_ARTICLE = re.compile(r"\bArticle\s+[IVXL\d]+,\s+$")  # "Article II, section E"
@@ -98,12 +138,13 @@ _THE_ONLY = re.compile(
 _PLAIN = r"(?:\d{1,2}(?:\.\d{1,2})+(?:\([a-z]{1,3}\))*|\d{1,2}\.[a-z](?!\w))"
 # "as specified in 7.1.1", "in accordance with 8.2 or 8.3"
 _NUMBER_ALONE = re.compile(
-    rf"\b(?:in|with|under|to|by|where|per)[ \t\xa0]+(?P<list>{_PLAIN}"
+    rf"\b(?:in|with|under|to|by|where|per|(?:virtue|breach|provisions|terms) of)"
+    rf"[ \t\xa0]+(?P<list>{_PLAIN}"
     rf"(?:(?:,[ \t\xa0]*|,?[ \t\xa0]+(?:and|or)[ \t\xa0]+){_PLAIN})*)"
     r"(?![\w%.]?[\w%]|[ \t\xa0]*(?:%|per[ \t]?cent|million|billion|times|[a-z]{0,2}m\b|hours|days"
     r"|months|years|acres|miles|metres|feet|x\b))"
 )
-_WORD_LABEL = re.compile(rf"(?:{_WORD})\b", re.IGNORECASE)
+_WORD_LABEL = re.compile(rf"(?:{_WORD}|{'|'.join(ORDINALS)})\b", re.IGNORECASE)
 _ATTACHMENT_LABEL = re.compile(
     rf"[\"“']?(?P<id>\d{{1,3}}(?:[.-]\d{{1,3}})*(?:[A-Z](?![A-Za-z]))?{_MARK}*"
     rf"|[IVXL]{{1,6}}(?![\w])"
@@ -132,7 +173,7 @@ _BLANK = re.compile(r"[ \xa0]{0,2}(?:\[\s*(?:[•●_.…]|\s|\d?X)*\s*\]|_{2,}|
 _LOOSE = re.compile(
     rf"\b(?:in|to|under|of|by|with|per|and|or|through){_GAP}(?P<list>\((?:[a-z]{{1,2}}"
     rf"|[ivxl]{{3,5}}|\d{{1,2}}|[A-Z])\)"
-    rf"(?:{_GAP}(?:,|and|or|,{_GAP}(?:and|or)){_GAP}\((?:[a-z]{{1,2}}|[ivxl]{{3,5}}|\d{{1,2}}"
+    rf"(?:{_WIDE}(?:,|and|or|,{_WIDE}(?:and|or)){_WIDE}\((?:[a-z]{{1,2}}|[ivxl]{{3,5}}|\d{{1,2}}"
     rf"|[A-Z])\)){{0,4}}){_GAP}(?:immediately{_GAP})?(?:above|below|hereof)\b"
 )
 _ERROR = re.compile(r"Error! (?:Reference source not found|Bookmark not defined)\.?", re.IGNORECASE)
@@ -174,11 +215,15 @@ class Mention:
     items: list[Item] = field(default_factory=list)
     this: bool = False
     bare: bool = False  # "this Section", with no number
+    sub: bool = False  # "this sub-clause", one level below "this clause"
     blank: bool = False  # "Section [●]"
     container: Mention | None = None  # "Schedule 2" in "paragraph 3 of Schedule 2"
     of_term: tuple[int, int] | None = None  # "Plants" in "of the definition of Plants"
     outer: bool = False  # it is the container of another mention
     silent: bool = False  # "the Schedule", with no number: a container and nothing more
+    back: bool = False  # "that clause": the one cited just before
+    ordinal: bool = False  # "the third article", kept only when there is one
+    every: bool = False  # "the Exhibits", all there are
     step: int = 0  # -1 for "the foregoing paragraph", 1 for "the following paragraph"
     foreign: bool | None = None  # a model says whether it cites a law or another document
     main: bool = False  # "Section 2 of this Agreement": the body, not the schedule it is in
@@ -199,7 +244,7 @@ _DOT_IN_LIST = re.compile(r"(?<=\d)\.(?=[ \t]?[–—-][ \t]?\d+\.\d)")
 
 
 def _clean(label: str) -> str:
-    return re.sub(r"\s+", "", label).strip("\"“”'").rstrip(".")
+    return re.sub(r"\s+", "", label).replace(".)", ")").strip("\"“”'").rstrip(".")
 
 
 @lru_cache(maxsize=4096)
@@ -434,15 +479,20 @@ def mention_in(text: str, start: int, end: int) -> Mention | None:
     return None
 
 
+def _not_cited(word: str, label: str, before: str) -> bool:
+    """Whether "point" or "proviso" is an ordinary word here, as in "percentage points"."""
+    return word[:3].lower() in {"poi", "pro"} and (
+        not re.match(r"[\d(]", label) or word[0].isupper() or _SCORE.search(before) is not None
+    )
+
+
 def find_mentions(text: str) -> list[Mention]:
     """Every place that cites a provision by number, by letter or as "this Section"."""
     out: list[Mention] = []
     footers = page_footers(text)
     done = 0
     for m in _KEYWORD.finditer(text):
-        if m.start() < done:
-            continue
-        if text.startswith("§", m.end()):
+        if m.start() < done or text.startswith("§", m.end()):
             continue
         keyword, word = _keyword_of(m), m[0]
         before = text[max(0, m.start() - 24) : m.start()]
@@ -456,11 +506,26 @@ def find_mentions(text: str) -> list[Mention]:
                 done = blank.end()
             elif word[1:2] == "o" and word[0] in "cC":
                 continue
-            elif this and keyword not in {"part", "item", "rule"} and not _is_plural(word):
-                out.append(Mention(m.start(), m.end(), keyword, this=True, bare=True))
+            elif (
+                this
+                and keyword not in {"part", "item", "rule"}
+                and not _is_plural(word)
+                and word.lower() != "point"  # "at this point"
+            ):
+                out.append(
+                    Mention(
+                        *m.span(),
+                        keyword,
+                        this=True,
+                        bare=True,
+                        sub=word[:3].lower() == "sub",
+                    )
+                )
             continue
         start, end, label = first
         if m.start() in footers:
+            continue
+        if _not_cited(word, label, before):
             continue
         if keyword in {"part", "item"} and not word[0].isupper() and not re.match(r"[\d(]", label):
             continue
@@ -522,9 +587,25 @@ def _unusual(text: str, spans: list[tuple[int, int]]) -> list[Mention]:
     for m in _NEIGHBOUR.finditer(text):
         i = bisect.bisect_right(spans, (m.end(), len(text))) - 1
         if i < 0 or spans[i][1] <= m.start("word"):
-            step = 1 if m["way"].lower() in {"following", "next"} else -1
+            step = 1 if m["way"].lower() in {"following", "next", "succeeding"} else -1
             word = m["word"].lower()
-            out.append(Mention(m.start("way"), m.end(), word, bare=True, step=step))
+            sub = m["sub"] is not None
+            out.append(Mention(m.start("way"), m.end(), word, bare=True, sub=sub, step=step))
+    for m in _THIS_PROVISION.finditer(text):
+        out.append(Mention(*m.span("word"), "provision", this=True, bare=True))
+    for m in _THAT_ONE.finditer(text):
+        word = re.sub(r"^sub[-‐‑]?", "", m["word"])
+        out.append(Mention(*m.span("word"), word, bare=True, back=True))
+    for m in _ORDINAL_CLAUSE.finditer(text):
+        value = str(ORDINALS[m["id"].lower()])
+        span = m.start("id"), m.end()
+        word = m["word"].lower()
+        if word == "paragraph" and _OPENING.match(text, m.end()):
+            continue
+        out.append(Mention(*span, word, [Item(*span, value, word)], ordinal=True))
+    for m in _ALL_ATTACHED.finditer(text):
+        span = m.span("word")
+        out.append(Mention(*span, _SINGULAR[m["word"].lower()], bare=True, every=True))
     if _ONLY_TITLE.search(text):
         for m in _THE_ONLY.finditer(text):
             word = m["word"].lower().removesuffix("ure")
@@ -586,6 +667,8 @@ _RANK = {
 
 
 def _below(inner: str, outer: str) -> bool:
+    if "provision" in {inner, outer}:  # "this provision" has no level of its own
+        return False
     if outer in ATTACHMENTS:
         return True
     if inner in ATTACHMENTS:

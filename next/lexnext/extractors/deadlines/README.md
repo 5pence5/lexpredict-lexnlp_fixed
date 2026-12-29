@@ -119,7 +119,7 @@ A date with a blank ("this __ day of May 2021") is not in the list when it has n
 | ... with the right length, direction, limit and event | 96.6 | **90.2** |
 | Deadline without a length ("promptly after X"): fully right | 94.7 | 74.1 (only 26 examples) |
 | Dates | 98.9 | 96.7 |
-| Repeating times | 94.0 | 96.9 |
+| Repeating times | 92.5 | 95.5 |
 
 The tuning half is current. The test half was not measured again after `period.event`, blanks and lists of periods were added. It was measured four times, totals only, the last time with the same result as the third: before two independent reviews (88.3 for fully right), after their findings were fixed (89.8), and after the check of due dates below. The 95% interval is about 85 to 94. The event counts as right when it shares at least half its words with the label; with exactly the same words the figure is 85.5.
 

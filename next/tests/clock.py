@@ -154,6 +154,10 @@ def check_growth[T, R](
     # Processor time decides, on Windows too.
     quick, slow = (least_seconds(partial(run, value), enough=_ENOUGH) for value in (short, long))
     growth = min(growth, slow / quick / times)
+    if growth > limit and slow < _LONG:  # one step, as above, or more?
+        further = least_seconds(partial(run, text(small * times * _FURTHER)), enough=_ENOUGH)
+        if further / slow / _FURTHER <= limit:
+            return result
     assert growth <= limit, (
         f"{what}: the cost for each unit of length grew {growth:.1f} times, from {small} "
         f"({quick * 1000:.1f} ms) to {small * times} ({slow * 1000:.1f} ms)"
