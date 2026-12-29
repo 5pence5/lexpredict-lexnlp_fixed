@@ -92,6 +92,10 @@ class Norm(Fact):
     conditions: tuple[Range, ...] = ()
     exceptions: tuple[Range, ...] = ()
     timing: tuple[Range, ...] = ()
+    falls_on: tuple[str, ...] = ()
+    """The parties who must, may or need not act, if a model worked them out. Holds party ids."""
+    owed_to: tuple[str, ...] = ()
+    """The parties on the other side, worked out in the same way."""
 
 
 def joined_actions(norms: tuple[Norm, ...]) -> dict[str, Range]:

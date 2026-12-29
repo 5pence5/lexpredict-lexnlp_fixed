@@ -169,3 +169,71 @@ def test_clause_12_follows_11_and_not_11e() -> None:
     inside = {c.full: by_id[c.parent].full for c in clauses if c.parent}
     assert inside == {f"11{x}": "11" for x in "abcde"}
     assert [c.full for c in clauses if not c.parent] == ["10", "11", "12", "13"]
+
+
+@pytest.mark.parametrize(
+    ("text", "words"),
+    [
+        ("1. The Club follows paragraphs 2.4 and 3.6 of the Guidelines.\n", ["2.4", "3.6"]),
+        ("1. The Club meets the Rowing Standards (§§ 3.2, 4.1).\n", ["3.2", "4.1"]),
+        (
+            "1. The General Conditions apply, with these changes:\n(a) Section 3.08 is deleted;\n"
+            "(b) Section 9.02 is changed.\n\n2. Section 7.09 applies.\n",
+            ["3.08", "9.02"],
+        ),
+    ],
+)
+def test_numbers_of_other_documents(text: str, words: list[str]) -> None:
+    assert [w for w, status, _ in cited(text) if status == "external"] == words
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "1. The Club builds Part C.2 of the Project.\n",
+        "CONTENTS\nSECTION 9: Consultation Plans 51\nSECTION 10: General Matters 52\n1. Talks.\n",
+        "Clause (4) - Records\nThe Club keeps records.\nClause (5) - Reports\nIt sends reports.\n",
+    ],
+)
+def test_projects_contents_and_headings(text: str) -> None:
+    assert cited(text) == []
+
+
+def test_part_b_of_a_schedule_with_lettered_headings() -> None:
+    text = (
+        "1. The Club follows Part B of the Schedule.\n\nSCHEDULE\n\nA. Goods\n1. Goods are new.\n"
+        "2. Prices are fixed.\n\nB. Works\n1. Works are bought by tender.\n"
+    )
+    assert ("B", "resolved") in [(w, s) for w, s, _ in cited(text)]
+
+
+def test_sections_a_to_j_that_each_restart_at_one() -> None:
+    names = [
+        "Duties",
+        "Term",
+        "Fees",
+        "Reports",
+        "Records",
+        "Cover",
+        "Notices",
+        "Taxes",
+        "General",
+        "Signing",
+    ]
+    text = "Agency\n\n" + "".join(
+        f"{letter}. {name.upper()}\n\n1. The Agent works.\n\n2. The Agent reports.\n\n"
+        for letter, name in zip("ABCDEFGHIJ", names, strict=True)
+    )
+    clauses = analyze(text).clauses
+    assert [c.full for c in clauses if c.parent is None and c.full[0] == "("] == [
+        f"({letter})" for letter in "ABCDEFGHIJ"
+    ]
+    eighth = next(c for c in clauses if c.full == "(H)")
+    last = next(c for c in clauses if c.full == "2" and c.start > eighth.start)
+    assert text[last.end :].strip().startswith("I. GENERAL")
+
+
+def test_roman_list_under_section_h() -> None:
+    letters = "".join(f"{c}. PART {c}\n\n1. The Agent works.\n\n" for c in "ABCDEFG")
+    text = f"{letters}H. TAXES\n\n1. The Agent pays:\n\nI. FIRST\n\nII. SECOND\n\nIII. THIRD\n"
+    assert "(I)" not in {c.full for c in analyze(text).clauses if c.parent is None}

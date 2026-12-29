@@ -11,7 +11,7 @@ from __future__ import annotations
 import re
 from bisect import bisect_left, bisect_right
 from collections import Counter, defaultdict
-from collections.abc import Iterable, Iterator
+from collections.abc import Callable, Iterable, Iterator
 from dataclasses import dataclass, replace
 from datetime import date as calendar_date
 from decimal import Decimal
@@ -43,6 +43,7 @@ from .facts import (
 from .fit import is_time_of_term
 from .intervals import Within
 from .price_lists import payment_times
+from .regular import listed_days, regular_times
 from .timing import (
     BILLING_POINT,
     CHECK_CLOCK,
@@ -146,7 +147,7 @@ _PROMPT: Final = (
     r"|in\s+a\s+timely\s+(?:manner|fashion)|on\s+a\s+timely\s+basis)"
 )
 _SOON: Final = re.compile(rf"\s*(?:{_PROMPT}|as\s+soon\s+as)\b", re.I)
-"""Limits that give no number. "Monthly" and "in advance" say when, but set no limit."""
+"""Limits that give no number. For "monthly" and the like see ``regular.py``."""
 _BILLING: Final = re.compile(
     r"(?:pay(?!\s+(?:attention|regard|heed|tribute)\b)|invoice|bill|remit"
     r"|be\s+(?:paid|payable|invoiced|billed)"
@@ -469,6 +470,20 @@ def _inside(ordered: list[Range], place: Range) -> Iterator[Range]:
     return (pair for pair in ordered[first:last] if pair[1] <= place[1])
 
 
+def _party_ids(parties: tuple[Party, ...]) -> Callable[[tuple[str, ...]], tuple[str, ...]]:
+    """Return a function that finds parties by name. If one name is unknown, it finds nobody."""
+    owners: dict[str, set[str]] = defaultdict(set)
+    for party in parties:
+        for name in (party.name, *party.aliases):
+            owners[_full_name(name)].add(party.id)
+
+    def find(names: tuple[str, ...]) -> tuple[str, ...]:
+        ids = [owners.get(_full_name(name), set()) for name in names]
+        return tuple(next(iter(i)) for i in ids) if all(len(i) == 1 for i in ids) else ()
+
+    return find
+
+
 class _Reader:
     def __init__(self, result: ExtractionResult) -> None:
         self.result = result
@@ -509,11 +524,13 @@ class _Reader:
         terms = tuple(self.terms(parties))
         days = self.named_days(terms)
         uses = self.timed_uses(terms, days)
-        norms = tuple(self.timed(self.cured(tuple(self.norms())), uses))
+        norms = tuple(self.timed(self.cured(tuple(self.norms(parties))), uses))
         governments = {
             p.id for p in self.of("party") if getattr(p.value, "kind", "") == "government"
         }
         first_line = next((line.strip() for line in self.text.splitlines() if line.strip()), "")
+        limits = list(self.deadlines(norms, terms, uses, days))
+        limits += self.regular(norms, _Ranges(d.range for d in limits))
         facts = Facts(
             doc=doc,
             text=self.text,
@@ -523,7 +540,7 @@ class _Reader:
             terms=terms,
             references=tuple(self.references()),
             norms=norms,
-            deadlines=tuple(self.deadlines(norms, terms, uses, days)),
+            deadlines=tuple(limits),
             amounts=tuple(self.amounts()),
         )
         facts = with_appointment(facts)
@@ -718,7 +735,8 @@ class _Reader:
                 out += [(c.start, c.end) for c in children]
         return out
 
-    def norms(self) -> Iterator[Norm]:
+    def norms(self, parties: tuple[Party, ...] = ()) -> Iterator[Norm]:
+        named = _party_ids(parties)
         events = self.default_events()
         for kind, norm_kind in _NORMS.items():
             for item in self.of(kind):
@@ -741,6 +759,8 @@ class _Reader:
                     conditions=self.parts(item, "condition"),
                     exceptions=self.parts(item, "exception"),
                     timing=self.parts(item, "timing"),
+                    falls_on=named(getattr(item.value, "parties", ())),
+                    owed_to=named(getattr(item.value, "owed_to", ())),
                 )
 
     def service_times(self) -> Iterator[Range]:
@@ -1038,6 +1058,25 @@ class _Reader:
                     if read is not None and read.range not in done:
                         done.add(read.range)
                         yield read
+
+    def regular(self, norms: tuple[Norm, ...], taken: _Ranges) -> Iterator[Deadline]:
+        """Read "monthly" and the like, and the days in a list that a duty announces."""
+        dates = {(f.start, f.end): f for f in self.dates.items if f.kind == "date"}
+        days = sorted(dates)
+        listed = {d for n in norms for d in listed_days(self.text, n, days)}
+        for day in sorted(listed):
+            if not taken.touches(day):
+                yield self.plain(day, dates[day])
+        for start, end in regular_times(self.text, (n.range for n in norms)):
+            if not taken.touches((start, end)):
+                yield Deadline(
+                    id=f"time-{start}-{end}",
+                    start=start,
+                    end=end,
+                    confidence=0.7,
+                    rule="graph.timing",
+                    relation="within",
+                )
 
     def timing_part(self, part: Range, defined: _Ranges) -> Deadline | None:
         """Read an otherwise unaccounted timing phrase from a duty."""

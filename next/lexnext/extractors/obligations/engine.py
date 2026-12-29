@@ -869,7 +869,7 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
             ref = (
                 d.subj.promisor
                 if d.subj and d.subj.promisor and d.subj.promisor != d.bearer
-                else last
+                else self._supposed_person(d) or last
             )
             if self._low(d.bearer[0]) == "such" and self._low(d.bearer[1] - 1) not in (
                 "party",
@@ -934,6 +934,18 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
                     )
                 )
         return out, last
+
+    def _supposed_person(self, d: Draft) -> tuple[int, int] | None:
+        """Find the member in "If a member is ill, they may send a deputy"."""
+        if not d.bearer or self._low(d.bearer[0]) != "they":
+            return None
+        for p in d.fronted:
+            k = p.a + 1
+            if p.kind == "condition" and self._low(k) in ("a", "an", "any", "each", "the"):
+                e = self.people.full_phrase(k, p.b)
+                if e and e < p.b:
+                    return k, e
+        return None
 
     def _exempt_object(self, d: Draft, it: Item, n: int, resolved: Span | None) -> Norm:
         """Stop before a separate clause, keeping an item's own exclusions with it."""

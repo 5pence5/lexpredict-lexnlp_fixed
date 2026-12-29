@@ -115,7 +115,7 @@ extractor = ObligationExtractor("path/to/folder")  # the same, for a registry of
 
 `GuessExtractor` in `plugin.py` gives the model's guesses on their own, unsure ones included, for code that weighs several sources.
 
-The model leads. It decides what is a norm and where the words are. What the rules found needs a lower score to stay (0.4 instead of 0.5), and items of a list need hardly any. The rules also name the actor, because they look back through lists and sentences, and they find the consequences. Norms that only the model found have the rule `model`. The rules alone are far faster.
+The model leads. It decides what is a norm and where the words are. What the rules found needs a lower score to stay (0.3 instead of 0.35), and items of a list need hardly any. The rules also name the actor, because they look back through lists and sentences, and they find the consequences. Norms that only the model found have the rule `model`. The rules alone are far faster.
 
 For a repeated prediction at the same verb, the combined reader takes the highest score. On a match it keeps negative wording from the rules and can restore a time limit that the model shortened or omitted. Other conditions can still be missed. Review the surrounding clause before relying on a duty or permission. Invalid probabilities, incompatible score dimensions and spans outside the text raise errors.
 
@@ -128,19 +128,33 @@ Contracts often do not say who has to act: "you shall", "payment shall be made",
 ```python
 norm.value.parties  # ('Birch plc',)
 norm.value.parties_named  # False: the text did not name it, so it was worked out
+norm.value.owed_to  # ('Acme Ltd',): the other side
 norm.value.actor  # 'Birch plc' where the text says "you", "it" or nothing. Otherwise the text's own words
 ```
 
-- Where the text names one party, its words decide. Otherwise the network does.
+- Where the text names one party, its words decide. So do "the party of the second part", "all parties" and two names joined by "and". Otherwise the network does.
+- A person whom the text names but the list lacks, such as "the Harbour Inspector", is given in the text's own words. "You" and "we" are given as they stand if nobody in the list fits.
+- `owed_to` is the party that the words name as the one who benefits. If they name none, it is the other one of two parties, or among more the ones with the most duties and rights. That is a rule of thumb, right for about six in ten of the norms that are found.
 - "You" and "we" are the same party all through a contract, so all places where they are used are weighed together.
-- The parties come from the extractor in your registry that finds kind `party`, or else from the rules in `extractors/parties`. If that gives fewer than two, the actors that the norms themselves name join the list, such as the hirer in "the hirer must". Any other party that was not found cannot be named here, so a better party reader helps.
-- `parties` is empty with the rules alone, and with a model folder that lacks the files `bearers.onnx` and `pairs.onnx`.
+- The parties come from the extractor in your registry that finds kind `party`, or else from the rules in `extractors/parties`. If that gives fewer than two, the actors that the norms themselves name join the list, such as the hirer in "the hirer must". A better party reader helps most.
+- `parties` and `owed_to` are empty with the rules alone, and with a model folder that lacks the files `bearers.onnx` and `pairs.onnx`.
 
 ### Agreement with AI labels
 
 No person has checked these labels, so none of this is accuracy.
 
-**Which party.** Every contract was read by copies of the networks that had not been trained on it. These are the norms that were found and whose labels name a party. The settings were chosen on some of these contracts, so expect a little less.
+**Which party, version 3.20 against 3.18.** The 124 varied contracts described below, 4,045 labelled norms, read by copies of the networks that had not seen them. Norms that were missed count as wrong. Some of these contracts were used to choose the rules, so expect a little less.
+
+| Exactly the labelled parties, of all norms | 3.18 | 3.20 | 3.20, of the norms found |
+| --- | --: | --: | --: |
+| With the list that the party rules find | 38.4% | 41.9% | 55.4% |
+| With the list from a trained party reader | 47.6% | 51.2% | 67.7% |
+| With the labelled list of parties | 55.8% | 55.9% | 73.9% |
+| To whom it is owed, trained party reader | not given | 46.4% | 61.4% |
+
+With a perfect list the new rules change nothing, so they make up for gaps in the list. The lower thresholds find more norms (75.6% instead of 73.6%), and slightly fewer of those given are labelled (83.9% instead of 84.9%).
+
+**Which party, versions 3.0 and 3.1.** Every contract was read by copies of the networks that had not been trained on it. These are the norms that were found and whose labels name a party. The settings were chosen on some of these contracts, so expect a little less.
 
 | Exactly the labelled parties | 138 contracts, 3,800 norms | 124 more varied contracts, 2,930 norms |
 | --- | --: | --: |

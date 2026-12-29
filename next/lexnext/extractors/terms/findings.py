@@ -920,6 +920,9 @@ def _definitions(
             counter.count(form) for form in _respelled(d.term)
         ):
             continue
+        small = d.term.lower() if " " in d.term else ""
+        if small and (counter.count(small) or counter.count(singular(small))):
+            continue  # "the repair yard", for the Repair Yard
         report.add(
             "unused_term",
             "warning",
@@ -1273,6 +1276,7 @@ def _undefined(
     )
     lower_forms = {tuple(w.lower() for w in key(d.term)): d for d in definitions}
     plain = Counter(t.word for t in words)
+    given = _named_elsewhere(text)
     for phrase, places in seen.items():
         if len(places) < 2:
             continue
@@ -1281,6 +1285,12 @@ def _undefined(
         ):
             continue  # the same word is mostly written without a capital
         name = text[slice(*places[0])]
+        if (
+            " ".join(name.split()) in given
+            or _BODY.search(name)
+            or any(_LONGER.match(text, end) for _, end in places)
+        ):
+            continue
         near = lower_forms.get(tuple(w.lower() for w in phrase))
         extra = f' A similar term, "{near.term}", is.' if near else ""
         report.add(
@@ -1315,6 +1325,26 @@ _PUBLIC = frozenset(
         "European Union",
         "United Nations",
     }
+)
+
+
+def _named_elsewhere(text: str) -> set[str]:
+    """Names that stand in quotation marks, in brackets after a name, or open a table row."""
+    return {
+        " ".join((m["quoted"] or m["bracket"] or m["row"]).split()) for m in _GIVEN.finditer(text)
+    }
+
+
+_GIVEN = re.compile(
+    r"[\"“”‘’'](?P<quoted>[A-Z][^\"“”‘’'\n]{1,60})[\"“”‘’']"
+    r"|(?<=\w\s)\((?:the\s)?(?P<bracket>[A-Z][^()\n]{1,60})\)"
+    r"|^(?P<row>[A-Z][^\t\n]{1,60})\t",
+    re.MULTILINE,
+)
+_LONGER = re.compile(r"\s(?:on|for)\s[A-Z][\w-]+\s[A-Z]")  # "the Working Party on Rural Lakes"
+_BODY = re.compile(
+    r"\b(?:Council|Ministry|Department|Authority|University|Institute|Association|Agency|Board"
+    r"|Committee|Commission|Bank|Office|Union|Federation|Society|Government)$"
 )
 
 

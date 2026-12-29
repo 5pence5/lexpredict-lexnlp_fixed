@@ -125,6 +125,8 @@ An instruction that is conditional, partial or unclear is not applied. It goes i
 | `refers_to`, `overrides` | clauses to each other |
 | `amends`, `makes`, `changes` | an amendment to its contract and clauses |
 
+If the words of a duty name nobody, `bound` and `owed_to` use the parties that the obligations model worked out (rule `model`). In a contract of two parties, `owed_to` is otherwise the other one (rule `other_side`). `ask` treats only named ones as an answer to what a party is owed. A `due` link can also lead to words such as "monthly" or "in a timely manner", which have no `value` or `date`, and to each day of a list after "on the following dates:" (rule `listed`).
+
 Each link has the rule that made it, the words that support it and a `confidence`. **That confidence is a ranking set by hand, not a measured probability.**
 
 ## What follows if a duty is not performed
