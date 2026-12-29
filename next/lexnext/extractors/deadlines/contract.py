@@ -317,6 +317,10 @@ _ANOTHER_ONE: Final = re.compile(
 )
 _OPENING: Final = 3000
 # "Executed this 29th day of August, 2019", at the end of a contract with no date at its start.
+# "SIGNED for the Company under a resolution passed on 3 May 2031", "last updated on"
+_RESOLVED: Final = re.compile(
+    r"\b(?:resolution|passed|adopted|updated)\s{1,4}(?:dated|on|of)\s+(?:the\s+)?$", re.IGNORECASE
+)
 _SIGNED_ON: Final = re.compile(
     r"(?:(?:(?:^|\n)[^\S\n]*|[.\u201d\"]\s+)"
     r"(?-i:(?:Executed|Signed|Dated|Agreed|Made\s+and\s+executed)|EXECUTED|SIGNED|DATED|AGREED)\b"
@@ -457,7 +461,11 @@ def _agreement_date(text: str, dates: Sequence[DateMention]) -> AgreementDate | 
         if mention.value is None or plain_date(mention.value) is None:
             continue
         before = text[max(0, mention.start - 220) : mention.start]
-        if _SIGNED_ON.search(before) and not _ANOTHER_NAMED.search(before):
+        if (
+            _SIGNED_ON.search(before)
+            and not _ANOTHER_NAMED.search(before)
+            and not _RESOLVED.search(before)
+        ):
             return AgreementDate(mention, effective=False)
         if (
             (title := _TITLED.search(before))
