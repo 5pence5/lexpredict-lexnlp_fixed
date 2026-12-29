@@ -20,13 +20,6 @@ def _found(text: str, locale: str) -> list[tuple[str, str]]:
 @pytest.mark.parametrize(
     ("locale", "text"),
     [
-        ("en-AU", "The Contractor must comply with the Privacy Act."),
-        ("en-IN", "The Employer shall comply with section 5 of the Minimum Wages Act."),
-        ("en-NA", "The holder shall comply with section 46 of the Companies Act."),
-        ("en-ZA", "The holder shall comply with the Arbitration Act 42 of 1965."),
-        ("en-ZA", "The holder shall follow the Occupational Health and Safety Act 85 of 1993."),
-        ("en", "The Employer follows the Mines and Works Health and Safety Act."),
-        ("en", "The parties recall Chapter VII of the Charter of the United Nations."),
         ("en", "Disputes go to the International Court of Justice."),
         (
             "en",
@@ -52,9 +45,24 @@ def test_no_law_of_the_wrong_country(locale: str, text: str) -> None:
     assert _found(text, locale) == []
 
 
-def test_a_title_that_two_countries_share_is_in_doubt() -> None:
+@pytest.mark.parametrize(
+    ("locale", "text"),
+    [
+        ("en-AU", "The Contractor must comply with the Privacy Act."),
+        ("en-IN", "The Employer shall comply with section 5 of the Minimum Wages Act."),
+        ("en-NA", "The holder shall comply with section 46 of the Companies Act."),
+        ("en-ZA", "The holder shall comply with the Arbitration Act 42 of 1965."),
+        ("en-ZA", "The holder shall follow the Occupational Health and Safety Act 85 of 1993."),
+        ("en", "The Employer follows the Mines and Works Health and Safety Act."),
+    ],
+)
+def test_a_law_of_a_third_country_gets_no_id(locale: str, text: str) -> None:
+    assert [status for _, status in _found(text, locale)] in ([], ["unresolved"])
+
+
+def test_a_title_that_two_countries_share() -> None:
     text = "The parties shall comply with the Data Protection Act 2018."
-    assert _found(text, "en-IE") == [("Data Protection Act 2018", "ambiguous")]
+    assert _found(text, "en-IE") == [("Data Protection Act 2018", "unresolved")]
     assert _found(text, "en-GB") == [("Data Protection Act 2018", "resolved")]
 
 

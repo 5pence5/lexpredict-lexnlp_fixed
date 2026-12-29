@@ -31,7 +31,7 @@ from lexnext.core.model import (
     freeze_attributes,
     kind_matches,
 )
-from lexnext.core.overlap import longest
+from lexnext.core.overlap import settle
 from lexnext.core.planning import LinkStep, Plan, Planner, Step, reads
 from lexnext.core.plugins import (
     Candidate,
@@ -100,6 +100,9 @@ class Engine:
         self.codec = ValueCodec(dict(registry.codec.by_class), dict(registry.codec.by_tag))
         self._planner = Planner(registry)
         self._priorities = {i: spec.priority for i, spec in self._planner.extractors.items()}
+        self._fallbacks = frozenset(
+            i for i, spec in self._planner.extractors.items() if spec.fallback
+        )
         self._plans: dict[object, Plan] = {}
         self._use_triggers = True
 
@@ -364,11 +367,13 @@ class _Run:
         if done is None:
             free: list[Extraction[object]] = []
             competing: list[Extraction[object]] = []
+            spare: list[Extraction[object]] = []
             for plugin_id in ids:
                 exempt = self.options.overlaps == "all" or plugin_id in self.nested
                 items = self.found.get((kind, plugin_id), {}).values()
-                (free if exempt else competing).extend(items)
-            free += longest(competing, self.engine._priorities)
+                yields = plugin_id in self.engine._fallbacks
+                (free if exempt else spare if yields else competing).extend(items)
+            free += settle(competing, spare, self.engine._priorities)
             done = tuple(sorted(free, key=_order))
             self.resolved[(kind, ids)] = done
         return done

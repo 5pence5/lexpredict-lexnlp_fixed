@@ -32,6 +32,12 @@ _PAGE = re.compile(
     r"(?P<sep>,?\s*\bat\s*(?:pages?\s+|pp?\.\s*)?|,?\s*(?:¶¶?\s*|(?:par|para)\.\s*|No\.\s*)?)"
     r"(?P<page>\*?\d{1,3},\d{3}(?!\d)|\*?\d{1,7}|_{1,}|[—–]{1,3}|-{2,3})(?![\w]|\s?(?:d|th|nd|rd)\b)"
 )
+_NOMINATIVE = re.compile(
+    r"U\.?\s?S\.?\s?\(\d{1,2}\s(?:Dall|Cranch|Wheat|Pet|How|Black|Wall)\b\.?\)\s{0,3}(?P<page>\d{1,4})\b"
+)
+"""``5 U.S. (1 Cranch) 137`` stands on page 137, not on page 1."""
+_FIRST_YEAR = 1700
+_BY_NUMBER = frozenset({"state", "state_regional", "federal"})
 _WINDOW = 64
 _HYPHENED = Scanner(
     r"(?=[12])(?<![\w-])(?P<volume>(?:1[89]|20)\d\d)-(?P<rep>[A-Z][A-Za-z. ]{1,12})-(?P<page>\d{1,7})\b"
@@ -109,6 +115,21 @@ def find_hits(text: str) -> list[Hit]:
         if m.start() < last:
             continue
         window = text[m.end() : m.end() + _WINDOW]
+        early = _NOMINATIVE.match(window)
+        if early and (named := table.get("US")):
+            hits.append(
+                Hit(
+                    m.start(),
+                    m.end() + early.end(),
+                    m["volume"],
+                    int(early["page"]),
+                    named,
+                    False,
+                    False,
+                )
+            )
+            last = hits[-1].end
+            continue
         for p in _PAGE.finditer(window):
             written = window[: p.start()]
             if not p.start() or ";" in written:
@@ -121,6 +142,8 @@ def find_hits(text: str) -> list[Hit]:
                 editions = table.get(_mend(key))
             if editions is None:
                 continue
+            if _is_noise(m, written, p["sep"], key, editions):
+                break
             page = p["page"]
             digits = page.replace(",", "").lstrip("*")
             if not digits.isdigit() and not re.fullmatch(r"_+|[—–-]+", page):
@@ -171,6 +194,30 @@ def find_hits(text: str) -> list[Hit]:
             continue
         kept.append(hit)
     return kept
+
+
+def _is_noise(
+    volume: re.Match[str], written: str, sep: str, key: str, editions: tuple[Edition, ...]
+) -> bool:
+    """Say whether a number, letters and a number are no volume, reporter and page.
+
+    ``1979 P.A. 12`` is an act of Michigan, ``2001, S.O. 2001`` one of Ontario, and a scan reads
+    clause 8.4.2 as ``8 A .2``. No reporter below has come to volume 1700.
+    """
+    number = volume["volume"]
+    if (
+        number.isdigit()
+        and int(number) >= _FIRST_YEAR
+        and (
+            key == "PA"
+            or all(
+                e.type in _BY_NUMBER and not e.flags & {"neutral", "year-volume", "hyphen"}
+                for e in editions
+            )
+        )
+    ):
+        return True
+    return len(key) == 1 and not (written + sep)[-1:].isspace()
 
 
 def _mend(key: str) -> str:

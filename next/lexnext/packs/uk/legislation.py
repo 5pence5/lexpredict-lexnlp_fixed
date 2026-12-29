@@ -9,6 +9,7 @@ from bisect import bisect_left, bisect_right
 from collections.abc import Iterable, Iterator
 from dataclasses import dataclass, replace
 from importlib.resources import files
+from typing import Final
 
 from lexnext import (
     Candidate,
@@ -21,6 +22,7 @@ from lexnext import (
 )
 from lexnext.scanning import Scanner
 
+from ..countries import country_of
 from ..homeland import Land, land
 from .layout import closed_up, latest_date
 from .pinpoints import (
@@ -652,6 +654,8 @@ def _titles(text: str, table: TitleTable) -> Iterator[_Mention]:
         if text[words[-1][0] :].startswith(('"', "\u201c")):
             continue
         found = _lookup(words, year, table)
+        if found and _torn(text, found[0], match.start()):
+            continue
         if found and _LONGER_TITLE.match(text, match.end()):
             continue  # "the Financial Services and Markets Act 2000 (X) Order 2001" is the Order
         if found:
@@ -666,6 +670,11 @@ def _titles(text: str, table: TitleTable) -> Iterator[_Mention]:
                     near = table.by_loose_title(normalise_title(text[start : match.end()]))
                 rule = "title-near" if near else "title-unknown"
                 yield _Mention(start, match.end(), rule, near, year=year)
+
+
+def _torn(text: str, start: int, end: int) -> bool:
+    """Say whether a title begins inside brackets: "(Prevention and Control of Pollution) Act 1974"."""
+    return text.count(")", start, end) > text.count("(", start, end)
 
 
 def _is_foreign_name(text: str, start: int, end: int) -> bool:
@@ -900,6 +909,95 @@ def _unsettled(text: str, mentions: list[_Mention]) -> frozenset[str]:
         ):
             settled.update(mention.works)
     return frozenset(named - settled)
+
+
+_ENGLISH_LAW: Final = frozenset(
+    [
+        "ag",
+        "au",
+        "bb",
+        "bd",
+        "bm",
+        "bs",
+        "bw",
+        "bz",
+        "ca",
+        "cy",
+        "dm",
+        "fj",
+        "gd",
+        "gh",
+        "gi",
+        "gm",
+        "gy",
+        "hk",
+        "ie",
+        "in",
+        "jm",
+        "ke",
+        "ki",
+        "ky",
+        "lc",
+        "lk",
+        "ls",
+        "mt",
+        "mu",
+        "mw",
+        "my",
+        "na",
+        "ng",
+        "nr",
+        "nz",
+        "pg",
+        "pk",
+        "sb",
+        "sc",
+        "sg",
+        "sl",
+        "sz",
+        "to",
+        "tt",
+        "tv",
+        "tz",
+        "ug",
+        "vg",
+        "vu",
+        "ws",
+        "za",
+        "zm",
+        "zw",
+    ]
+)
+"""Countries whose own acts are named in the same way: "the Arbitration Act 1996" of New Zealand."""
+_ONLY_BRITISH: Final = re.compile(
+    r"\b(?:Companies\s{1,3}Act\s{1,3}2006|Bribery\s{1,3}Act\s{1,3}2010|Modern\s{1,3}Slavery\s{1,3}Act\s{1,3}2015"
+    r"|Unfair\s{1,3}Contract\s{1,3}Terms\s{1,3}Act\s{1,3}1977|Financial\s{1,3}Services\s{1,3}and\s{1,3}Markets"
+    r"|Contracts\s{1,3}\(Rights\s{1,3}of\s{1,3}Third\s{1,3}Parties\)\s{1,3}Act,?\s{1,3}1999|Law\s{1,3}of\s{1,3}Property"
+    r"|Senior\s{1,3}Courts|Interpretation\s{1,3}Act\s{1,3}1978|Insolvency\s{1,3}Act\s{1,3}1986|Misrepresentation\s{1,3}Act\s{1,3}1967)\b"
+    r"|\((?:England|Scotland|Wales|Northern\s{1,3}Ireland|United\s{1,3}Kingdom)\b|\bEtc\b"
+)
+"""Acts that contracts name everywhere, and that no other country has with that year."""
+_IN_LONDON: Final = re.compile(r"\b(?:London|LMAA|LCIA|English|England)\b")
+_LONDON_REACH = 160
+
+
+def _own_acts(text: str, mentions: list[_Mention], locale: str) -> list[_Mention]:
+    """Leave out dated acts that a country with English law may well mean as its own."""
+    if country_of(text, locale).partition("-")[0] not in _ENGLISH_LAW:
+        return mentions
+    kept = {
+        work
+        for m in mentions
+        for work in m.works
+        if m.rule in {"number", "title-and-number"}
+        or _called_british(text, m.start, m.end)
+        or _ONLY_BRITISH.search(m.title or "")
+        or _IN_LONDON.search(text, max(0, m.start - _LONDON_REACH), m.end + _LONDON_REACH)
+    }
+    for m in mentions:
+        if m.works and m.rule != "foreign" and not kept.intersection(m.works):
+            m.rule, m.works = "foreign", ()  # "that Act" must not jump over it to an earlier one
+    return mentions
 
 
 def _goes_on_before(text: str, start: int) -> bool:
@@ -1443,7 +1541,7 @@ class UKLegislation:
 
     spec = ExtractorSpec(
         id="uk.legislation",
-        version="1.1.0",
+        version="1.2.0",
         kinds=frozenset({"citation.legislation", "citation.rule"}),
         locales=frozenset({"en"}),
         relations=frozenset({"citation.antecedent"}),
@@ -1463,6 +1561,8 @@ class UKLegislation:
         table = TITLES.get()
         country = _country(text, locale)
         mentions = _all_mentions(text, table, country)
+        if country == "other":
+            mentions = _own_acts(text, mentions, locale)
         unsettled = _unsettled(text, mentions) if country == "other" else frozenset[str]()
         provisions = _outside(find_provisions(text), mentions)
         starts = [p.start for p in provisions]

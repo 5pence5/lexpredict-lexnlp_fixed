@@ -70,6 +70,9 @@ class ExtractorSpec:
     """Every relation kind its links may have."""
     nested: bool = False
     """Whether its results may overlap others of the same kind, as sections do."""
+    fallback: bool = False
+    """Whether its results give way to any overlapping result of another extractor, even
+    a shorter one, unless that one is a reference that could not be resolved."""
     triggers: frozenset[str] | None = None
     """Skip the extractor when none of these is in the text. ASCII case is ignored."""
     priority: int = 0

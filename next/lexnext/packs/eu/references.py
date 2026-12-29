@@ -361,11 +361,13 @@ class ReferenceReader:
 
     # ------------------------------------------------------------ courts
 
-    def court_value(self, court: Court, text: str = "") -> ReferenceValue:
+    def court_value(self, court: Court, text: str = "", region: str = "") -> ReferenceValue:
         """Describe a court as a reference. The text tells whether it is one of another country."""
         above = {"cjeu": "eu", "eugc": "eu", "eucst": "eu", "echr": "int"}
         if court.id not in above:
-            meant = self._abroad.beside(text, court.start, court.end) or self._elsewhere(text)
+            meant = self._abroad.beside(text, court.start, court.end) or self._elsewhere(
+                text, region
+            )
             if meant and meant not in self._held:
                 return ReferenceValue(meant, "named", "unresolved", title=court.name)
         return ReferenceValue(
@@ -734,7 +736,8 @@ class ReferenceReader:
         words = re.findall(r"\w[\w-]*", before[-200:])
         if alias.casefold() in (w.casefold() for w in words[-5:]):
             return False
-        letters = [c.casefold() for c in alias.rstrip("s") if c.isalpha()]
+        # "AVV-X" is the edition X of the terms that AVV stands for.
+        letters = [c.casefold() for c in alias.partition("-")[0].rstrip("s") if c.isalpha()]
         first = None
         for word in reversed(words):
             if not letters:
@@ -838,22 +841,27 @@ class ReferenceReader:
 
     # ------------------------------------------------------------ joining provisions to laws
 
-    def find(self, text: str, words: Words | None = None) -> list[Mention]:
-        """List every reference, in the order of the text."""
-        return [self._as_abroad(text, m) for m in self._find(text, words)]
+    def find(self, text: str, words: Words | None = None, region: str = "") -> list[Mention]:
+        """List every reference, in the order of the text.
+
+        ``region`` is the country of the locale, such as ``sn`` for a French text from Senegal.
+        """
+        return [self._as_abroad(text, m, region) for m in self._find(text, words)]
 
     @staticmethod
     def _own_annex(chain: Chain, law: Instrument | None) -> bool:
         """Say whether this is "Annex B" with no law beside it: in a contract, an annex of its own."""
         return law is None and all(item.path[0][0] == "annex" for item in chain.items)
 
-    def _as_abroad(self, text: str, mention: Mention) -> Mention:
+    def _as_abroad(self, text: str, mention: Mention, region: str = "") -> Mention:
         """Take back the law of the own country where another country's is meant."""
         value = mention.value
         country = value.jurisdiction.partition("-")[0]
         if country not in self._held:
             return mention
-        meant = self._abroad.beside(text, mention.start, mention.end) or self._elsewhere(text)
+        meant = self._abroad.beside(text, mention.start, mention.end) or self._elsewhere(
+            text, region
+        )
         if meant is None or meant in self._held:
             return mention
         return replace(
@@ -868,12 +876,14 @@ class ReferenceReader:
             ),
         )
 
-    def _elsewhere(self, text: str) -> str | None:
+    def _elsewhere(self, text: str, region: str = "") -> str | None:
         """Return the country of the text if the pack does not hold its law."""
         if self._countries:
             return self._home(text)
         country = self._abroad.where(text)
-        return country.code if country else None
+        if country:
+            return country.code
+        return region if region and region not in self._held else None
 
     def _find(self, text: str, words: Words | None = None) -> list[Mention]:  # noqa: PLR0915
         places = Places(text)
