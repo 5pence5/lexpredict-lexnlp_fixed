@@ -141,6 +141,8 @@ def _labels(text: str, start: int, end: int) -> list[tuple[str, int, int]]:
             else clean(match[1])
         )
         label = re.sub(r"^(?:the|The|THE)\s+", "", label)
+        if label.count("(") > label.count(")"):
+            continue  # "the Contract(s)", which is no name for a party
         if label and not _NOT_LABEL.match(label) and len(label.split()) <= 6:
             out.append((label, match.start(1) + match[1].find(label.split()[0]), match.end(1)))
     return out
@@ -469,15 +471,26 @@ def _read_aliases(text: str, drafts: list[Draft], index: int, end: int) -> None:
                 draft.aliases.append(Alias(label, s, e, is_role(label)))
 
 
+_CALLED_THE = re.compile(
+    r"[^()\"“”;]{0,160}?,\s*(?:hereinafter|hereafter|herein)\s+(?:(?:referred\s+to|called|known)\s+)?(?:as\s+)?(?:the\s+)?[\"“](?:the\s+)?([A-Z][\w ]{2,30})[\"”]"
+)
+
+
 def _add_agency(text: str, draft: Draft, end: int) -> None:
     """Take the short name in "the United States of America, acting through the Park Service (NPS)"."""
     if not draft.name or not GOVERNMENT_RE.match(draft.name):
         return
     acting = re.compile(
-        r"(?i)\b(?:acting\s+(?:by\s+and\s+)?through|represented\s+by)\s+(?:the\s+)?"
+        r"(?i)\b(?:acting\s+(?:in\s+this\s+(?:matter|agreement|contract)\s+)?(?:by|(?:by\s+and\s+)?through)|represented\s+by)\s+(?:the\s+)?"
     ).search(text, draft.end, end)
     agency = read_name(text, acting.end(), end) if acting else None
     if agency is None:
+        return
+    # "acting by the Director of the Park Service, hereinafter referred to as the "Director""
+    called = _CALLED_THE.match(text, agency[1], end)
+    if called and "minister" not in called[1].lower() and not draft.aliases:
+        label = clean(called[1])
+        draft.aliases.append(Alias(label, *called.span(1), is_role(label)))
         return
     opened = text.find("(", agency[1], min(end, agency[1] + 60))
     if opened < 0:

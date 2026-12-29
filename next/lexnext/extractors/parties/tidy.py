@@ -68,6 +68,9 @@ _KIND_ONLY = re.compile(
     r"joint|stock|savings|bank|and|reinsurance|title|leasing|management|shipping|single|liability|listed|foreign|local|project|applicant)[\s\-]+)+"
     r"(?:company|corporation|limited|private)$"
 )
+# "[Corporation, Partnership, Sole Proprietorship, Limited Liability Company]"
+_FORM_KIND = r"(?:(?:general|limited|joint|public|private|non-?profit|professional|sole|limited\s+liability|joint\s+stock)\s+)*(?:corporation|partnership|proprietorship|proprietor|company|association|trust|joint\s+venture|individual)"
+_FORMS_ONLY = re.compile(rf"(?i){_FORM_KIND}(?:\s*(?:,|/|\bor\b|\band\b|,\s*or)\s*{_FORM_KIND})+")
 _COPY_MARK = re.compile(
     r"(?i)(?:public|official|certified)\s+copy\b|\d+\.\s+[A-Z ]+\s+OF\s+(?:NEW\s+)?COMPANY$"
 )
@@ -104,6 +107,8 @@ def _is_junk(text: str, draft: Draft) -> bool:
     if FORM_RE.fullmatch(name) or (
         _KIND_ONLY.fullmatch(re.sub(r"^\d+\.\s", "", name)) and not draft.aliases
     ):
+        return True
+    if _FORMS_ONLY.fullmatch(name):
         return True
     if _COPY_MARK.match(name) or re.fullmatch(r"[IVXivx]+\.", name):
         return True

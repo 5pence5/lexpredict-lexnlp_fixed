@@ -209,3 +209,29 @@ def test_witness_signs_for_nobody():
 def test_table_with_a_tab_between_role_and_name():
     text = "Job sheet\n\nClient\tMara Quill\nSupplier\tFenwick Paints Ltd\nPrice\t90\n"
     assert _read(text) == {"Mara Quill": "Client", "Fenwick Paints Ltd": "Supplier"}
+
+
+def test_blank_side_with_a_choice_of_forms():
+    text = (
+        "This Contract is made by and between the United States of America, acting in this matter "
+        "by the Warden of the Canal Service, through the Canal Service Regional Warden, Region 9, "
+        "hereinafter referred to as the “Warden”, and [Boatman Name], (hereinafter referred to as "
+        "“Boatman”), a [Corporation, Partnership, Sole Proprietorship, Limited Liability Company], "
+        "organized under the laws of the State of [state name].\n\n"
+        "The Warden may close the canal. The Boatman must keep the boats clean.\n"
+    )
+    result = extract_parties(text, title="")
+    assert [(p.name, [a.text for a in p.aliases]) for p in result.parties] == [
+        ("United States of America", ["Warden"]),
+        (None, ["Boatman"]),
+    ]
+    said = [text[m.start : m.end] for m in result.mentions_of(result.parties[0].id)]
+    assert sum("Warden" in words for words in said) >= 1
+
+
+def test_contracts_with_an_optional_plural_are_no_short_name():
+    text = (
+        "Deed between Fenwick Boats Ltd and Pellow Mills Ltd on all contracts between them "
+        "(“the Contract(s)”).\n"
+    )
+    assert not any(p.aliases for p in extract_parties(text, title="").parties)
