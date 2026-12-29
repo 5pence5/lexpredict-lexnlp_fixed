@@ -91,6 +91,20 @@ _TAILS: tuple[tuple[str, ...], ...] = (
     ("as",),
 )
 _NOTE_KINDS = word_set("explanatory drafting guidance drafter's")
+_SAMPLE = re.compile(
+    r"(?P<said>(?:(?<=[.;:(]\s)|(?<=[.;:(])|^[ \t]*)(?:for\s+example|by\s+way\s+of\s+(?:example|"
+    r"illustration)|for\s+(?:the\s+)?purposes?\s+of\s+illustration)\b)"
+    r"|^[ \t]*(?:(?:schedule|annex|exhibit|appendix|attachment)\s+\w{1,4}\s*[:.\u2013-]\s*)?"
+    r"(?:(?:worked|illustrative|sample)\s+(?:examples?|calculations?|computations?|invoices?|forms?"
+    r"|bills?)|examples?)\b(?:\s+\w{1,3}(?=[ \t]*[:\n])|\s+of\s+[^\n.;$]{1,50})?[ \t]*(?=:|\n|\Z)",
+    re.IGNORECASE | re.MULTILINE,
+)
+_SENTENCE_END = re.compile(r"[.](?=\s+[A-Z(\d]|\s*\Z)|\n\s*\n")
+_SAME_LINE = re.compile(r":[ \t]*\S")
+_LINES = re.compile(r"[^\n]*(?:\n|\Z)")
+_NEXT_PART = re.compile(
+    r"(?:schedule|annex|exhibit|appendix|section|article|part)\b|\d+(?:\.\d+)*[.)]?\s+[A-Z]", re.I
+)
 _LAWS = word_set("act directive regulations legislation")
 _NOT_A_CHARGE = word_set(
     "remedy purposes purpose exclude excluded excludes excluding not no without"
@@ -133,7 +147,31 @@ def note_places(reader: Reader) -> list[tuple[int, int]]:
         elif first < i and low(i + 1) in {":", "-", "\u2013"}:
             end = reader.text.find("\n", token.end)
             places.append((tokens[first].start, len(reader.text) if end < 0 else end))
-    return places
+    return sorted((*places, *_sample_places(reader.text)))
+
+
+def _sample_places(text: str) -> Iterator[tuple[int, int]]:
+    """Yield where worked examples and filled-in sample forms stand."""
+    if not any(w in text for w in ("ample", "AMPLE", "llustrat", "LLUSTRAT")):
+        return  # quicker than the pattern, and true of most contracts
+    done = 0
+    for m in _SAMPLE.finditer(text):
+        if m.start() < done:
+            continue
+        begin = done = m.end()
+        if m["said"]:  # "For example, if the rent is $900 ...": this sentence
+            stop = _SENTENCE_END.search(text, begin)
+            done = stop.start() + 1 if stop else len(text)
+        elif _SAME_LINE.match(text, begin):
+            done = text.find("\n", begin)  # "Example: the fee is $5"
+            done = len(text) if done < 0 else done
+        else:  # a heading, and the lines or the table under it
+            for line in _LINES.finditer(text, begin, begin + 6000):
+                words = line[0].strip()
+                if (not words and done > begin + 1) or _NEXT_PART.match(words):
+                    break
+                done = line.end() if words else done
+        yield m.start(), done
 
 
 def statutory_interest(reader: Reader) -> Iterator[tuple[int, int, Var]]:

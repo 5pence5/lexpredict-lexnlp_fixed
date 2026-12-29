@@ -98,7 +98,7 @@ class Amounts:
         self._language = language
         self.spec = ExtractorSpec(
             id=f"eu.values.{language}",
-            version=VERSION,
+            version="1.0.1",
             kinds=frozenset({"money", "percent", "date"}),
             locales=frozenset({language}),
         )

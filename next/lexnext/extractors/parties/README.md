@@ -119,6 +119,10 @@ the reader keeps its original name and position. A conflicting role prevents thi
 Two earlier uses of "North Harbour Suppliers" can then identify the same supplier by its full name
 without the legal ending.
 
+A block can also have no labels at all: a person, their job and the party, each on its own line. The
+reader takes these after a line such as "SIGNED", when the three lines stand together and the party's name is
+printed in full. The first line tells whether people stand above or below their party.
+
 ## Parties named only on signature pages
 
 A loan may say "the lenders party hereto" and name them only where they sign. `signing.py` reads those
@@ -320,6 +324,13 @@ scored again.
 `party.rules_agree` says whether the rules found a party too. Of those both found, 134 of 138 were
 right, and of those only the model found, 136 of 168. So check the second kind first. Parties that
 only the rules find are left out, because few of them are right.
+
+The code also tidies what a model says. "N/A" is no name, "insert full legal Supplier name" is a blank for the
+supplier, and "Alder Housing Agency (AHA)" is a name with a label. When the model gives only a group and the
+contract lists its members ("the States, being: ..." or "Prize Organizers means A, B and C"), the
+members take its place (`members.py`). On saved answers of the small model for 122 varied contracts,
+these steps gave 19 more right parties and lost none. All 19 were in the 60 contracts that we had read while
+writing them, so expect less on yours.
 
 ### Faster with llama.cpp
 

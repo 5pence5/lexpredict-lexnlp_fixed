@@ -8,6 +8,7 @@ both say which words decided.
 
 from __future__ import annotations
 
+import re
 from bisect import bisect_left, bisect_right
 from collections.abc import Sequence
 from dataclasses import dataclass
@@ -101,7 +102,16 @@ _BEFORE: dict[tuple[str, ...], tuple[str, str | None]] = {
     ("roughly",): ("approximately", None),
     ("circa",): ("approximately", None),
     ("estimated", "at"): ("approximately", None),
+    (">",): ("more_than", "at_most"),
+    ("<",): ("less_than", "at_least"),
+    ("≥",): ("at_least", None),
+    ("≤",): ("at_most", None),
+    (">", "="): ("at_least", None),
+    ("<", "="): ("at_most", None),
 }
+# Without these standing next to the amount, or before a colon, they point to a place in the text:
+# "as shown below: $5".
+_NEXT_TO = word_set("over under above about below")
 _AFTER: dict[tuple[str, ...], str] = {
     ("or", "more"): "at_least",
     ("or", "greater"): "at_least",
@@ -117,6 +127,12 @@ _AFTER: dict[tuple[str, ...], str] = {
 }
 _BEFORE_LAST = {phrase[-1] for phrase in _BEFORE}
 _LONGEST = max(map(len, _BEFORE))
+_LONGEST_ROW, _LONGEST_TABLE = 1000, 4000  # characters
+_LIMIT_HEADING = re.compile(
+    r"\s*(min(?:imum)?|max(?:imum)?)\b\.?"
+    r"(?:\s+(?:salary|pay|rate|wage|amount|fee|price|value))?\s*(?:\([^()]{0,12}\))?\s*",
+    re.IGNORECASE,
+)
 _CAP_NOUNS = {
     "maximum": "at_most",
     "cap": "at_most",
@@ -135,6 +151,7 @@ _DUTIES = word_set("shall will must may")
 _NOT_FORBIDDING = word_set(
     "apply prohibit include be prevent limit restrict affect constitute mean require extend have"
 )
+_MARKS = word_set("a b c d e f g h i j k ii iii iv v vi vii viii ix x")
 _LETTING = word_set("permit allow cause let suffer")
 
 # -------------------------------------------------------------------------------------- purposes
@@ -223,7 +240,21 @@ def _load_purposes() -> tuple[dict[str, list[tuple[tuple[str, ...], str, float]]
     return index, (*names, "other")
 
 
-_PHRASES, PURPOSES = _load_purposes()
+_PHRASES, _LEARNED = _load_purposes()
+# The model does not know the last three. The wording next to the amount decides them.
+PURPOSES = (*_LEARNED, "penalty", "grant", "contribution")
+# A purpose is possible only in a document that has a word for it somewhere.
+_EVIDENCE = {
+    "principal": r"loan|principal|\bnotes?\b|borrow|credit|advance|debt|mortgage|\blend|\bbonds?\b",
+    "rent": r"\brent|\bleas|tenan|landlord|occup|\bhir(?:e|ing)",
+    "royalty": r"royalt|licen[cs]|sales|revenue|receipts",
+    "interest": r"interest|libor|sofr|euribor|sonia|\brates?\b|annum|yield|coupon",
+    "commission": r"commission|broker|agent|referral|finder",
+    "tax": r"\btax|\bvat\b|\bgst\b|withh|\bdut(?:y|ies)|\blev(?:y|ies)",
+    "insurance": r"insur|polic|coverage|occurrence|indemn",
+    "audit": r"audit|underpa|understat|discrepan|inspect|shortfall|examin|under-?report",
+    "deposit": r"deposit|escrow|retain|retention|holdback|security|letters? of credit",
+}
 _REACH = 80
 _ASSUMING = word_set(
     "rate rates of is are assumed assumes to be being at a an the annual estimated forecast , : ("
@@ -238,6 +269,16 @@ _INSIDE = {
 }
 # Some purposes only fit one sort of figure: a sum of money is not a shareholding.
 _PERCENT_ONLY = frozenset({"ownership", "performance"})
+_BY_RULE = 0.95  # a guess: too few to measure
+_LINKS = word_set(
+    "of up to a an the amount sum in total maximum not exceed exceeding more than less shall must "
+    "be is at rate equal ( ) :"
+)
+_PENALTIES = word_set("penalty penalties fine fines")
+_OFFICIAL = word_set("civil administrative criminal statutory regulatory")
+_LENDER_FEES = word_set("commitment standby stand-by front-end arrangement")
+_BENEFITS = word_set("pension retirement provident superannuation security welfare benefit")
+_FUNDS = word_set("fund funds plan plans scheme schemes trust")
 
 
 class MeaningReader:
@@ -246,11 +287,14 @@ class MeaningReader:
     def __init__(self, reader: Reader, mentions: Sequence[Mention]) -> None:
         self.tokens = reader.tokens
         self.low = reader.low
+        self.text = reader.text
         self.inside: dict[int, int] = {}
         for m in mentions:
             for k in range(m.first, m.last):
                 self.inside[k] = m.first
         self.forms = {m.first: m.form for m in mentions}
+        self._words = ""  # the text in lower case, once it is needed
+        self._shown: dict[str, bool] = {}
         self.cues = self._purpose_cues()
 
     # ---- bounds
@@ -258,7 +302,38 @@ class MeaningReader:
     def bound(self, first: int, last: int) -> Cue:
         """Return which way the amount at these tokens limits."""
         cue = self._before(first) or self._after(last) or self._named_limit(first)
+        cell = self._cell(first)
+        if cell and (cue is None or self.tokens[cue.first].start < cell[0]):
+            # What is said on a line above holds for its own column only.
+            cue = self._column_limit(*cell) or (None if cue and cue.first < first else cue)
         return cue or self._shared(first) or self._over_list(first) or Cue("exact")
+
+    def _cell(self, first: int) -> tuple[int, int] | None:
+        """Return where the table row of an amount starts, and which column the amount is in."""
+        start = self.tokens[first].start
+        begin = self.text.rfind("\n", max(0, start - _LONGEST_ROW), start) + 1
+        row = self.text[begin:start]
+        if not begin or not ("\t" in row or "|" in row):
+            return None
+        return begin, row.count("|" if "|" in row else "\t")
+
+    def _column_limit(self, row: int, column: int) -> Cue | None:
+        """Read "Minimum" and "Maximum" over the columns of a table."""
+        above = self.text[max(0, row - _LONGEST_TABLE) : row].split("\n")[1:-1]
+        end = row - 1
+        for line in reversed(above):
+            begin = end - len(line)
+            cells = line.split("|" if "|" in line else "\t")
+            if len(cells) <= column or not line.strip():
+                return None
+            found = _LIMIT_HEADING.fullmatch(cells[column])
+            if found:
+                at = begin + sum(len(c) + 1 for c in cells[:column]) + found.start(1)
+                first = bisect_left(self.tokens, at, key=lambda t: t.start)
+                label = "at_least" if found[1][:3].casefold() == "min" else "at_most"
+                return Cue(label, first, first + 1)
+            end = begin - 1
+        return None
 
     def is_trigger(self, first: int) -> bool:
         """Tell "if 10% or more are returned", which sets something off, from a limit."""
@@ -322,8 +397,12 @@ class MeaningReader:
                 for size in range(min(_LONGEST, k + 1), 0, -1):
                     begin = k - size + 1
                     hit = _BEFORE.get(tuple(self.low(j) for j in range(begin, k + 1)))
+                    if hit and word == ">" and self._quotes_mail(begin):
+                        return None
                     if hit and not (
-                        steps > 1 and size == 1 and word in {"over", "under", "above", "about"}
+                        size == 1
+                        and word in _NEXT_TO
+                        and (self.low(k + 1) == ":" or (steps > 1 and word != "below"))
                     ):
                         plain, negated = hit
                         reach = 40
@@ -343,13 +422,18 @@ class MeaningReader:
             steps += 1
         return None
 
+    def _quotes_mail(self, i: int) -> bool:
+        """Tell whether ">" at token ``i`` opens a line of a quoted message or closes a tag."""
+        near = [self.low(k) for k in range(max(0, i - 8), i)]
+        return i == 0 or near[-1] == ">" or "<" in near
+
     def _negated(self, begin: int, reach: int) -> bool:
         """Read "shall not in any event exceed", "in no event shall the Fee be more than"."""
         beyond = False  # past "to the extent", only "not liable" still counts
         for j in range(begin - 1, max(-1, begin - 1 - reach), -1):
             word = self.low(j)
             if self.tokens[j].sentence != self.tokens[begin].sentence or word in _CLAUSE_BREAKS:
-                return False
+                return self._listed_negative(begin)
             if word in _CONDITIONS:
                 return False
             beyond = beyond or word == "extent"
@@ -361,6 +445,32 @@ class MeaningReader:
                 return True
             return self.low(j + 1) in _LETTING or self.low(j + 1) == "in"
         return False
+
+    def _listed_negative(self, begin: int) -> bool:
+        """Read "must not: (a) exceed $5; or (b) exceed 4%", where one "not" covers the list."""
+        if self.low(begin - 1) != ")" or not self._mark_at(begin - 2):
+            return False
+        for k in range(begin - 3, max(-1, begin - 200), -1):
+            word = self.low(k)
+            first = word == ")" and self.low(k - 1) in {"a", "i", "1"} and self._mark_at(k - 1)
+            if first or word == ":":
+                at = k - 1 - (self.low(k - 2) == "(") if first else k
+                lead = [self.low(n) for n in range(at - 1, max(-1, at - 6), -1)]
+                for n, w in enumerate(lead):
+                    if w in _CLAUSE_BREAKS:
+                        break
+                    if w in _NEGATIVE:
+                        return w != "not" or lead[n + 1 : n + 2] != ["if"]
+                if word == ":":
+                    return False
+            if word == "." and self.tokens[k].sentence != self.tokens[k + 1].sentence:
+                return False
+        return False
+
+    def _mark_at(self, i: int) -> bool:
+        """Tell whether token ``i`` is the letter or number of a list mark such as "(b)"."""
+        mark = self.low(i)
+        return mark in _MARKS or (len(mark) <= 2 and mark.isdecimal())
 
     def _forbids(self, j: int) -> bool:
         """Tell "shall not charge ...", which limits what follows, from "shall not apply to ..."."""
@@ -421,10 +531,52 @@ class MeaningReader:
         """Return what an amount is for."""
         if amount.form != "money" and self._is_inflation(amount.first):
             return Cue("other")
+        said = self._said(amount)
+        if said:
+            return said
         opinions = self.opinions(amount.first, amount.last, amount.end, amount.form)
         bound = self.bound(amount.first, amount.last).label
-        found = features(self.tokens, self.inside, amount, opinions, bound)
-        return Cue(*load_model().predict(found))
+        found = tuple(features(self.tokens, self.inside, amount, opinions, bound))
+        ruled_out: set[str] = set()
+        while True:
+            answer = load_model().predict(iter(found), ruled_out)
+            if self._has_word_for(answer[0]):
+                return Cue(*answer)
+            ruled_out.add(answer[0])
+
+    def _has_word_for(self, purpose: str) -> bool:
+        """Tell whether the document has any word for this purpose."""
+        if purpose not in _EVIDENCE:
+            return True
+        if purpose not in self._shown:
+            self._words = self._words or self.text.casefold()
+            self._shown[purpose] = bool(re.search(_EVIDENCE[purpose], self._words))
+        return self._shown[purpose]
+
+    def _said(self, amount: Amount) -> Cue | None:
+        """Read the noun that belongs to the amount: "a civil penalty of $5", "a grant of $5"."""
+        first = amount.first
+        k = first - 1
+        while k > first - 8 and self._same(k, first) and self.low(k) in _LINKS:
+            k -= 1
+        noun, before = self.low(k), self.low(k - 1)
+        if k > 0 and self._same(k, first):
+            if noun in _PENALTIES and before in _OFFICIAL:
+                return Cue("penalty", k - 1, k + 1, _BY_RULE)
+            if noun in {"grant", "grants"} and self.low(k + 1) == "of" and amount.form == "money":
+                return Cue("grant", k, k + 1, _BY_RULE)
+            if noun in {"charge", "fee"} and before in _LENDER_FEES:
+                return Cue("fee", k - 1, k + 1, _BY_RULE)
+        # "3% of salary into the pension fund"
+        for k in range(amount.last, min(len(self.tokens), amount.last + 14)):
+            if not self._same(k, first) or self.low(k) in {";", ","}:
+                break
+            if self.low(k) in {"to", "into"}:
+                near = [self.low(n) for n in range(k + 1, k + 6)]
+                for n, word in enumerate(near):
+                    if word in _BENEFITS and near[n + 1 : n + 2] and near[n + 1] in _FUNDS:
+                        return Cue("contribution", k + 1 + n, k + 3 + n, _BY_RULE)
+        return None
 
     def _is_inflation(self, i: int) -> bool:
         """Tell "inflation is assumed to be 3.4%", which nobody pays, from a rate that is due."""

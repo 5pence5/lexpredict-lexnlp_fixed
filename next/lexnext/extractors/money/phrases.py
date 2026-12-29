@@ -26,7 +26,7 @@ NAME_ENDS = word_set(
     "for during in that which who whom whose by from to as at on with under pursuant prior "
     "preceding immediately attributable over below above between upon after before within through "
     "accrued without based calculated determined generated actually indicated incurred published "
-    "available outstanding allowed permitted relating associated together"
+    "available outstanding allowed permitted relating associated together into"
 )
 NAME_KEEPS = word_set("allowed permitted outstanding available payable")
 # May begin a noun phrase although they end one elsewhere: "the outstanding principal amount".
@@ -71,7 +71,14 @@ PERIODS = frozenset(TIME_UNITS.values())
 ADVERBS = word_set("annually monthly quarterly weekly daily hourly yearly pcm p.a.")
 PERIOD_ADJECTIVES = word_set("annual yearly monthly quarterly weekly daily")
 PERIOD_FILLERS = word_set(
-    "calendar contract fiscal financial lease full each business working complete whole additional"
+    "calendar contract contractual fiscal financial lease full each business working complete "
+    "whole additional school academic"
+)
+# Before the thing that is counted: "per arriving passenger".
+UNIT_ADJECTIVES = word_set(
+    "arriving departing embarking disembarking travelling traveling registered enrolled eligible "
+    "participating attending covered billable chargeable rentable leasable insured insurable dry "
+    "wet gross net adult completed qualifying active new single individual"
 )
 UNIT_ENDINGS = word_set("sold delivered shipped purchased used supplied produced")
 LATENESS = word_set("delay late lateness default breach overrun delinquency non")
@@ -113,6 +120,11 @@ BARE_WORDS = word_set(
 )
 # What "plus fees, costs and interest" adds one by one.
 EXTRAS = word_set("fees costs expenses charges interest penalties taxes premium premiums")
+# What "less returns, discounts and freight" takes off one by one.
+DEDUCTIONS = word_set(
+    "returns freight discounts allowances taxes shipping refunds credits rebates chargebacks "
+    "duties commissions insurance expenses costs charges deductions withholdings transportation"
+)
 THEN_AFTER = ("'s", "’s")  # "the Executive's then salary"
 # On their own, these stand for something worked out elsewhere.
 BACK_WORDS = word_set(

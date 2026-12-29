@@ -8,7 +8,7 @@ needs nothing beyond the standard library, and also says which words decided.
 from __future__ import annotations
 
 import json
-from collections.abc import Iterator, Mapping, Sequence
+from collections.abc import Container, Iterator, Mapping, Sequence
 from dataclasses import dataclass
 from decimal import Decimal
 from functools import cache
@@ -120,8 +120,13 @@ class PurposeModel:
             for name, row in weights.items()
         }
 
-    def predict(self, found: Iterator[Feature]) -> tuple[str, int, int, float]:
-        """Return the best purpose, the token range that spoke most for it, and its probability."""
+    def predict(
+        self, found: Iterator[Feature], ruled_out: Container[str] = ()
+    ) -> tuple[str, int, int, float]:
+        """Return the best purpose, the token range that spoke most for it, and its probability.
+
+        A purpose in ``ruled_out`` is never returned.
+        """
         weights = self.weights
         strongest: dict[str, Feature] = {}
         for feature in found:
@@ -136,7 +141,8 @@ class PurposeModel:
             strength = feature.strength
             for label, weight in weights[feature.name]:
                 scores[label] += weight * strength
-        top = max(range(len(scores)), key=scores.__getitem__)
+        open_to = [n for n, label in enumerate(self.labels) if label not in ruled_out]
+        top = max(open_to, key=scores.__getitem__)
         total = sum(exp(s - scores[top]) for s in scores)
         first = last = 0
         most = 0.0

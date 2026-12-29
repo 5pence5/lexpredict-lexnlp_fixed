@@ -319,7 +319,11 @@ class ValueReader:
                 yield Found(begin, end, MoneyValue(_plain(amount), code), rule)
         elif (cents := self._bare_cents.match(text, end)) and amount < _HUNDRED:
             code = local.get("CENTS") or self._language.data["money"].get("cents_of", "EUR")
-            yield Found(start, cents.end(), MoneyValue(amount.scaleb(-2), code), rule + ".cents")
+            end = cents.end()
+            named = self._after.match(text, end)
+            if named and (own := self._currency(named[1], local)):
+                code, end = own, named.end()  # "un centavo de dólar"
+            yield Found(start, end, MoneyValue(amount.scaleb(-2), code), rule + ".cents")
 
     def _currency(self, written: str, local: Mapping[str, str]) -> str | None:
         """Return the code of a currency. "Francs", "pesos" and "$" are those of the text's country."""
