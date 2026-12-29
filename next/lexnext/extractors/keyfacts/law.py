@@ -114,7 +114,7 @@ def find_laws(text: str, start: int, end: int) -> list[LawFind]:
     )
     found: dict[str, LawFind] = {}
     rules = _RULES.search(text, start, end) is not None
-    for value, first, last in _named(text, start, end):
+    for value, first, last in named_laws(text, start, end):
         before = text[max(start, first - _REACH) : first]
         if _LEFT_OUT.search(before) or _FORMED.search(before) or not _near(text, start, end, first):
             continue
@@ -137,7 +137,14 @@ def _near(text: str, start: int, end: int, at: int) -> bool:
     return _GOVERNS.search(text, low, high) is not None
 
 
-def _named(text: str, start: int, end: int) -> Iterator[tuple[LawValue, int, int]]:
+def place_in(text: str, start: int, end: int) -> LawValue | None:
+    """Return the first place that a sentence on the law names, or the line that follows it."""
+    if found := _PLACE.search(text, start, end) or _PLACE.match(text, end + 1):
+        return _value(found[0])
+    return None
+
+
+def named_laws(text: str, start: int, end: int) -> Iterator[tuple[LawValue, int, int]]:
     """Yield each law with the position of its place."""
     for match in _LAWS_OF.finditer(text, start, end):
         at = match.end()

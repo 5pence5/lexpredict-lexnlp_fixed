@@ -8,7 +8,7 @@ Everything in the [quick start](quick-start.md) works without a model you have t
 | More parties and liability caps | The same | Yes, free | The same |
 | Better answers | A hosted model such as Claude | Yes, paid | Internet. **The contract leaves your computer** |
 | A second look at each fact | pplx-decider, through llama.cpp | Yes, free | 3.8 GB file, patience: 6 to 8 seconds a fact |
-| More duties, time limits, terms and clause types | Five small models made for this package | **Not published yet** | 40 to 80 MB each, an ordinary processor |
+| More duties, time limits, terms and clause types | Small models made for this package | **Not published yet** | 40 to 80 MB each, an ordinary processor |
 
 ## Ask questions in your own words
 
@@ -76,7 +76,7 @@ engine = engine_with_models("path/to/models")
 result = extract(contract, locale="en-GB", engine=engine)
 ```
 
-It uses whichever of these it finds, and the rules for the rest. With none, or without the extra, there is an error and never a silent fall back. `provenance.extractor_id` of a result ends in `.model` when a model took part.
+It uses whichever of these it finds, and the rules for the rest. With none, or without the extra, there is an error and never a silent fall back. `provenance.extractor_id` of a result ends in `.model` when a model took part, or in `.finder` for `contract-rules`.
 
 | Model | What it adds | Rules alone | With the model |
 |---|---|--:|--:|
@@ -85,12 +85,13 @@ It uses whichever of these it finds, and the rules for the rest. With none, or w
 | | Time limits | 58 (50 to 63) | 69 (62 to 74) |
 | `terms` | Defined terms | 83 (72 to 88) | 87 (79 to 92) |
 | `contract-end` | When the contract ends, right for contracts that say so | 35 of 56 | 42 of 56 |
+| `contract-rules` | Sentences with a contract-wide rule, such as audit rights or insurance | 50% found | 59% found, share wrong about the same |
 | `clause-types` | What each clause is about, main types found | 68% (63 to 73) | 76% (72 to 80) |
 | | The same, share of labels right | 73% (69 to 78) | 78% (74 to 82) |
 | `money-purpose` | What an amount is for, share right | 35% (21 to 60) | 48% (34 to 71) |
 | `contract-passages` | The words that answer 41 review questions | none | finds 60%, 80% right |
 
-These are scores (F1) from one final run on 31 contracts that had been kept back, 30 for `money-purpose`. `clause-types` was scored once on 800 clauses from 215 other contracts. `contract-end` was scored once on 90 US filings that nobody had read, and gave an end in 7 instead of 4 of the 34 that state none. In brackets is the range that 95% of resamples by contract fall in. **AI made the labels and no person has checked them, so this is agreement, not accuracy.**
+These are scores (F1) from one final run on 31 contracts that had been kept back, 30 for `money-purpose`. `clause-types` was scored once on 800 clauses from 215 other contracts. `contract-end` was scored once on 90 US filings that nobody had read, and gave an end in 7 instead of 4 of the 34 that state none. `contract-rules` was tested once on 58 varied contracts that nobody had read, and takes the place of `contract-end` when a folder holds both. In brackets is the range that 95% of resamples by contract fall in. **AI made the labels and no person has checked them, so this is agreement, not accuracy.**
 
 `contract-passages` is the exception: people marked its 102 test contracts, the official test of [CUAD](../lexnext/extractors/passages/README.md). It asks the questions as CUAD puts them, mostly about US filings, and it adds about 1.5 seconds for each 50,000 characters.
 

@@ -52,6 +52,27 @@ The start of the contract is `date.agreement` and `date.effective`, from the [de
 
 An amendment is read as a paper of its own. Its answers do not replace those of the contract that it changes.
 
+## The model for all contract-wide rules
+
+Rules miss many sentences because each contract words them its own way. A second optional model, `contract-rules`, reads the whole contract once and gives every sentence a score for 16 kinds: governing law, end, renewal, ending without a reason, assignment, change of control, exclusivity, bans on competing and on hiring, first refusal, audit, insurance, ownership of inventions, warranty period, promises not to sue, and excluded losses.
+
+- A sentence that the model is sure of and the rules missed is added. The rules then read its details as well as they can. A detail that cannot be read stays empty.
+- What the rules found is dropped when the model is very sure that the sentence says something else.
+- For an added sentence `rule_id` is `model`. `raw_score` says how sure the model was, from 0 to 1. It is not a measured chance of being right. The extractor is called `keyfacts.finder`.
+- It also does the work of the model for the end below, so only this one is used when a folder holds both.
+
+Tested once, on 58 varied contracts that nobody had read, with the plan written first. Two AI readers listed the sentences and judged the facts without knowing which version gave them, and a third settled differences. No person has checked them, so this is agreement, not accuracy. The ranges come from drawing whole contracts again.
+
+| Contract-wide rules | Rules alone | With the model |
+|---|--:|--:|
+| Sentences found, of 372 | 185 (50%) | 219 (59%), +4 to +15 points |
+| Facts right, of those judged | 203 of 269 | 226 of 295 |
+| Share wrong | 25% | 23%, -6 to +3 points: no clear change |
+
+About four in ten such sentences are still missed. So "nothing found" does not mean that the contract is silent.
+
+**The model file is not published.** It is 37 MB and adds about 0.65 seconds for a contract of 35,000 characters on four cores. With a copy, use [one folder for all models](../../../docs/models.md).
+
 ## The model for the end
 
 Rules need to know the words in which an end is told, and new contracts keep using others. An optional small model points at the sentence that states the end. The rules then read the date, length or event in it. The model never writes an answer of its own.
