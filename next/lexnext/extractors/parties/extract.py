@@ -26,6 +26,7 @@ from .mentions import find_mentions, find_references, short_names, used_short_na
 from .names import has_form
 from .notices import notice_addresses
 from .openings import first_company, read_openings
+from .picker import pick
 from .places import place_code
 from .records import Party, PartyResult
 from .roles import infer_capacities, only_role, role_capacity
@@ -220,14 +221,21 @@ def _find_drafts(text: str) -> list[Draft]:
     return drafts
 
 
-def extract_parties(text: str, *, title: str | None = None) -> PartyResult:
+def extract_parties(text: str, *, title: str | None = None, picker: bool = True) -> PartyResult:
     """Return one record for each party to the contract in ``text``.
 
     ``title`` is the contract's title when it is known from elsewhere. It only
     helps to work out what each party does when the contract gives no role.
+
+    Rules read the contract first. Where they find fewer than two parties with a company
+    name, a small learned picker reads it again. See :mod:`.picker`. Set ``picker`` to
+    ``False`` for the rules alone.
     """
     text = prepare(text)
-    return complete(text, find_drafts(text), title=title)
+    drafts = find_drafts(text)
+    if picker and not not_a_contract(text):
+        drafts = pick(text, drafts)
+    return complete(text, drafts, title=title)
 
 
 def prepare(text: str) -> str:
@@ -237,9 +245,14 @@ def prepare(text: str) -> str:
     )
 
 
+def not_a_contract(text: str) -> bool:
+    """Tell whether the text says that it is news."""
+    return _NO_CONTRACT.search(text, 0, 700) is not None
+
+
 def find_drafts(text: str) -> list[Draft]:
     """Find the parties with rules alone, in a text that :func:`prepare` returned."""
-    if _NO_CONTRACT.search(text, 0, 700):
+    if not_a_contract(text):
         return []
     drafts = tidy(text, _find_drafts(text))
     if not drafts:
