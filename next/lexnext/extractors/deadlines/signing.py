@@ -31,7 +31,7 @@ _LINE_LABEL: Final = re.compile(
 )
 """The same, where a line starts."""
 _LABEL_AFTER: Final = re.compile(
-    r"[\]).]?(?:[^\S\n]*\|)?(?:\s{0,40}[_-]{3,80})*"
+    r"[\]).]?(?:[^\S\n]*\|)?(?:\s{0,40}+[_-]{3,200}+){0,3}+"
     rf"\s{{1,60}}(?:\(?(?i:date(?:\s+(?:signed|of\s+(?:signature|signing|execution)))?)\b\)?)(?!\s*[:_]?\s*(?:\d|{_MONTHS}|of\b|on\b|the\b))"
 )
 """The label under a date, or after it."""
