@@ -152,6 +152,8 @@ def note_places(reader: Reader) -> list[tuple[int, int]]:
 
 def _sample_places(text: str) -> Iterator[tuple[int, int]]:
     """Yield where worked examples and filled-in sample forms stand."""
+    if not any(w in text for w in ("ample", "AMPLE", "llustrat", "LLUSTRAT")):
+        return  # quicker than the pattern, and true of most contracts
     done = 0
     for m in _SAMPLE.finditer(text):
         if m.start() < done:

@@ -293,8 +293,8 @@ class MeaningReader:
             for k in range(m.first, m.last):
                 self.inside[k] = m.first
         self.forms = {m.first: m.form for m in mentions}
-        words = reader.text.casefold()
-        self.ruled_out = {n for n, wanted in _EVIDENCE.items() if not re.search(wanted, words)}
+        self._words = ""  # the text in lower case, once it is needed
+        self._shown: dict[str, bool] = {}
         self.cues = self._purpose_cues()
 
     # ---- bounds
@@ -536,8 +536,22 @@ class MeaningReader:
             return said
         opinions = self.opinions(amount.first, amount.last, amount.end, amount.form)
         bound = self.bound(amount.first, amount.last).label
-        found = features(self.tokens, self.inside, amount, opinions, bound)
-        return Cue(*load_model().predict(found, self.ruled_out))
+        found = tuple(features(self.tokens, self.inside, amount, opinions, bound))
+        ruled_out: set[str] = set()
+        while True:
+            answer = load_model().predict(iter(found), ruled_out)
+            if self._has_word_for(answer[0]):
+                return Cue(*answer)
+            ruled_out.add(answer[0])
+
+    def _has_word_for(self, purpose: str) -> bool:
+        """Tell whether the document has any word for this purpose."""
+        if purpose not in _EVIDENCE:
+            return True
+        if purpose not in self._shown:
+            self._words = self._words or self.text.casefold()
+            self._shown[purpose] = bool(re.search(_EVIDENCE[purpose], self._words))
+        return self._shown[purpose]
 
     def _said(self, amount: Amount) -> Cue | None:
         """Read the noun that belongs to the amount: "a civil penalty of $5", "a grant of $5"."""
