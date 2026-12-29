@@ -281,6 +281,7 @@ _ARTICLE: Final = re.compile(r"^(?:the|an?)\s+", re.I)
 _JUST_BEFORE: Final = 3  # "Until the Closing, the Seller shall ...", when the duty starts at "the"
 _LONGER_NAME: Final = re.compile(r"[ \t]+[A-Z][a-z]+")
 _EVENT_RELATION: Final[dict[str, Relation]] = {
+    "during_and_after": "during",
     "during": "during",
     "until": "during",
     "from": "after",

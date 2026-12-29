@@ -33,14 +33,14 @@ _RECORD = re.compile(
 )
 
 
-def find(text: str, *, only_cases: bool = False) -> list[Ref]:
+def find(text: str, *, only_cases: bool = False, locale: str = "") -> list[Ref]:
     """Every US legal reference in ``text``, in order, without overlaps.
 
     With ``only_cases`` the other references may be missing.
     """
     gaps = [(m.start() + _GAP, m.end()) for m in _LONG_GAP.finditer(text)]
     if not gaps:
-        return _find(text, only_cases=only_cases)
+        return _find(text, only_cases=only_cases, locale=locale)
     # Patterns that allow white space would try every length of a long run, so runs are shortened.
     pieces, places, removed, last = [], [], [], 0
     gone = 0
@@ -50,7 +50,7 @@ def find(text: str, *, only_cases: bool = False) -> list[Ref]:
         gone += end - start
         removed.append(gone)
         last = end
-    refs = _find("".join(pieces) + text[last:], only_cases=only_cases)
+    refs = _find("".join(pieces) + text[last:], only_cases=only_cases, locale=locale)
 
     def original(pos: int) -> int:
         i = bisect_left(places, pos)
@@ -62,7 +62,7 @@ def find(text: str, *, only_cases: bool = False) -> list[Ref]:
     return refs
 
 
-def _find(text: str, *, only_cases: bool = False) -> list[Ref]:
+def _find(text: str, *, only_cases: bool = False, locale: str = "") -> list[Ref]:
     cases = Cases(text)
     if only_cases and not cases.refs and not _SUPRA.search(text) and not _ID.search(text):
         return []  # as in most contracts. Otherwise the laws matter: "id." may mean one of them.
@@ -82,7 +82,7 @@ def _find(text: str, *, only_cases: bool = False) -> list[Ref]:
         if re.fullmatch(r"us-[a-z]{2}", r.jurisdiction) and not r.history
     )
     home = max(places, key=lambda p: (places[p], p)) if places else ""
-    laws = Laws(text, opinion=opinion, home=home)
+    laws = Laws(text, opinion=opinion, home=home, locale=locale)
     supras = []
     for m in _SUPRA.finditer(text):
         ref = Ref(m.start(), m.end(), "case", "supra", form="supra", raw_score=0.9)

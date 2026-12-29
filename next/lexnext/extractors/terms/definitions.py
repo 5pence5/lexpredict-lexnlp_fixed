@@ -435,6 +435,60 @@ def _names_a_part(text: str, pos: int) -> bool:
     )
 
 
+# Annex "B" is a map of the site.
+_PART_NAME = re.compile(r"[A-Z]{1,2}|[A-Z]?[-.]?\d{1,3}[A-Za-z]?")
+_PART_BEFORE = re.compile(
+    r"\b(?:exhibit|schedule|annex(?:ure)?|appendix|attachment|part|form|table|figure|plan|drawing|lot|zone)"
+    r"\s+[\"“'‘]\s*\Z",
+    re.IGNORECASE,
+)
+_CODE = re.compile(r"[A-Z]{2,4}")
+_CODE_IN_BRACKETS = re.compile(r"\(([A-Z]{2,4})\)")
+_CODE_NEXT = re.compile(r"\)\s*(?:[;,]|(?:[;,]\s*)?\band\b)\s*[^();.\n]{2,60}\(([A-Z]{2,4})\)")
+_SHORT_NAME = re.compile(r"(?=(?:.*[A-Z]){2})[A-Z][A-Za-z\d]{1,7}")
+
+
+def _without_codes(text: str, found: list[Found]) -> list[Found]:
+    """Leave out "Eastmere Central (EM); Marlow Bridge (MB)": codes in a list that nothing uses."""
+    plain = [f for f in found if f.rule == "bracket-unquoted" and _CODE.fullmatch(f.term)]
+    if not plain:
+        return found
+    listed: set[int] = set()
+    group: list[int] = []
+    for m in _CODE_IN_BRACKETS.finditer(text):
+        group.append(m.start(1))
+        if _CODE_NEXT.match(text, m.end(1)):
+            continue
+        # "Marlow Bridge (MB)" has the letters of its name, "Eastmere Central (EM)" has not.
+        if any(not _abbreviates(text, at - 1, text[at : text.index(")", at)]) for at in group):
+            listed.update(group)
+        group = []
+    uses = Occurrences(text).count
+    codes = {f.start for f in plain if f.start in listed and not uses(f.term, f.end)}
+    return [f for f in found if f.start not in codes]
+
+
+def _after_titles(text: str, low: int, item: Found) -> int:
+    """Start the meaning of "Yearly Lake Charge (YLC)" below the titles that stand over it."""
+    if item.kind != "inline" or not _SHORT_NAME.fullmatch(item.term):
+        return low
+    line = text.rfind("\n", low, item.start) + 1
+    if line <= low or not (
+        _abbreviates(text[line : item.start], item.start - line, item.term)
+        or _shortens(text[line : item.start], item.start - line, item.term)
+    ):
+        return low
+    over = text[low : line - 1].rsplit("\n", 1)[-1].strip()
+    stop = text.find("\n", item.start)
+    here = text[line : stop if stop >= 0 else len(text)].strip()
+    first = here.split(maxsplit=1)[0]
+    # A wrapped line is about as long as the others. A title is a short line, and
+    # the first word below it would have fitted on it.
+    if first[0].isupper() and over[-1:].isalnum() and len(over) + len(first) < 0.7 * len(here):
+        return line + len(text[line:]) - len(text[line:].lstrip()) if text[line].isspace() else line
+    return low
+
+
 def find_definitions(text: str, outline: Outline, emphasis: Iterable[Range] = ()) -> list[Found]:
     """Return every definition in the text, in order.
 
@@ -458,7 +512,9 @@ def find_definitions(text: str, outline: Outline, emphasis: Iterable[Range] = ()
         f
         for f in found
         if not (f.rule == "bracket" and known[f.term] > 1 and _names_a_part(text, f.start))
+        and not (_PART_NAME.fullmatch(f.term) and _PART_BEFORE.search(text[: f.start][-30:]))
     ]
+    found = _without_codes(text, found)
     for item in found:
         low, high = bodies.get(item.term, (0, 0))
         if item.rule == "called" and low <= item.start < high:
@@ -469,7 +525,7 @@ def find_definitions(text: str, outline: Outline, emphasis: Iterable[Range] = ()
                 low += 1
             while high > low and text[high - 1].isspace():
                 high -= 1
-            item.body = (low, high)
+            item.body = (_after_titles(text, low, item), high)
             out.append(item)
     return out
 

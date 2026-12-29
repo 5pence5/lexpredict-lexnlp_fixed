@@ -268,10 +268,50 @@ def read_count(text: str) -> tuple[Decimal | None, Decimal | None]:
     return digits, (words if words is not None and words != digits else None)
 
 
+_CLOCK_BEFORE: Final = re.compile(r"\d:$|(?:\bat|\buntil|\btill)\s+$", re.IGNORECASE)
+# "12 degrees 40 minutes 5 seconds south"
+_ANGLE_BEFORE: Final = re.compile(
+    r"(?:\bdeg(?:rees?|\.)?|[°º])\s{0,3}(?:and\s+)?(?:\d[\d.]{0,8}\s*(?:minutes?|['\u2019\u2032])\s*(?:and\s+)?)?$",
+    re.IGNORECASE,
+)
+_COMPASS: Final = re.compile(r"\s+(?:north|south|east|west)\b", re.IGNORECASE)
+# "6.4 Hours of Work", the heading of a clause
+_NUMBERED_HEADING: Final = re.compile(
+    r"\d{1,2}(?:\.\d{1,2})?[^\S\n]+(?-i:[A-Z])[a-z]+[^\S\n]+(?:of|and|for|&)[^\S\n]+(?-i:[A-Z])[^\n.;:]{0,60}(?=\n|$)"
+)
+# "12", the number of a page, and on the next line "Day of rest"
+_PAGE_ABOVE: Final = re.compile(r"\d{1,4}[^\S\n]*\n\s*(?-i:[A-Z])[a-z]+[^\S\n]+\w")
+
+
+def _is_no_length(text: str, match: re.Match[str]) -> bool:
+    """Return whether the number is a clock time, a place on the map, a clause or a page."""
+    start = match.start()
+    unit = match["unit"].lower()
+    first = text[start]
+    if not first.isdigit():
+        return False
+    before = text[max(0, start - 30) : start]
+    if unit == "hour" and (clock := _CLOCK_BEFORE.search(before)):
+        if clock[0][0].isdigit() or re.match(r"\d{4}\s", text[start : start + 5]):
+            return True  # "07:00 to 19:00 hours", "until 1800 hours"
+    elif unit == "hour" and re.match(r"0\d{3}\s", text[start : start + 5]):
+        return True
+    if unit in ("minute", "second") and (
+        _ANGLE_BEFORE.search(before) or _COMPASS.match(text, match.end())
+    ):
+        return True
+    return (start == 0 or before.rstrip(" \t").endswith("\n")) and (
+        _NUMBERED_HEADING.match(text, start) is not None
+        or _PAGE_ABOVE.match(text, start) is not None
+    )
+
+
 def find_quantities(text: str) -> list[Quantity]:
     """Return every amount of time, in order."""
     found = []
     for match in QUANTITY.finditer(text):
+        if _is_no_length(text, match):
+            continue
         written = match["count"] or match["nth"]
         bare = written.lower() in ("a", "an")
         start = match.start()

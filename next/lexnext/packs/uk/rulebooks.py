@@ -15,7 +15,7 @@ from dataclasses import dataclass, replace
 from lexnext import Candidate, Context, ExtractorSpec, ReferenceValue, TextView
 from lexnext.scanning import Scanner
 
-from ..homeland import home
+from ..homeland import land
 from .layout import closed_up, latest_date
 from .legislation import BRITISH
 
@@ -396,18 +396,18 @@ class UKRuleBooks:
 
     spec = ExtractorSpec(
         id="uk.rulebooks",
-        version="1.0.0",
+        version="1.1.0",
         kinds=frozenset({"citation.rule"}),
         locales=frozenset({"en"}),
     )
 
-    def extract(self, view: TextView, context: Context) -> Iterable[Candidate]:  # noqa: ARG002
+    def extract(self, view: TextView, context: Context) -> Iterable[Candidate]:
         """Yield one candidate for each rule, or for each book named without one."""
         closed = closed_up(view.text)
-        return closed.restore(self._find(closed.text))
+        return closed.restore(self._find(closed.text, context.locale))
 
-    def _find(self, text: str) -> Iterator[Candidate]:
-        country = home(text)
+    def _find(self, text: str, locale: str) -> Iterator[Candidate]:
+        country = land(text, locale)
         british = country == "gb" or (country is None and BRITISH.search(text) is not None)
         found = [
             *_directions(text, british), *_protocols(text), *_handbook(text),
