@@ -19,6 +19,7 @@ from .labels import number
 from .mentions import Mention, find_mentions, mention_in
 from .model import Analysis, Clause, Definition, Import, Range, Reference, Use
 from .outline import Outline, outline_document, outline_text
+from .parts import named_parts
 from .reader import Reader, Settings, Sighting
 from .references import resolve_mentions
 from .uses import find_uses, key, tokens
@@ -136,9 +137,17 @@ def analyze(
         if uses and faults
         else []
     )
+    added, named = named_parts(text, outline, references, names)
+    clauses = (
+        sorted([*outline.clauses, *added], key=lambda c: c.start) if added else outline.clauses
+    )
+    if named:
+        first = len(references) + 1
+        named = [dataclasses.replace(r, id=f"r{i}") for i, r in enumerate(named, first)]
+        references = sorted([*references, *named], key=lambda r: (r.start, r.end))
     return Analysis(
         text=text,
-        clauses=tuple(outline.clauses),
+        clauses=tuple(clauses),
         definitions=tuple(definitions),
         uses=tuple(used),
         references=tuple(references),

@@ -47,8 +47,9 @@ _PART = re.compile(
 _NAMED = Scanner(
     r"(?<![\w-])(?P<word>ARTICLE|Article|SECTION|Section|SEC\.|Sec\.|CLAUSE|Clause"
     r"|ART\.|Art\.)[ \t\xa0]+"
-    r"(?P<id>\d{1,4}(?:\.\d{1,4})*(?:st|nd|d|rd|th)?|[IVXL]{1,7}(?:\.\d{1,2})?(?!\w|\.\d)|(?i:one|two|three|four|five|six|seven"
-    r"|eight|nine|ten|eleven|twelve|thirteen"
+    r"(?P<id>\d{1,4}(?:\.\d{1,4})*(?:st|nd|d|rd|th)?|[IVXL]{1,7}(?:\.\d{1,2})?(?!\w|\.\d)"
+    r"|\(\d{1,2}\)(?=[ \t\xa0]*[-–—:])|(?i:one|two|three|four"
+    r"|five|six|seven|eight|nine|ten|eleven|twelve|thirteen"
     r"|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty(?:-\w+)?"
     rf"|{'|'.join(ORDINALS)})(?!\w))[.:]?(?![\w(])"
 )
@@ -408,7 +409,7 @@ class _Collector:
         for m in _NAMED.finditer(text):
             line = _line_start(text, m.start())
             word = m["word"]
-            value = number(m["id"] if not m["id"].islower() else "")
+            value = number(m["id"].strip("()") if not m["id"].islower() else "")
             if value is None or self._cited(m.start()):
                 continue
             alone = line and re.match(r"[ \t\xa0]*(?:\r?\n|$)", text[m.end() : m.end() + 20])
@@ -440,7 +441,7 @@ class _Collector:
                     m.start(),
                     m.end(),
                     kind,
-                    m[0].rstrip(".: "),
+                    re.sub(r"\((\d+)\)$", r"\1", m[0].rstrip(".: ")),  # "Clause (4)"
                     value,
                     line=line,
                     word=word.lower(),
@@ -1021,6 +1022,8 @@ class _Builder:
                 or (mark.line and (mark.kind == "bracket" or _is_loud(self.text, mark.end)))
             ):
                 fits.append((10 if not self._starts_list(i, style) else 5, None, style, value))
+        if not fits and (closed := self._closed_letter(mark)):
+            fits = [closed]
         if not fits:
             return
         if len(fits) > 1 and self._carries_on(mark, fits):
@@ -1048,6 +1051,16 @@ class _Builder:
             confidence=1.0 if back < 10 else 0.7,
         )
         self._push(node)
+
+    def _closed_letter(self, mark: _Mark) -> tuple[int, _Node, str, int] | None:
+        """Find the "A. Goods" that "B. Works" follows, past the list 1, 2, 3 under A."""
+        if mark.kind != "letter" or not mark.line or not mark.text.isupper():
+            return None
+        for node in reversed(self._container().children[-40:]):
+            for style, value in mark.readings:
+                if node.style == style and style[0] == "A":
+                    return (0, node, style, value) if value == node.value + 1 else None
+        return None
 
     def _carries_on(self, mark: _Mark, fits: list[tuple[int, _Node | None, str, int]]) -> bool:
         """Whether "(i)" on a new line is the letter after "(h)", not the start of a list."""
