@@ -66,6 +66,7 @@ _NOT_THIS: Final = re.compile(
     r"|\bbut\s+(?:is\s+)?not\b|\bnot\s+to\s+bring\b(?=[^.;]{0,30}?\bsuit\s+within)"
     r"|\b(?:invalid(?:ity)?|unenforceable|severab\w+|waiver|jurisdiction|venue|settle\w*|"
     r"indemni\w+|jury|defen[cs]es?|forum|amend\w*|consequential|recalled|arbitrat\w+|accounts?\s+receivable)\b"
+    r"|\bnot\s+be\s+(?:necessary|obliged|bound)\b|\bunless\s+and\s+until\s+the\s+(?:\w+\s+){0,3}?(?:amount|value|total|sum)\b"
     r"|\bto\s+the\s+(?:best\s+of\s+)?(?:\w+\s+)?knowledge\b",
     re.IGNORECASE,
 )

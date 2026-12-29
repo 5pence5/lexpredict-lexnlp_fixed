@@ -86,14 +86,28 @@ _RULES: Final = re.compile(
     r"\b(?:govern\w*|constru\w+|interpret\w*|proper\s+law|applicable\s+law|choice\s+of\s+law|enforced|controlled)\b",
     re.IGNORECASE,
 )
+# "This Agreement is made in accordance with the laws of Kenya", "The laws of Kenya shall apply"
+_SAYS_IT_RULES: Final = re.compile(
+    r"(?<!.)\W*in\s+accordance\s+with,?\s+(?:and\s+\w+\s+by\s+)?the\s+laws\b|\b(?:shall|will|do(?:es)?|is|are|to)\s+(?:\w+\s+)?(?:appl(?:y|ies|icable)|prevail|decide)\b(?!\s*:|\s+to\s+the\s+[A-Z])|\bappl(?:y|ies)\b(?!\s*:|\s+to\s+the\s+[A-Z])"
+    r"|\b(?:agreement|contract|lease|licen[cs]e|deed|terms|bonds?|notes?|guarantee|obligations|rights|disput\w+|differences|matters|questions|validity|arbitrat\w+|determined|settled|resolved)\b"
+    r"[^.;]{0,120}?\b(?:in\s+accordance|according)\b",
+    re.IGNORECASE,
+)
 _WITHIN: Final = {"US": "US-", "CA": "CA-", "AU": "AU-", "GB": "GB-"}
 _REACH: Final = 260
 """How far the place may stand from the word that says it governs."""
 
 
+# '"Applicable Law" means all statutes having the force of law in Kenya'
+_DEFINES: Final = re.compile(
+    r"\W*(?:\d[\d.]*\s+)?[\"“](?:\w+\s+)?laws?[\"”]\s+(?:shall\s+)?means?\s+(?:all|any|every)\b",
+    re.IGNORECASE,
+)
+
+
 def find_laws(text: str, start: int, end: int) -> list[LawFind]:
     """Return the laws a sentence says govern the contract."""
-    if _GOVERNS.search(text, start, end) is None:
+    if _GOVERNS.search(text, start, end) is None or _DEFINES.match(text, start, end):
         return []
     own = (
         _OWN.search(text, start, end) is not None and _OTHER_PAPER.search(text, start, end) is None
@@ -104,7 +118,9 @@ def find_laws(text: str, start: int, end: int) -> list[LawFind]:
         before = text[max(start, first - _REACH) : first]
         if _LEFT_OUT.search(before) or _FORMED.search(before) or not _near(text, start, end, first):
             continue
-        if not rules and _OBEYED.search(before):
+        if not rules and (
+            _OBEYED.search(before) or not _SAYS_IT_RULES.search(text, max(start, first - 200), end)
+        ):
             continue
         found.setdefault(value.code or value.name or "", LawFind(value, first, last, own))
     return list(found.values())

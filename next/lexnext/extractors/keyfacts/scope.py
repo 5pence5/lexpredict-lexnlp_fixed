@@ -122,6 +122,41 @@ def is_insurance(text: str) -> bool:
     return False
 
 
+_NAMED_PAPER: Final = re.compile(
+    r"\b[Tt]he\s+(?P<name>(?:(?!(?:Initial|Original|Said|Present|Entire|Whole|Current|New|Parties|Master|Main|Principal|Term|Duration|Mining|Exploration|Prospecting)\b)[A-Z][\w'\u2019-]*\s+){1,3}"
+    r"(?:Agreement|Contract|Lease|Licen[cs]e|Permit))\b"
+)
+_LOWER_PAPER: Final = re.compile(
+    r"\b(?:[Tt]he|[Aa]n?|[Aa]ny|[Ee]ach)\s+(?:software|catering|service|works?|employment|insurance|supply|building|rental|cleaning|maintenance|energy|loan|consultancy|sub-?)"
+    r"\s*(?:contracts?|agreements?|licen[cs]es?|leases?)\b"
+)
+
+
+def names_another(text: str, start: int, end: int) -> bool:
+    """Tell whether the words open with a paper that is not this one: "The Catering Contract".
+
+    A name counts as this contract's when a line at the top or a definition gives it.
+    """
+    stop = min(end, start + _REACH)
+    if _THIS_WORD.search(text, start, stop):
+        return False
+    for named in (_NAMED_PAPER.search(text, start, stop), _LOWER_PAPER.search(text, start, stop)):
+        if named is None:
+            continue
+        name = " ".join(named[0].split()[1:])
+        quoted = re.escape(name).replace(r"\ ", r"\s+")
+        if is_about(text, name):
+            continue
+        if re.search(rf"[\"\u201c'\u2018]{quoted}[\"\u201d'\u2019]", text, re.IGNORECASE):
+            continue
+        return True
+    return False
+
+
+_THIS_WORD: Final = re.compile(
+    r"\b(?:this\s+(?:[\w-]+\s+){0,3}?(?:agreement|contract|lease|licen[cs]e|deed|amendment|addendum|memorandum|mou|supplement)|here(?:of|under|in))\b",
+    re.IGNORECASE,
+)
 _THIS_PAPER: Final = re.compile(
     r"\b(?:this|the)\s+(?:[\w-]+\s+){0,3}?(?:agreement|contract|lease|licen[cs]e|deed|plan|mou|"
     r"memorandum|arrangement)\b",

@@ -11,6 +11,8 @@ from typing import Final, Literal
 
 from lexnext import DurationValue
 
+from .exclusive import each_by_name
+from .scope import is_about
 from .term import Lasting, lengths_in
 from .values import AssignmentValue, TerminationValue
 
@@ -57,11 +59,11 @@ _TRANSFERS: Final = re.compile(
 # Other things that are assigned, or words that only sound like it
 _NOT_THIS: Final = re.compile(
     r"\b(?:benefit\s+of\s+(?:its\s+|the\s+|any\s+)?creditors|meanings?|hereby\s+(?:\w+,?\s+){0,3}?(?:assign|transfer)|agrees?\s+to\s+(?:assign|transfer)|"
-    r"(?:attempted|purported|such|permitted)\s+(?:\w+\s+){0,2}?(?:assignment|transfer)|represents?\s+and\s+warrants?|required\s+to\s+transfer|(?:vacation|leave|holidays?)\s+(?:\w+\s+){0,2}under)\b",
+    r"(?:attempted|purported|such|permitted)\s+(?:\w+\s+){0,2}?(?:assignment|transfer)|represents?\s+and\s+warrants?|required\s+to\s+transfer|(?:vacation|leave|holidays?)\s+(?:\w+\s+){0,2}under)\b|\brights\s+manager\b",
     re.IGNORECASE,
 )
 _CONSENT: Final = re.compile(
-    r"\b(?:consent|approval|approved|permission|authori[sz]ation|agree(?:ment|d)?\s+in\s+writing)\b",
+    r"\b(?:consent|approval|approved|permission|authori[sz]ation|agree(?:ment|d)?\s+(?:to\s+(?:it|this|that)\s+)?in\s+writing)\b",
     re.IGNORECASE,
 )
 _BARS: Final = re.compile(
@@ -112,6 +114,27 @@ _FREE_EXCEPTION: Final = re.compile(
     r"\bwithout\b[^.;]{0,60}?\b(?:consent|approval|permission)\b",
     re.IGNORECASE,
 )
+# "This license may not be assigned" in a contract that is no licence: the use of a logo
+_THIS_GRANT: Final = re.compile(r"[Tt]his\s+licen[cs]e\b")
+# "may delegate its duties to other firms": helpers, not a new party
+_HELPERS: Final = re.compile(
+    r"delegat\w+\s+(?:any\s+of\s+)?(?:its|their|his|her|his\s+or\s+her)\s+duties", re.IGNORECASE
+)
+# "A proxy may delegate its right to vote"
+_A_PROXY: Final = re.compile(r"\s+to\s+(?:represent|vote|attend|speak)\b", re.IGNORECASE)
+_THE_PAPER: Final = re.compile(
+    rf"[^.;,]{{0,40}}?\b(?:under|in|of)\s+{_THE_CONTRACT}|\s+hereunder", re.IGNORECASE
+)
+_KEEPS_FREE: Final = re.compile(
+    r"\bnothing\b[^.;]{0,80}?\b(?:prevents?|restricts?|prohibits?|precludes?|limits?)\b[^.;]{0,60}?\bfrom\s+(?:assigning|transferring)\s+"
+    r"(?:any\s+of\s+|all\s+)?(?:its|this|the|their)\s+(?:rights|agreement|contract|interests?|benefits?)\b",
+    re.IGNORECASE,
+)
+# "The Licensee covenants that this Licence shall not be assigned"
+_ONE_PROMISES: Final = re.compile(
+    r"\W*(?:\d[\d.]*\s+)?the\s+(?!part(?:y|ies)\b)(?:\w+\s+){1,3}?(?:covenants?|agrees?|undertakes?|acknowledges?)\b",
+    re.IGNORECASE,
+)
 _PAPERS: Final = re.compile(r"\bSecurities\s+Act\b", re.IGNORECASE)
 
 
@@ -119,9 +142,17 @@ def find_assignment(text: str, start: int, end: int) -> AssignmentFind | None:
     """Return what a sentence says about transferring the contract."""
     end = min(end, start + _LONGEST)
     verb = _TRANSFERS.search(text, start, end)
+    if kept := _KEEPS_FREE.search(text, start, end):
+        return AssignmentFind(AssignmentValue("free", "one", None), kept.start(), kept.end())
     if verb is None or _PAPERS.search(text, start, end):
         return None
     if _NOT_THIS.search(text, max(start, verb.start() - 60), verb.end() + 30):
+        return None
+    if _THIS_GRANT.match(verb[0]) and not (is_about(text, "license") or is_about(text, "licence")):
+        return None
+    if _HELPERS.fullmatch(verb[0]) and _THE_PAPER.match(text, verb.end()) is None:
+        return None
+    if _A_PROXY.match(text, verb.end()):
         return None
     if verb[0].lower().endswith("duties") and _WORK.match(text, verb.end()):
         return None
@@ -139,7 +170,11 @@ def find_assignment(text: str, start: int, end: int) -> AssignmentFind | None:
         needed = consent and _CONSENT.search(_FREE_EXCEPTION.sub("", near))
         rule = "consent" if needed else "barred"
     control = _control(words, rule)
-    scope: Literal["both", "one"] = "both" if _BOTH.search(near) else "one"
+    scope: Literal["both", "one"] = (
+        "both"
+        if each_by_name(text, start, end) or (_BOTH.search(near) and not _ONE_PROMISES.match(words))
+        else "one"
+    )
     return AssignmentFind(AssignmentValue(rule, scope, control), verb.start(), verb.end())
 
 
@@ -178,7 +213,7 @@ _NO_REASON: Final = re.compile(
 )
 _ONLY_IF: Final = re.compile(
     r"\b(?:if|in\s+the\s+event|in\s+case|upon\s+(?:the\s+|a\s+|any\s+)?(?:\w+\s+)?(?:breach|default|failure|occurrence|bankruptcy)|breach(?:es|ed)?|default(?:s|ed)?|for\s+cause|fails?|failure|insolv\w+|bankrupt\w*|"
-    r"mutual(?:ly)?|because|due\s+to|force\s+majeure|ceases?|should)\b",
+    r"in\s+the\s+cases?\s+(?:described|listed|set\s+out|specified|provided|mentioned)|(?:for|on)\s+(?:any\s+of\s+)?the\s+(?:following\s+)?(?:reasons|grounds)|mutual(?:ly)?|because|due\s+to|force\s+majeure|ceases?|should)\b",
     re.IGNORECASE,
 )
 _PLAINLY: Final = re.compile(
