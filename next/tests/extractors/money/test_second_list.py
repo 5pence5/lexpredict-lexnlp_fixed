@@ -198,3 +198,19 @@ def test_who_a_rule_is_for_is_no_limit(text: str) -> None:
 )
 def test_purposes(text: str, purpose: str) -> None:
     assert analyse(text).terms[0].term.purpose == purpose
+
+
+def test_a_condition_with_its_limit_in_brackets() -> None:
+    text = (
+        "If the real cost is 40% (or below) of the agreed payment, only the real cost is payable."
+    )
+    assert read(text)[0].startswith("measure.term")
+    term = analyse(text).terms[0]
+    assert (term.is_trigger, term.term.bound) == (True, "at_most")
+
+
+def test_what_a_threshold_is_an_amount_of() -> None:
+    text = (
+        "If the first $30,000 of costs includes less than $4,000 in Counsel's fees, tell the Board."
+    )
+    assert analyse(text).terms[-1].term.purpose == "fee"

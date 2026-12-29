@@ -608,6 +608,7 @@ class MeaningReader:
         return self.low(j - 1) in _DUTIES and self.low(j + 1) not in _NOT_FORBIDDING
 
     def _after(self, last: int) -> Cue | None:
+        last += self.low(last) == "("  # "50% (or below)"
         for phrase, label in _AFTER.items():
             if all(self.low(last + n) == w for n, w in enumerate(phrase)):
                 return Cue(label, last, last + len(phrase))
@@ -710,7 +711,17 @@ class MeaningReader:
         begin, end = self.around.condition(first)
         lo, hi = bisect_left(self._starts, begin), bisect_left(self._starts, end)
         inside = {name for _, _, name, _ in self.cues[lo:hi]} | {"financial_test"}
-        return purpose if purpose.label in inside else Cue("other", probability=_BY_RULE)
+        if purpose.label in inside:
+            return purpose
+        last = first
+        while self.inside.get(last) == first:
+            last += 1
+        joined = self.low(last) in {"in", "of", "for"} and self.low(last + 1) != "connection"
+        if joined and self.forms.get(first) == "money":  # "less than $5,000 in Counsel's fees"
+            for begin, end, name, _ in self.cues[lo:hi]:
+                if last < begin < last + 6 and name not in _PERCENT_ONLY:
+                    return Cue(name, begin, end, _BY_RULE)
+        return Cue("other", probability=_BY_RULE)
 
     def _has_word_for(self, purpose: str) -> bool:
         """Tell whether the document has any word for this purpose."""

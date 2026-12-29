@@ -256,7 +256,7 @@ class Surroundings:
                 return True
         for k in range(last, min(len(self.tokens), last + 12)):
             word, after = self.low(k), self.low(k + 1)
-            if not self._same(k, first) or word in {";", "."} or k in self.inside:
+            if not self._same(k, first) or word in {";", ".", ","} or k in self.inside:
                 break
             if word in {"payable", "due"}:
                 return True
