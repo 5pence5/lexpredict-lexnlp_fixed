@@ -508,6 +508,8 @@ def _really(toks: list[Token], i: int, j: int, b: int, cue: str) -> bool:
         ):
             return _time_amount(toks, j, b)
         case "if":
+            if any(t.low == "would" for t in toks[max(0, i - 8) : i]):
+                return False  # "more than it would charge if the Buyer had ordered 1,000"
             return nxt not in ("any", ",", ")") or (
                 nxt == "any" and j + 1 < b and toks[j + 1].text not in ",.;)"
             )
@@ -692,6 +694,18 @@ def _resume_failure(toks: list[Token], k: int, b: int) -> int:
                 return q + 1
             return 0
     return 0
+
+
+def _terms_end(toks: list[Token], j: int, k: int, b: int, front: bool) -> bool:
+    """Return whether what a rule is subject to ends at the comma at ``k``."""
+    if front:  # "Subject to clause 4, the total liability in contract, tort or otherwise"
+        return j + 2 == k and toks[j].low in _PLACES
+    return (  # "maintain, subject to the cap, all insurance until Closing"
+        j >= 4
+        and toks[j - 3].text == ","
+        and toks[j - 4].low in lx.ACTION_VERBS
+        and _resumes_action(toks, k, b)
+    )
 
 
 def _extension(toks: list[Token], k: int, b: int, alternative: int) -> int:
@@ -883,6 +897,7 @@ def _end(toks: list[Token], j: int, b: int, cue: str, kind: PhraseKind, front: b
             and not finite
             and t.low in ("a", "an", "all", "any", "the")
             and not toks[k - 1].label
+            and toks[j].low not in lx.PRONOUNS  # "unless it first offers a new loan"
             and (toks[k - 1].cap or toks[k - 1].low in lx.THING_NOUNS | UNITS)
             and not _lettered_reference(toks, k, b)
             and not (kind == "timing" and _date_event(toks, k, b))
@@ -899,16 +914,11 @@ def _end(toks: list[Token], j: int, b: int, cue: str, kind: PhraseKind, front: b
             other = cue_at(toks, k + 1, b)
             if clause and date_comma(toks, k) and k >= 2 and calendar_end(toks, k - 2, k):
                 continue
-            if (
-                cue == "subject to"
-                and not front
-                and j >= 4
-                and toks[j - 3].text == ","
-                and toks[j - 4].low in lx.ACTION_VERBS
-                and _resumes_action(toks, k, b)
+            if cue == "subject to" and _terms_end(toks, j, k, b, front):
+                return k
+            if (through := clause and _extension(toks, k, b, alternative)) or (
+                (clause or cue == "until") and finite and (through := _aside(toks, k, b))
             ):
-                return k  # "maintain, subject to the cap, all insurance until Closing"
-            if clause and (through := _extension(toks, k, b, alternative)):
                 alternative = through
                 continue
             if other and (k > j + 1 or (cue == "if" and k == j + 1 and other[1] == "timing")):
@@ -951,6 +961,22 @@ def _end(toks: list[Token], j: int, b: int, cue: str, kind: PhraseKind, front: b
             ):
                 return k
     return b
+
+
+_PLACES = lx.word_set("clause clauses section sections article articles paragraph schedule annex")
+
+
+def _aside(toks: list[Token], k: int, b: int) -> int:
+    """Find the end of the aside in "has decided, by a vote of the Board, to waive the default"."""
+    if toks[k + 1].low not in ("in", "by", "after", "under", "with", "at", "and"):
+        return 0
+    for j in range(k + 2, min(b - 2, k + 16)):
+        if toks[j].text in ".;:" or toks[j].low in lx.MODALS:
+            return 0
+        if toks[j].text == ",":
+            to = toks[j + 1].low == "to" and toks[j + 2].low not in lx.DETERMINERS
+            return j if to or toks[j + 1].low == "that" else 0
+    return 0
 
 
 def _series(toks: list[Token], k: int, b: int) -> bool:

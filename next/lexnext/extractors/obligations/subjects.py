@@ -719,6 +719,19 @@ class SubjectReader(TextReader):
             and cue not in ("subject to", "at the request")
         )
 
+    def _second_subject(self, t: Trigger, s: Subject) -> bool:
+        """Start at "no refund" in "has no rights and no refund shall be made"."""
+        for k in range(s.b - 1, s.a + 1, -1):
+            if self._low(k) not in ("no", "such") or self._low(k - 1) not in ("and", "but"):
+                continue
+            if self._low(k) == "such" and s.person and not self._finite_between(s.a, k - 1):
+                continue
+            s.a = s.clause = k
+            s.negative = s.negative or (self._low(k) == "no" and not t.negative)
+            s.person = False
+            return True
+        return False
+
     def _finite_between(self, a: int, b: int) -> bool:
         return b - a > 3
 

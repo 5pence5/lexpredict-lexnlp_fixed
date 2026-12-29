@@ -66,6 +66,8 @@ class JudgeReader(TextReader):
             return None  # "In order that members can attend" gives a purpose.
         if t.rule == "be-to" and self._low(s.a) in ("this", "these") and s.b == s.a + 1:
             return None  # "This is to confirm that the goods were sent."
+        if t.rule == "promise" and self._within_a_form(t.a):
+            return None
         found = self._first_look(t, s, b, d_counter)
         if found and found[0] == "prohibition":
             return self._ban(t, s, b, found)
@@ -77,6 +79,17 @@ class JudgeReader(TextReader):
         ):
             return found[0], actor, found[2]
         return found
+
+    def _within_a_form(self, i: int) -> bool:
+        """Return whether a promise is in "a form in which the clerk undertakes to work"."""
+        for k in range(i - 1, max(-1, i - 16), -1):
+            if self.toks[k].text in ",.;:":
+                return False
+            if self._low(k) == "whereby" or (
+                self._low(k) == "which" and self._low(k - 1) in ("in", "under", "by")
+            ):
+                return True
+        return False
 
     def _blame(self, k: int, b: int) -> bool:
         """Return whether "any further responsibility" or the like is the object at ``k``."""
