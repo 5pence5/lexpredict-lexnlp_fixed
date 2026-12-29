@@ -52,10 +52,12 @@ _AFTER: Final = 220
 # "In witness whereof ... this 14th day of April", "Done at Havana, this", "Signed this"
 _ATTESTED: Final = re.compile(
     r"(?:\bin\s+(?:witness|testimony|faith)\s+(?:whereof|of\s+which|thereof)\b(?:[^;.]|\.(?=\S|\s[a-z,])|(?<=\bSt)\.){0,400}?"
-    r"|(?:^|[\n.;:|\u201d\"]\s*)(?-i:\(?(?:Signed|SIGNED)(?:[^\S\n]+(?:and|AND)[^\S\n]+\w+)?\)?|Executed|EXECUTED|Done|DONE|Given|GIVEN|Agreed|AGREED|Made\s+and\s+(?:signed|executed)|Subscribed|SUBSCRIBED|Sworn|SWORN)\b(?:(?!\d{4})[^;.]|(?<=\bSt)\.){0,200}?"
+    r"|(?:^|[\n.;:|\u201d\"]\s*)(?-i:\(?(?:Signed|SIGNED)(?:[^\S\n]+(?:and|AND)[^\S\n]+\w+)?\)?|Executed|EXECUTED|Done|DONE|Given|GIVEN|Agreed|AGREED|Made\s+and\s+(?:signed|executed)|Subscribed|SUBSCRIBED|Sworn|SWORN|Accepted|ACCEPTED)\b(?:(?!\d{4})[^;.]|(?<=\bSt)\.){0,200}?"
     r"|\bthis\s+(?:[\w-]+\s+){1,6}?(?:is|was|has\s+been|have\s+been)\s+(?:duly\s+)?(?:executed|signed)\b[^;.]{0,120}?"
     r"|\bhereunto\s+[^;.]{0,120}?|\bwitness\s+(?:my|our|the)\s+hands?\b[^;.]{0,120}?"
-    r"|\b(?:sworn|subscribed|acknowledged)\b[^;.]{0,60}\bbefore\s+me\b[^;.]{0,60}?)"
+    r"|\b(?:sworn|subscribed|acknowledged)\b[^;.]{0,60}\bbefore\s+me\b[^;.]{0,60}?"
+    # "acknowledged before me by Jo Roe, Jr. on the"
+    r"|\backnowledged?\s+before\s+me\b[^;]{0,120}?)"
     r"(?:\b(?:this|on|dated|date|of|the)[\s:,]+(?:this\s+|the\s+)?|\b(?:signed|executed)[\s:]+)[\[_\s]{0,20}"
     rf"{_WEEKDAY}$",
     re.IGNORECASE,
@@ -70,7 +72,7 @@ _AS_OF: Final = re.compile(
 _ANOTHER: Final = re.compile(
     r"\b(?:agreement|lease|contract|letter|deed|amendment|note|order|plan|report|invoice|proposal|schedule|filed|exhibit|"
     r"attorney|understanding|born|birth|expir\w+|effective|start|end|due|delivery|issue|revision|version|review|closing|completion|print(?:ed)?|"
-    r"commencement|termination|renewal|payment|maturity|record|hearing|application|update[d]?|modified|created|received)"
+    r"commencement|termination|distribution|cut-?off|determination|renewal|payment|maturity|record|hearing|application|update[d]?|modified|created|received)"
     r"(?:[^\S\n]*,)?\s{1,4}\(?(?:dated?|on|date)[\s:]*(?:the\s+)?$",
     re.IGNORECASE,
 )
@@ -119,6 +121,8 @@ _HONOUR: Final = re.compile(
     r"\.?\s*(?:Dear\b|(?:Your\s+)?Excellency|Sir|Madam|I\s+have\s+the\s+honou?r)\b"
 )
 _FORMAL_LETTER: Final = re.compile(r"\bhave\s+the\s+honou?r\s+to\b", re.IGNORECASE)
+_COMPLIMENTS: Final = re.compile(r"\bpresents?\s+(?:its|their|his|her)\s+compl[ie]ments\b")
+_AND_THEN: Final = re.compile(r",?\s+and\s+(?:(?:at|in)\s+)?(?:[A-Z]\w+\s+){1,3}on\s+(?:the\s+)?")
 _HAS_LABEL: Final = re.compile(r"\b(?:Dated?|DATED?)\b")
 _NEXT_COLUMN: Final = re.compile(r"[\s_|:.,;-]*(?:(?:Dated?|DATED?)[\s:_.-]*)?")
 _LETTERHEAD: Final = 2000
@@ -142,7 +146,10 @@ def signing_dates(text: str, dates: Sequence[DateMention]) -> frozenset[int]:
         beside = (
             0 <= last_end >= start - 120
             and ("\n" not in text[last_end:start] or stacked)
-            and _NEXT_COLUMN.fullmatch(text, last_end, start) is not None
+            and (
+                _NEXT_COLUMN.fullmatch(text, last_end, start)
+                or _AND_THEN.fullmatch(text, last_end, start)
+            )
         )
         if beside or _is_signing(text, dates, number):
             found.append(start)
@@ -179,7 +186,9 @@ def _is_signing(text: str, dates: Sequence[DateMention], number: int) -> bool:
     if _NOTARY.search(before[-20:]) and _BEFORE_ME.match(text, end):
         return True
     late = start > _TAIL * len(text)
-    if _LABEL.search(before[-120:]) and not _LEFT_BLANK.search(before[-60:]):
+    if _LEFT_BLANK.search(before[-60:]) and _HAS_LABEL.search(before[-90:]):
+        return False  # "Date ______", then a date of the page itself
+    if _LABEL.search(before[-120:]):
         if _ANOTHER.search(before[-60:]):
             return False
         return bool(
@@ -227,6 +236,8 @@ def _in_block(text: str, start: int, end: int, before: str, *, late: bool) -> bo
         _NOTE.search(before) or _FORMAL_LETTER.search(text, end, end + 1500)
     ):
         return True
+    if alone and _NOTE.search(before) and _COMPLIMENTS.search(text, end, end + 300):
+        return True  # a note from one embassy to another opens with these words
     after = text[end : end + 160]
     closing = _CLOSING.match(after) is not None
     if (start < _LETTERHEAD and not closing) or _SALUTATION.match(after):
@@ -237,10 +248,11 @@ def _in_block(text: str, start: int, end: int, before: str, *, late: bool) -> bo
     if _NAME_AFTER.match(after) and not _SENTENCE.search(after[:80]):
         # "26 May 2022 Jane Roe Secretary of State", "Brussels, 14 January 1983." then names
         return placed or (late and _OFFICE.search(after) is not None)
+    offices = list(_OFFICE.finditer(before, len(before) - min(len(before), 200)))
     return (
-        alone
+        bool(offices)
+        and alone
         and (late or closing)
-        and _OFFICE.search(before[-200:]) is not None
         and not _HAS_LABEL.search(before[-200:])
-        and not _SENTENCE.search(before[-160:])
+        and not _SENTENCE.search(before, offices[-1].start())
     )

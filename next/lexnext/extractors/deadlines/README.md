@@ -25,6 +25,7 @@ text[trigger.start : trigger.end]  # "receipt of notice"
 | `recurrence` | "each calendar quarter", "the first day of each month", "twice a year". In "the annual funding agreement" the word only describes something and the attribute `role` is `name` |
 | `date`, `date.effective` | "5th day of March, 2020", "15-Mar-2021", and "14^(th) day of October, 2014", as raised letters come out of a web page. The start of the contract is `date.effective` when it is not the day the contract is made: "shall come into force on 1 May 2020", "the term shall commence on ..." |
 | `date.agreement` | The day the contract is made or dated: "THIS DEED is made on 17 December 2004", "entered into as of June 2, 2009". The attribute `effective` is true when it also starts that day. A date in the heading, or beside "Executed this" at the end when the start has none, counts too. `timeline` uses it for "the date hereof" |
+| `date.signature` | A day on which somebody signed: "Date: 1/26/2020" beside a signature, "Done at Havana, this 29th day of April 2016", a digital signature's stamp, a notary's day, the date of a letter in an exchange of notes. "Executed as of 1 May" is not one. A day that is also `date.agreement` or `date.effective` is returned under both kinds. A blank line is not returned |
 | `calendar.business_day` | the contract's definition of Business Day, matched to a holiday calendar |
 | `calendar.roll` | "if it is not a Business Day, the next Business Day" |
 
@@ -119,6 +120,10 @@ A date with a blank ("this __ day of May 2021") is not in the list when it has n
 | Repeating times | 94.0 | 96.9 |
 
 The tuning half is current. The test half was not measured again after `period.event`, blanks and lists of periods were added. It was measured four times, totals only, the last time with the same result as the third: before two independent reviews (88.3 for fully right), after their findings were fixed (89.8), and after the check of due dates below. The 95% interval is about 85 to 94. The event counts as right when it shares at least half its words with the label; with exactly the same words the figure is 85.5.
+
+### Signature dates
+
+90 contracts that nobody had tuned on (50 US filings, 40 UK documents, half of them treaties), labelled by two AI readers apart. This is agreement with AI labels, not accuracy. The rules before 1.15.0 returned no signature dates. The first version of this reader, scored once, found 50 of the 67 (95% range 59 to 88%), and 51 of the 54 it returned were right. The mistakes were then used to improve it, so its score of 60 of 67 on the same contracts is not a fair one. It misses dates on a letter's first page, "executed on" in the opening words, and dates broken across table cells.
 
 ### Due dates
 
