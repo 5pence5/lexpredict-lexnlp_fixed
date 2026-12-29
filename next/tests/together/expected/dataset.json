@@ -1,10 +1,10 @@
 {
  "uk-asylum-health-partnership": {
-  "clauses.linear": "90 3a1f8803507e",
+  "clauses.linear": "90 4e7fa6fea825",
   "deadlines.time": "2 c0c403b446c7",
   "keyfacts.rules": "1 dcde97b55f8c",
   "obligations.rules": "32 96f7f112ce26",
-  "parties.contract": "62 23c693050ecc",
+  "parties.contract": "62 9a8da76fb4c8",
   "terms.contract": "59 27e1ee1dda5a",
   "uk.legislation": "2 29cb9bac3d23"
  },
@@ -14,7 +14,7 @@
   "keyfacts.rules": "4 0e129b2548e9",
   "money.en": "2 2f5e5374f32a",
   "obligations.rules": "4 b345e049d71b",
-  "parties.contract": "13 e94b148580cb",
+  "parties.contract": "13 3532e117973a",
   "terms.contract": "52 940887794fa5",
   "uk.legislation": "4 7bd409b366c8",
   "uk.numbers": "2 5eedf66ab5c5"
@@ -23,14 +23,14 @@
   "clauses.linear": "41 39d50288bccc",
   "deadlines.time": "45 4cd8338d46ac",
   "obligations.rules": "41 9e22d09ae8c5",
-  "parties.contract": "80 75e5ce94bc97",
+  "parties.contract": "80 e7729a5fade9",
   "terms.contract": "18 d9c36936c2e7",
   "uk.legislation": "4 4de173b39ff8"
  },
  "uk-goods-short-form": {
-  "clauses.linear": "86 3c3482f77987",
+  "clauses.linear": "88 0c62ed95fc66",
   "deadlines.time": "31 75c9526d929e",
-  "keyfacts.rules": "4 f6b424cc52aa",
+  "keyfacts.rules": "3 63b90d3ea61d",
   "obligations.rules": "74 922a72eb92c0",
   "parties.contract": "183 ca3ca3855808",
   "terms.contract": "436 a1e6fd5283e1",
@@ -38,13 +38,13 @@
   "uk.legislation": "5 4cd17057bc21"
  },
  "uk-grazing-licence": {
-  "clauses.linear": "86 200f1279dfa3",
+  "clauses.linear": "91 b8fd14278261",
   "deadlines.time": "17 2f15fb038528",
   "eu.references.en": "1 19718dd65925",
   "keyfacts.rules": "6 23f88aac55d2",
   "money.en": "3 c9a5015962fe",
-  "obligations.rules": "54 fd123b0aac00",
-  "parties.contract": "166 37942cc691cc",
+  "obligations.rules": "54 3d46c6b0a479",
+  "parties.contract": "166 521172565c04",
   "terms.contract": "384 5713ee2fccb9",
   "uk.legislation": "43 fcd625ad6bc3",
   "uk.numbers": "2 f6030b1ada45"
@@ -52,14 +52,15 @@
  "uk-health-services-ni-1971": {
   "clauses.linear": "7 94556ced5b7a",
   "deadlines.time": "8 9e05e8a7d972",
-  "money.en": "12 6f49ffa32de2",
+  "keyfacts.rules": "1 588839a59de3",
+  "money.en": "12 9e708a78ce05",
   "obligations.rules": "8 c6cce684fa53",
-  "parties.contract": "17 75d6dd4babda",
+  "parties.contract": "17 7bf8dcdcfaf2",
   "terms.contract": "18 7ad5871418fe",
   "uk.legislation": "4 d15f8c002978"
  },
  "uk-ifa-services": {
-  "clauses.linear": "40 9efaad4ba74d",
+  "clauses.linear": "41 454c2bd8bc4b",
   "deadlines.time": "21 d84877b2b66e",
   "keyfacts.rules": "1 778bda2d0857",
   "money.en": "8 1ac5b95ee59c",
@@ -69,53 +70,55 @@
  "uk-mooring-licence": {
   "clauses.linear": "51 27a2f9e25ffa",
   "deadlines.time": "32 771f84489a1d",
-  "keyfacts.rules": "6 ada799a961eb",
+  "keyfacts.rules": "7 41507808c87d",
   "money.en": "2 1df6c15a9948",
   "obligations.rules": "50 ee08bdbf2ad8",
-  "parties.contract": "115 1359c8864ac0",
+  "parties.contract": "104 bc6411f4ec9c",
   "terms.contract": "233 4e0711b502e2",
   "uk.legislation": "4 a0d40e36e21b",
   "uk.numbers": "1 3cb56e6afbd8"
  },
  "uk-paper-board-pay-1977": {
-  "clauses.linear": "24 5841cb038b18",
+  "clauses.linear": "24 3e1192f27e95",
   "deadlines.time": "39 3eccf89071ab",
   "keyfacts.rules": "1 1c6b142add8b",
   "money.en": "18 77ea51b9725f",
   "obligations.rules": "15 4ed7882e04d6",
-  "parties.contract": "7 36b09b7b4262",
+  "parties.contract": "10 22d1910bfb44",
   "terms.contract": "60 a20a74f5dbc2"
  },
  "uk-special-adviser-contract": {
-  "clauses.linear": "35 c8d072d89c62",
+  "clauses.linear": "35 61d0c388c7d3",
   "deadlines.time": "75 eac3bafeb7c2",
   "keyfacts.rules": "2 65013e567b9b",
   "obligations.rules": "64 13041a925fd0",
-  "parties.contract": "91 6fe3c131fc86",
+  "parties.contract": "91 2ce5dfad31bc",
   "terms.contract": "90 d5f537b4b70e",
   "uk.legislation": "7 d9bb1345afd7",
-  "us.law": "1 1fa5dacd7621"
+  "us.law": "1 1fa5dacd7621",
+  "world.law": "1 176955086c10"
  },
  "uk-training-course-terms": {
-  "clauses.linear": "56 f31c81895401",
+  "clauses.linear": "56 541d090b5610",
   "deadlines.time": "16 2d940ad6e9eb",
   "keyfacts.rules": "4 217399a411cf",
   "money.en": "4 492356cf2dd5",
-  "obligations.rules": "55 6b8b87c928ed",
-  "parties.contract": "59 ea313a009f71",
+  "obligations.rules": "55 173c2983354b",
+  "parties.contract": "75 1efaa58d0afe",
   "terms.contract": "328 790dee22e882",
   "uk.courts": "1 c765481fbe85",
   "uk.legislation": "1 774633b02cb2",
   "uk.numbers": "1 2539724961f9"
  },
  "us-cfr-ohio-coal": {
-  "clauses.linear": "44 3904459f7b85",
+  "clauses.linear": "44 5133ffe8fcd3",
   "deadlines.time": "18 2b30279c8624",
-  "keyfacts.rules": "3 72af5cd7801d",
+  "keyfacts.rules": "4 2e8ab5cf9403",
   "obligations.rules": "53 fa2cc16aebfc",
-  "parties.contract": "18 3a4ff0262138",
+  "parties.contract": "85 7eb40e7a4a03",
   "terms.contract": "244 adbe5887e4d8",
-  "us.law": "68 262432a62144"
+  "us.law": "68 262432a62144",
+  "world.law": "1 0a85df9ecdde"
  },
  "us-cuad-bioamber-amendment": {
   "clauses.linear": "18 71906f2923b9",
@@ -129,26 +132,26 @@
   "clauses.linear": "29 af687e4093e1",
   "deadlines.time": "18 5bbc5193c82a",
   "keyfacts.rules": "4 849defd93c82",
-  "money.en": "4 0f0a0d23d70e",
+  "money.en": "4 f48a290e6e61",
   "obligations.rules": "24 8a4a5253b8c3",
   "parties.contract": "67 00b6a6be721b",
   "terms.contract": "75 58c23107918f"
  },
  "us-cuad-cerus-amendment": {
-  "clauses.linear": "35 e17f092beaf8",
+  "clauses.linear": "36 81f82ccc288a",
   "deadlines.time": "27 3a731aab4d26",
   "keyfacts.rules": "2 ad6c74bd072b",
   "obligations.rules": "23 2cb7cde82b42",
-  "parties.contract": "74 4debb2d8967f",
+  "parties.contract": "74 a9691d4ddcb8",
   "terms.contract": "138 42bcfe156b3a",
   "us.law": "10 602f7ae18aa9"
  },
  "us-cuad-coral-gold-consulting": {
   "clauses.linear": "70 b29196cbac0f",
   "deadlines.time": "44 a89637dc9b0b",
-  "keyfacts.rules": "12 8d0456e4d738",
+  "keyfacts.rules": "12 9b6ba3401677",
   "money.en": "8 d1958ababebc",
-  "obligations.rules": "56 04c62a65e75c",
+  "obligations.rules": "56 9edd43a01902",
   "parties.contract": "224 ea4a52bc2444",
   "terms.contract": "458 a1d5c25e15a7"
  },
@@ -164,9 +167,9 @@
   "clauses.linear": "51 08eb9356491b",
   "deadlines.time": "32 889bb1c37021",
   "keyfacts.rules": "9 24c3d1c2b9ec",
-  "money.en": "50 d9cfb523a161",
-  "obligations.rules": "43 c5aa6dae92e1",
-  "parties.contract": "138 4b1a94ec2afe",
+  "money.en": "50 01244794a5db",
+  "obligations.rules": "42 0805fd766e75",
+  "parties.contract": "138 18178d11df9c",
   "terms.contract": "224 d13dc8fec906"
  },
  "us-cuad-netgear-amendment": {
@@ -174,46 +177,47 @@
   "deadlines.time": "12 bbecb330006a",
   "keyfacts.rules": "2 325d064281df",
   "obligations.rules": "3 d40915fd6847",
-  "parties.contract": "29 8a7311ebc937",
+  "parties.contract": "29 c7e92ec22f09",
   "terms.contract": "53 fd5686bcc621"
  },
  "us-cuad-performance-endorsement": {
   "clauses.linear": "99 ea30a5d3670d",
   "deadlines.time": "83 cc6df32fb5c9",
   "keyfacts.rules": "9 b713365495ad",
-  "money.en": "25 484c6801c27d",
+  "money.en": "25 467c7326456c",
   "obligations.rules": "79 3969f4516da7",
-  "parties.contract": "230 1c7d59dbc1e4",
+  "parties.contract": "230 e6470aef43c6",
   "terms.contract": "426 95ba84430e34"
  },
  "us-cuad-precheck-distributor": {
-  "clauses.linear": "28 9ecf249f85ca",
+  "clauses.linear": "28 d507faf98334",
   "deadlines.time": "6 e5bde2ff3e6d",
   "keyfacts.rules": "4 04b0acc88606",
-  "obligations.rules": "22 78f849dd2087",
-  "parties.contract": "83 768032a93c9b",
+  "obligations.rules": "22 e470d2cf6bcd",
+  "parties.contract": "83 7f6b4771afbf",
   "terms.contract": "92 559571890da9"
  },
  "us-cuad-rgc-franchise": {
   "clauses.linear": "14 544c0e872695",
   "deadlines.time": "26 38346f024cb5",
   "keyfacts.rules": "2 e9a9d5224808",
-  "money.en": "4 eda35cfeb732",
+  "money.en": "4 20c212e846d1",
   "obligations.rules": "10 547141ae5369",
   "parties.contract": "41 a5ea11e26e26",
-  "terms.contract": "91 ed223a84ce2a"
+  "terms.contract": "91 ed223a84ce2a",
+  "world.law": "1 2db22c21642f"
  },
  "us-cuad-scansource-amendment": {
-  "clauses.linear": "41 de4dad25cfbb",
+  "clauses.linear": "41 4970bf221535",
   "deadlines.time": "12 5e12275395c6",
   "keyfacts.rules": "3 bb66ffa42895",
   "obligations.rules": "25 f0215ec4ff7a",
-  "parties.contract": "97 f132341223ff",
+  "parties.contract": "97 4ff77316a7be",
   "terms.contract": "168 8ba83732e15b",
   "us.law": "3 794fc5601f1e"
  },
  "us-cuad-sphere3d-consulting": {
-  "clauses.linear": "45 21d634588c93",
+  "clauses.linear": "48 9f6a5c645579",
   "deadlines.time": "22 b7a8b29bb02e",
   "keyfacts.rules": "4 ea6830c6ff95",
   "money.en": "2 5c9f3e024b47",
@@ -227,7 +231,7 @@
   "deadlines.time": "25 eef4c3934c03",
   "keyfacts.rules": "2 dc01f67cbb9a",
   "obligations.rules": "31 23070ca0a946",
-  "parties.contract": "93 68268670f694",
+  "parties.contract": "93 fc12acaee9de",
   "terms.contract": "194 4a9fcb75962a"
  },
  "us-cuad-veoneer-joint-venture": {
@@ -235,16 +239,16 @@
   "deadlines.time": "15 2c668f511f1a",
   "keyfacts.rules": "3 d9f93a58af18",
   "obligations.rules": "5 5c6cbbcdbc10",
-  "parties.contract": "79 7d28d0db35ec",
+  "parties.contract": "79 dba514bec798",
   "terms.contract": "185 92a16f511f79"
  },
  "us-cuad-virtuoso-licence": {
-  "clauses.linear": "87 6f4fd595cc0e",
+  "clauses.linear": "87 9848961aa0cc",
   "deadlines.time": "82 cb4f33809cca",
   "keyfacts.rules": "12 17a4cc10a620",
   "money.en": "26 8f11f5337188",
-  "obligations.rules": "89 860259b236a8",
-  "parties.contract": "246 16e05238a96e",
+  "obligations.rules": "89 a0e617c89cbe",
+  "parties.contract": "246 e99f2aa50f05",
   "terms.contract": "464 3ec6097533d9"
  },
  "us-cuad-zond-maintenance": {
@@ -257,22 +261,23 @@
   "terms.contract": "112 6a8a252f457e"
  },
  "us-hud-811-lease": {
-  "clauses.linear": "65 50f6012094c3",
+  "clauses.linear": "68 137cae7c199e",
   "deadlines.time": "41 6fd8087cb35c",
   "keyfacts.rules": "4 3035a7da034c",
-  "money.en": "12 60a9e5b32526",
+  "money.en": "12 0e643ae615f5",
   "obligations.rules": "69 d68104b78a08",
   "parties.contract": "108 55ee4d421f6e",
   "terms.contract": "115 7de22843d054",
-  "us.law": "22 504945709f53"
+  "us.law": "22 504945709f53",
+  "world.law": "2 db38e68f83dd"
  },
  "us-hud-construction": {
   "clauses.linear": "39 fed6a542176b",
   "deadlines.time": "37 e00f5e85de23",
-  "keyfacts.rules": "7 0d0b9f156344",
-  "money.en": "29 1af009a0d1cc",
-  "obligations.rules": "91 5ba7207ad3f7",
-  "parties.contract": "146 a51ef939c50d",
+  "keyfacts.rules": "8 37acf9ac792d",
+  "money.en": "29 870263544605",
+  "obligations.rules": "91 e175f9b12f4c",
+  "parties.contract": "146 ce0fbc96a84a",
   "terms.contract": "426 30a81a286e9e",
   "us.law": "1 7942f204eff3"
  },
@@ -281,15 +286,16 @@
   "deadlines.time": "11 0a0414e016e2",
   "keyfacts.rules": "4 fea5181b82db",
   "obligations.rules": "49 43dd9dfd4170",
-  "parties.contract": "146 79aa0194b102",
+  "parties.contract": "146 41db88f6e280",
   "terms.contract": "330 08a9f00d53b4",
-  "us.law": "7 cc448b21ba2f"
+  "us.law": "7 cc448b21ba2f",
+  "world.law": "1 2e860ac0bca9"
  },
  "us-sba-guarantee-148": {
-  "clauses.linear": "43 a0816c758b8b",
+  "clauses.linear": "47 e7380d06c535",
   "deadlines.time": "2 b1f333b0bcc9",
   "keyfacts.rules": "3 9f2a2c111dd9",
-  "money.en": "2 6ff400860530",
+  "money.en": "2 73d28b87ced9",
   "obligations.rules": "22 359ccd57451d",
   "parties.contract": "76 737a55710a91",
   "terms.contract": "144 d94958c994b8"
@@ -299,19 +305,20 @@
   "deadlines.time": "4 e7bd96e2ae15",
   "eu.references.en": "1 d9d16e20dd87",
   "keyfacts.rules": "3 f9e19e7a7381",
-  "obligations.rules": "30 48f7d0b59837",
+  "obligations.rules": "30 ad71d7c4d535",
   "parties.contract": "76 ea8d978f4e0e",
   "terms.contract": "102 77c4b4b75f5f",
   "us.law": "2 e516359b0895"
  },
  "us-usc-tribal-services": {
-  "clauses.linear": "59 efe93d7f5c11",
+  "clauses.linear": "59 99e816c194e7",
   "deadlines.time": "49 b941d85baeba",
-  "keyfacts.rules": "3 d7b5cb80d333",
+  "keyfacts.rules": "2 b3929c8ae16a",
   "money.en": "2 f8b40007f0c0",
   "obligations.rules": "51 89621e94156c",
-  "parties.contract": "108 9c351e027569",
+  "parties.contract": "108 01fb94549c53",
   "terms.contract": "289 3a360d11ad57",
-  "us.law": "37 c5917f56fb85"
+  "us.law": "37 c5917f56fb85",
+  "world.law": "1 8d8369472c37"
  }
 }

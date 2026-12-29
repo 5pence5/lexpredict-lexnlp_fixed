@@ -1,4 +1,4 @@
-version 1.14.0
+version 1.16.0
 ## amendment-one-line
 1:448 payment.term 'the higher of (a) 6% of Net Sales and (b) €15,000 per quarter' {"bound": "exact", "defined_as": null, "formula": {"items": [{"items": [{"form": "percent", "op": "const", "value": "0.06"}, {"end": 480, "name": "Net Sales", "op": "var", "start": 471, "text": "Net Sales"}], "op": "mul"}, {"currency": "EUR", "form": "money", "op": "const", "per": "quarter", "value": "15000"}], "op": "max"}, "issues": [], "purpose": "royalty", "reading": "royalty: max(6% × [Net Sales], EUR 15,000 per quarter)", "type": "payment.term_value"}
     input='Net Sales'
@@ -86,12 +86,12 @@ version 1.14.0
 26:11 payment.term '1.5% of the price of the late Products for each week of delay, up to a maximum of 10%' {"bound": "exact", "defined_as": null, "formula": {"items": [{"items": [{"form": "percent", "op": "const", "value": "0.015"}, {"end": 1124, "name": "price of the late Products", "op": "var", "start": 1094, "text": "the price of the late Products"}, {"counts": "week", "end": 1147, "name": "weeks of delay", "op": "var", "start": 1134, "text": "week of delay"}], "op": "mul"}, {"items": [{"form": "percent", "op": "const", "value": "0.10"}, {"end": 1124, "name": "price of the late Products", "op": "var", "start": 1094, "text": "the price of the late Products"}], "op": "mul"}], "op": "min"}, "issues": [], "purpose": "discount", "reading": "discount: min(1.5% × [price of the late Products] × [weeks of delay], 10% × [price of the late Products])", "type": "payment.term_value"}
     input='the price of the late Products'
     input='week of delay'
-    purpose='a'
+    purpose='credit'
     bound=exact
     is_note=False
     is_trigger=False
     purpose=discount
-    purpose_probability_percent=63
+    purpose_probability_percent=95
 26:11 percent '1.5%' {"percent": "1.5", "type": "percent"}
 27:14 percent '10%' {"percent": "10", "type": "percent"}
 32:55 money 'US$42.50' {"amount": "42.50", "currency": "USD", "type": "money"}
@@ -114,7 +114,7 @@ version 1.14.0
     purpose_probability_percent=39
 34:1 percent '3%' {"percent": "3", "type": "percent"}
 37:1 money '$1.2 million' {"amount": "1200000.0", "currency": "USD", "type": "money"}
-    currency_basis=assumed
+    currency_basis=law
 37:1 payment.floor '$1.2 million' {"bound": "at_least", "defined_as": null, "formula": {"currency": "USD", "form": "money", "op": "const", "value": "1200000.0"}, "issues": [], "purpose": "price", "reading": "price: ≥ USD 1,200,000", "type": "payment.term_value"}
     bound='less than'
     purpose='Price'
@@ -124,7 +124,7 @@ version 1.14.0
     purpose=price
     purpose_probability_percent=22
 54:24 money '$5,000,000' {"amount": "5000000", "currency": "USD", "type": "money"}
-    currency_basis=assumed
+    currency_basis=law
 54:24 payment.cap '$5,000,000' {"bound": "at_most", "defined_as": null, "formula": {"currency": "USD", "form": "money", "op": "const", "value": "5000000"}, "issues": [], "purpose": "liability", "reading": "liability: ≤ USD 5,000,000", "type": "payment.term_value"}
     bound='EXCEED'
     purpose='LIABILITY'
