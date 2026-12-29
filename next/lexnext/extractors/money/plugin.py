@@ -50,7 +50,7 @@ class MoneyExtractor:
 
     spec = ExtractorSpec(
         id="money.en",
-        version="1.15.0",
+        version="1.16.0",
         kinds=word_set(
             "money percent ratio number.multiple payment.term payment.cap payment.floor "
             "payment.schedule measure.term"
@@ -137,7 +137,7 @@ def _core_value(quantity: Quantity) -> MoneyValue | PercentValue | NumberValue:
 def _kind(found: FoundTerm) -> str:
     term = found.term
     only_rates = all(m.form != "money" for m in found.mentions)
-    if only_rates and term.purpose in _NOT_MONEY:
+    if only_rates and term.purpose in _NOT_MONEY and not found.is_paid:
         return "measure.term"
     if found.is_trigger or found.is_note:
         return "payment.term"

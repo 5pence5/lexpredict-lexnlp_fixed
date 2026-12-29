@@ -30,6 +30,7 @@ from .currencies import (
 )
 from .digits import LONGEST_NUMBER, read_digits
 from .expr import Quantity
+from .noise import is_cited_number, is_debris, is_label, repaired
 from .phrases import BACK_STOPS, NAME_ENDS
 from .tables import Cell, table_cells
 from .words import word_set
@@ -154,6 +155,8 @@ def _breaks(text: str, tokens: list[Token], end: int, start: int, word: str) -> 
             # cross a real clause.
             if before.low in _ABBREVIATIONS or (len(before.text) == 1 and before.text.isalpha()):
                 return False
+            if before.low == "cent" and word == "(":
+                return False  # "three per cent. (3%)"
             # "2. Fees" is a heading number, not the end of a sentence.
             if before.kind == "num" and (len(tokens) < 3 or tokens[-3].sentence != before.sentence):
                 return False
@@ -287,12 +290,14 @@ _HEADINGS = word_set(
     "section sections clause clauses article paragraph schedule exhibit item annex"
 )
 _NOT_MULTIPLES = word_set(
-    "square per a an each every daily weekly monthly annually yearly during within in when"
+    "square per a an each every daily weekly monthly annually yearly during within in when to for "
+    "and or on at by with before after until"
 )
 _CHANGE_STEMS = (
     *("increas", "decreas", "reduc", "chang", "rais", "lower", "amend", "adjust", "replac"),
     *("deleting", "revis", "grow", "grew", "rose", "ris", "step"),
 )
+_YEAR = re.compile(r"(?:19|20)\d\d")
 _BEFORE_HALF = word_set("first second last latter former other better next each")
 
 
@@ -317,10 +322,17 @@ _MEASURES = word_set(
     "mile kilometre kilometer metre meter yard foot inch acre hectare litre liter gallon pint "
     "ounce pound ton tonne second minute hour day week month year page mil"
 )
+_BODY = word_set("ear eye hand arm leg foot finger thumb toe tooth nose lung kidney joint")
 _TO_FILL_IN = word_set("insert note figure amount tbc tba complete")
 
 
 _NUMBER_OPENERS = _UNITS.keys() | _TENS.keys() | {"a", "an", "half"}
+# Currencies other than dollars that have cents.
+_HUNDREDTHS = {
+    "ZAR": re.compile(r"\b(?:[Rr]and|ZAR)\b|\bR ?\d+[.,]\d"),
+    "EUR": re.compile(r"€|\bEUR\b|\b[Ee]uros?\b"),
+    "KES": re.compile(r"\bKenyan? [Ss]hillings?\b|\bK(?:ES|sh)\b", re.IGNORECASE),
+}
 _TIMES = {"twice": 2, "double": 2, "triple": 3, "treble": 3, "thrice": 3}
 _WORD_OPENERS = _NUMBER_OPENERS | _TIMES.keys() | _NAME_STARTS
 
@@ -344,9 +356,12 @@ class Reader:
 
     def __init__(self, text: str, *, dollar: str = "USD", dollar_basis: str = "assumed") -> None:
         self.text = text
-        self.tokens = tokenize(text)
+        mended, self._mended = repaired(text)
+        self.tokens = tokenize(mended)
         self._lows = [token.low for token in self.tokens]
         self._african: bool | None = None
+        self._captions: list[tuple[int, int, int]] | None = None
+        self._cents: str | None = None  # the currency that "cents" belong to, or ""
         self._codes: dict[str, bool] = {}  # whether a rare code means money here
         self.dollar, self.dollar_basis = dollar, dollar_basis
         self.has_pounds = "£" in text or "GBP" in text or "terling" in text
@@ -582,6 +597,8 @@ class Reader:
             years = 1900 <= value <= 2100 and below == value + 1
             if not below or not text.isdecimal() or years:
                 return None  # "2019/2020" is a financial year
+            if is_cited_number(self.text, self.tokens[i].start, denominator):
+                return None
             value, end, fraction = value / below, end + 2, True
             end += self._adjacent(end) and self.low(end) in {"th", "ths"}  # "1/12th"
         elif end < len(self.tokens) and self.tokens[end].kind == "frac":
@@ -1004,8 +1021,12 @@ class Reader:
             )
         ):
             return None  # "in pounds sterling", and then a row that starts with a year
-        if self._numbers_a_line(j):
+        if self.numbers_a_line(j):
             return None  # "Cost £", and then "1. Track"
+        if self._cell_break(j) and self.tokens[j].kind == "num":
+            figure, code = self.tokens[j].text, self.tokens[i].kind == "word"
+            if (code and len(figure) == 1) or (code and _YEAR.fullmatch(figure)):
+                return None  # "RM/DM", and then a column of levels; "GBP" over a year
         if self.low(j) == "[" and self._adjacent(j):
             drafted = self.number_at(j + 1)  # "£[5,000]", still to be agreed
             if drafted and not drafted.words and self.low(drafted.end) == "]":
@@ -1013,6 +1034,10 @@ class Reader:
             closing = self._placeholder_end(j)  # "£[insert amount]"
             return self._make(i, closing, "money", None, currency) if closing else None
         if self.low(i - 1) == "[" and self.low(j) == "]":
+            if self.tokens[j + 1 : j + 2] and self.tokens[j + 1].kind == "blank":
+                return self._make(i, j + 2, "money", None, currency)  # "[EUR]________"
+            if self._adjacent(j) and self._adjacent(i):
+                return None  # "[EUR]" says which currency, or lets the reader choose one
             return self._make(i, j, "money", None, currency)  # "[£    ]"
         if self.low(j) in _TO_FILL_IN and self.low(i - 1) == "[" and not self._new_paragraph(j):
             closing = self._placeholder_end(i - 1)  # "[£insert figure]"
@@ -1135,6 +1160,8 @@ class Reader:
             second, end = inner
             if number is not None and second is not None and second.value != number.value:
                 issues = ("words_and_figures_differ",)
+                if number.words and self.low(i - 1) in _UNITS.keys() | {"comma", "point"}:
+                    number = second  # "twelve comma four seven (12.47) per cent"
         if inner is not None and number is not None and self.low(end) in _AFTER_BRACKET:
             # "five (5) million pounds"
             value = number.value * _AFTER_BRACKET[self.low(end)]
@@ -1207,7 +1234,7 @@ class Reader:
             return "percent", i + 2, None  # "_1_%", a form filled in
         word, following = self.low(i), self.low(i + 1)
         if word in {"%", "percent", "pct", "percentum", "％"}:
-            return "percent", i + 1, None
+            return "percent", i + 1 + 2 * self._says(i + 1, "per", "cent"), None
         if word == "per" and following in {"cent", "centum"}:
             # "90 per cent. (90%)": the older British style keeps a full stop
             stop = self.low(i + 2) == "." and self.low(i + 3) == "("
@@ -1230,6 +1257,8 @@ class Reader:
             return "money", i + 1, replace(self._settle("$", i + 1), factor=Decimal("0.001"))
         if word in SUBUNITS:
             base = SUBUNITS[word]
+            if base == "dollar" and (own := self._cents_of()):
+                return "money", i + 1, _Currency(own, i + 1, "document", factor=Decimal("0.01"))
             currency = (
                 _Currency("EUR", i + 1, "stated") if base == "euro" else self._settle(base, i + 1)
             )
@@ -1243,6 +1272,8 @@ class Reader:
             return "money", i + 1, _Currency("GBP", i + 1, "stated", factor=Decimal("0.05"))
         j = i + 1 if word == "of" and number.scaled else i
         currency_ = self.currency_at(j, before_number=False)
+        if currency_ and self.tokens[j].kind == "word" and self._new_line_code(i, j):
+            currency_ = None
         if currency_ and not self._starts_next_amount(j, currency_):
             return "money", currency_.end, currency_
         if word == "times" and following not in _NOT_MULTIPLES:
@@ -1250,6 +1281,9 @@ class Reader:
         if word == "x" and self._adjacent(i) and not number.words:
             # not "16677X 105" (an identifier), "10-2x1x1.jpg" or "TMS320C54x"
             inside = self._adjacent(first) and self.tokens[first - 1].text[-1].isalnum()
+            if first > 1 and self._adjacent(first) and self.low(first - 1) == "-":
+                before = self.tokens[first - 2].text  # "0318-552X" numbers a journal
+                inside = inside or (len(before) == 4 and self._adjacent(first - 1))
             joined = self._adjacent(i + 1) and self.tokens[i + 1].kind != "punct"
             return (
                 None if inside or joined or number.value > _LARGEST_X else ("multiple", i + 1, None)
@@ -1268,7 +1302,21 @@ class Reader:
                 return "ratio", below.end, None
         return None
 
-    def _numbers_a_line(self, j: int) -> bool:
+    def _new_line_code(self, end: int, j: int) -> bool:
+        """Tell "12" at the end of one line from "EUR - pay table" at the start of the next."""
+        figure = self.tokens[end - 1]
+        between = self.text[figure.end : self.tokens[j].start]
+        return "\n" in between and figure.kind == "num" and len(figure.text) < 3
+
+    def _cents_of(self) -> str | None:
+        """Return what "cents" are part of where the text names one such currency, no dollar."""
+        if self._cents is None:
+            dollars = "$" in self.text or re.search(r"\bdollars?\b", self.text, re.IGNORECASE)
+            named = {code for code, form in _HUNDREDTHS.items() if form.search(self.text)}
+            self._cents = "" if dollars or len(named) != 1 else named.pop()
+        return self._cents or None
+
+    def numbers_a_line(self, j: int) -> bool:
         """Tell whether token ``j`` is the "1" of "1. Track" at the start of a line."""
         number = self.tokens[j].text
         if not number.isdecimal() or len(number) > 2 or j + 2 >= len(self.tokens):
@@ -1374,7 +1422,10 @@ class Reader:
             )
         if self.low(i - 1) in _ROUNDING:
             return None  # "rounded to the nearest 1/100th of a share"
-        if self.low(end + 1) in {"a", "an", "one"} and self.low(end + 2) in _MEASURES:
+        side = self.low(i - 1) in {"north", "south", "east", "west"}
+        if (side and self.low(end) == "of") or self.low(end + 1) in {"lot", "lots"}:
+            return None  # "the West Half of Lot 9" is a piece of land
+        if self.low(end + 1) in {"a", "an", "one"} and self.low(end + 2) in _MEASURES | _BODY:
             return None  # "a quarter of a mile"
         return self._make(i, end, "percent", replace(number, value=number.value * 100))
 
@@ -1502,6 +1553,63 @@ class Reader:
 
     def mentions(self) -> Iterator[Mention]:
         """Return every quantity, in order and without overlaps."""
+        previous: Mention | None = None
+        for found in self._all_mentions():
+            if self._is_noise(found, previous):
+                continue
+            at = bisect_left(self._mended, found.start)
+            if at < len(self._mended) and self._mended[at] < found.end:
+                read = (*found.issues, "letter_read_as_digit")
+                yield self._captioned(replace(found, issues=read))
+            else:
+                yield self._captioned(found)
+            previous = found
+
+    def _captioned(self, found: Mention) -> Mention:
+        """Apply "(Rs. in lakhs)" and "Amounts in EUR thousand." to the figures below."""
+        if self._captions is None:
+            self._captions = [
+                (m.end(), _caption_end(self.text, m.end()), _SCALES[m["scale"].casefold()])
+                for m in _CAPTION.finditer(self.text)
+            ]
+        if found.form != "money" or found.quantity is None or "\n" not in self.text:
+            return found
+        for begin, end, scale in self._captions:
+            if not begin <= found.start < end or "scale_from_heading" in found.issues:
+                continue
+            scaled = any(
+                self.low(k) in _SCALES | _SHORT_SCALES for k in range(found.first, found.last)
+            )
+            power = len(str(scale)) - 1
+            if not scaled and not _in_full(found.quantity.value, max(6, power)):
+                return _rescaled(found, power)
+        return found
+
+    def _is_noise(self, found: Mention, previous: Mention | None) -> bool:
+        if is_debris(self.text, found.start, found.end):
+            return True
+        if found.form == "bps":
+            return is_label(self.text, found.start, found.end)
+        if found.form != "money":
+            return False
+        if self.tokens[found.first].text == "000":
+            return True  # "in '000 EUR"
+        if is_label(self.text, found.start, found.end):
+            return True
+        # "6,400 EUR (sjx thousand four hundred Euros)": a repeat with a slip in it
+        if not previous or previous.form != "money" or found.currency != previous.currency:
+            return False
+        opened = self.low(previous.last) == "(" and self.low(found.last) == ")"
+        words = range(previous.last + 1, found.last)
+        return (
+            opened
+            and found.first - previous.last < 6
+            and found.first > previous.last + 1
+            and all(self.tokens[k].kind == "word" or self.low(k) in _HYPHENS for k in words)
+            and any(self.low(k) in _SCALES or self.low(k) == "hundred" for k in words)
+        )
+
+    def _all_mentions(self) -> Iterator[Mention]:
         # Both readers produce spans in order. Keep one written amount pending so its
         # heading can still supply a scale. Inserting cells into a long list costs a
         # shift of every written amount that follows, once for every bare figure.
@@ -1632,6 +1740,9 @@ class Reader:
             return None
         if self._changes_before(i):
             return None
+        apart = not self._adjacent(end) and joiner in _HYPHENS
+        if apart and number and _YEAR.fullmatch(self.tokens[i].text) and not low:
+            return None  # "2031 - EUR 48,200" gives the amount for a year
         high = self.quantity_at(j)
         if low and high:
             if low.form != high.form or low.quantity is None or high.quantity is None:
@@ -1744,6 +1855,20 @@ def _column_currency(mention: Mention, code: str | None) -> Mention:
             if q.currency == mention.currency
         ),
     )
+
+
+_CAPTION = re.compile(
+    r"\((?:amounts?[ \t]+|figures?[ \t]+)?(?:Rs\.?|INR|₹)?[ \t]*in[ \t]+(?:Rs\.?[ \t]*)?"
+    r"(?P<scale>lakhs?|lacs?|crores?)\)",
+    re.IGNORECASE,
+)
+_CAPTION_REACH = 3000
+
+
+def _caption_end(text: str, begin: int) -> int:
+    """Return where the table under a caption ends: at the first sentence or empty lines."""
+    stop = re.compile(r"\n[ \t]*\n[ \t]*\n|\.[ \t]*\n").search(text, begin)
+    return min(stop.start() if stop else len(text), begin + _CAPTION_REACH)
 
 
 def _in_full(printed: Decimal, scale: int) -> bool:
