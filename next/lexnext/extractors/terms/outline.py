@@ -1453,6 +1453,31 @@ def _full(number_text: str, marks: Iterable[str]) -> str:
     return number_text + "".join(f"({m})" for m in marks)
 
 
+# "Signed by the parties" on a line of its own: the last clause is over.
+_SIGNED_LINE = Scanner(
+    r"(?<=[.;:\n])[^\S\n]{0,40}\n[^\S\n]{0,40}(?:(?:Signed|SIGNED)\s(?:(?i:by|for|at|in|on\sbehalf|as\sa\sdeed)\b)"
+    r"|(?:Executed|EXECUTED)\s(?i:by|as|on\sbehalf)\b|(?i:in\switness\swhereof)\b)"
+)
+
+
+_SIGNATURES = re.compile(
+    r"\W*(?:signator(?:y|ies)|signatures?|signing|execution)\W*", re.IGNORECASE
+)
+
+
+def _before_signing(text: str, node: _Node, signed: list[int]) -> int:
+    """Return where a clause ends, which is before the signatures under it."""
+    if node.kind in {"attachment", "part"}:
+        return node.end
+    last = node.children[-1] if node.children else node
+    i = bisect.bisect_right(signed, last.mark.end)
+    if i == len(signed) or signed[i] >= node.end:
+        return node.end
+    if _SIGNATURES.fullmatch(text, last.mark.end, signed[i]):
+        return node.end  # "22. Signatories" holds the signatures
+    return signed[i]
+
+
 def outline_text(text: str, mentions: Sequence[Mention]) -> Outline:
     """Work out the clauses of a plain text contract."""
     every = _Collector(text, mentions).collect()
@@ -1463,6 +1488,7 @@ def outline_text(text: str, mentions: Sequence[Mention]) -> Outline:
     ids: dict[int, str] = {}
     printed: dict[int, str] = {}
     stack = list(reversed(root.children))
+    signed = [m.start() for m in _SIGNED_LINE.finditer(text)]
     while stack:
         node = stack.pop()
         id_ = f"c{len(clauses) + 1}"
@@ -1496,7 +1522,7 @@ def outline_text(text: str, mentions: Sequence[Mention]) -> Outline:
                 label=label,
                 full=full,
                 start=mark.start,
-                end=_trim(text, mark.end, node.end),
+                end=_trim(text, mark.end, _before_signing(text, node, signed)),
                 label_end=mark.end,
                 parent=ids.get(id(node.parent)),
                 number=node.number,

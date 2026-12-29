@@ -134,6 +134,27 @@ _FOOTER: Final = re.compile(
     r"(?:/A|12G|SB|405)?(?:/A)?,\s*$"
 )
 _TWO_DIGIT_PIVOT: Final = 50
+# "05/11/2003 (Ethiopian Calendar)" is another day in ours.
+_OTHER_CALENDAR: Final = re.compile(
+    r"\s*,?\s*(?:in\s+the\s+|according\s+to\s+the\s+)?[(\[]?\s*(?:"
+    r"(?P<name>Ethiopian|Hijri|Hijra|Islamic|Hebrew|Jewish|Persian|Iranian|Coptic|Buddhist|Julian)"
+    r"\s+(?:calendar|era)\b|(?P<letters>E\.C\.|A\.H\.|B\.E\.))",
+    re.IGNORECASE,
+)
+_CALENDAR_LETTERS: Final = {"ec": "ethiopian", "ah": "hijri", "be": "buddhist"}
+# "on 2 1 March 2031": a scan put a gap in "21".
+_SPLIT_DAY: Final = re.compile(
+    r"\b(?:on|from|dated?|of|by|until|before|after|to|and|is|the|till)[^\S\n](?P<ten>[123])[^\S\n]\Z",
+    re.IGNORECASE,
+)
+# "4% per annum" is a rate, "annual leave" a kind of leave and "hourly paid" a kind of staff.
+_RATE_BEFORE: Final = re.compile(
+    r"(?:%|\bper\s?cent(?:age)?|\bbasis\s+points)\s*\)?\s*$", re.IGNORECASE
+)
+_NAMES_LEAVE: Final = re.compile(
+    r"\s+(?:(?:paid|sick|holiday)\s+)?(?:leave|holidays?|vacation)\b|(?:\s+|-)(?:paid|rated)\b(?!\s+(?:in|by|on|to)\b)",
+    re.IGNORECASE,
+)
 
 
 @dataclass(frozen=True, slots=True)
@@ -144,6 +165,8 @@ class DateMention:
     end: int
     value: DateValue | None
     alternatives: tuple[DateValue, ...] = ()
+    calendar: str | None = None
+    """The other calendar that the text names, such as "Ethiopian". Then there is no value."""
 
 
 def _value(year: int | None, month: int | None, day: int | None) -> DateValue | None:
@@ -193,6 +216,26 @@ def _forms(text: str, *, day_leads: bool) -> list[DateMention]:
             others = tuple(r for r in readings[1:] if r != readings[0])
             found.append(DateMention(match.start(), match.end(), readings[0], others))
     return found
+
+
+def _mention(
+    text: str, match: re.Match[str], value: DateValue | None, others: tuple[DateValue, ...]
+) -> DateMention:
+    """Return a date, after a look at the words on both sides of it."""
+    start, end = match.span()
+    if other := _OTHER_CALENDAR.match(text, end):
+        name = other["name"] or _CALENDAR_LETTERS[other["letters"].replace(".", "").lower()]
+        return DateMention(start, end, None, calendar=name.capitalize())
+    day = match["d3"]
+    if (
+        value is not None
+        and day
+        and len(day) == 1
+        and (split := _SPLIT_DAY.search(text, max(0, start - 14), start))
+        and (whole := _value(value.year, value.month, int(split["ten"] + day)))
+    ):
+        return DateMention(split.start("ten"), end, whole, (value,))
+    return DateMention(start, end, value, others)
 
 
 def find_dates(text: str, *, day_first: bool = False) -> list[DateMention]:
@@ -252,7 +295,7 @@ def find_dates(text: str, *, day_first: bool = False) -> list[DateMention]:
             value = _value(int(match["y5"]), int(match["m5"]), int(match["d5"]))
             if value is None:
                 continue
-        found.append(DateMention(match.start(), match.end(), value, others))
+        found.append(_mention(text, match, value, others))
     found += _forms(text, day_leads=day_leads)
     taken = {(m.start, m.end) for m in found}
     for match in _BLANK_DATE.finditer(text):
@@ -362,9 +405,15 @@ def find_recurring(text: str) -> list[RecurringMention]:
     for match in _RECURRING.finditer(text):
         if match.start() and text[match.start() - 1].isalnum():
             continue
+        if _RATE_BEFORE.search(text, max(0, match.start() - 24), match.start()) and (
+            match["unit3"] or (match["adjective"] or "").lower().startswith("per")
+        ):
+            continue
         interval, unit, times = 1, "day", 1
         if match["adjective"]:
             word = match["adjective"]
+            if _NAMES_LEAVE.match(text, match.end()):
+                continue
             if word[0].isupper() and not word.isupper() and _NAME_FOLLOWS.match(text, match.end()):
                 before = text[: match.start()].rstrip()[-1:]
                 if before not in ("", "."):

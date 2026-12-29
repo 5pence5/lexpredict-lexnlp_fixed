@@ -9,7 +9,7 @@ from dataclasses import dataclass
 
 from lexnext.scanning import Scanner
 
-from ..homeland import home
+from ..homeland import land
 from ._data import (
     STATE_NAMES,
     Law,
@@ -332,6 +332,53 @@ _SHARED = frozenset(
         "patents act",
     ]
 )
+_WORLD_KNOWN = re.compile(
+    r"\b(?:FCPA|FATCA|FIRPTA|ERISA|HIPAA|DMCA|CCPA|COPPA|GLBA|Sarbanes|Dodd|Gramm|Hart-Scott|Foreign\s+Corrupt|USA\s+PATRIOT"
+    r"|Foreign\s+Account\s+Tax|Securities\s+Exchange\s+Act|Internal\s+Revenue\s+Code|Uniform\s+Commercial\s+Code"
+    r"|Bankruptcy\s+Code|Foreign\s+Sovereign|Trust\s+Indenture|Digital\s+Millennium|Trading\s+with\s+the\s+Enemy"
+    r"|International\s+Emergency\s+Economic)\b"
+)
+"""American laws that contracts all over the world name, and that no other country has."""
+_WITH_YEAR = re.compile(r"\bof\s+(?:1[789]|20)\d\d$")
+_AMERICAN_AFTER = re.compile(
+    r"\s*(?:,?\s*(?:of|in)\s+(?:the\s+)?|\(\s*(?:the\s+)?)(?:United\s+States|U\.\s?S\.|USA?\b)"
+)
+_AMERICAN_BEFORE = re.compile(
+    r"\b(?:United\s+States|U\.\s?S\.|USA?|American?|Federal)(?:['\u2019]s?)?\s+(?:[Ff]ederal\s+)?$"
+)
+_NUMBER_OF_YEAR = re.compile(r",?\s+(?:\(?No\.?\s*)?\d{1,3}\s+of\s+(?:19|20)\d\d\b")
+_OTHER_TERM = re.compile(
+    r"[(\u201c\"]\s*(?:the\s+)?[\u201c\"]?(?P<name>Code|[A-Z]{3,6})[\u201d\"]?\s*(?P<close>[)\u201d\"])"
+)
+_TERM_MEANS = re.compile(r"\s*(?:means|refers\s+to|is)\s+(?P<what>[^.;\n]{3,120})")
+_LAW_WORDS = re.compile(r"\b(?:Acts?|Code|Laws?|Statutes?|U\.?\s?S\.?\s?C)\b")
+_CONDUCT = re.compile(r"\bCode\s+(?:of|for|on)\b|\b(?:[Cc]onduct|[Pp]ractice|[Ee]thics)\s+Code\b")
+
+
+def _other_terms(text: str) -> frozenset[str]:
+    """Return the abbreviations that the document gives to something that is no law.
+
+    In "the Amateur Pentathlon Association ("APA")", APA is a party, and ""Code" means the Rowing
+    Code of Conduct" is not the Internal Revenue Code.
+    """
+    found: set[str] = set()
+    for m in _OTHER_TERM.finditer(text):
+        name = m["name"]
+        if m["close"] == ")":
+            what = text[max(0, m.start() - 90) : m.start()]
+            initials = "".join(w[0] for w in re.findall(r"[A-Z][a-z]\w*", what))
+            if name != "Code" and not initials.endswith(name):
+                continue
+            what = what[-(12 * len(name) + 30) :]
+        elif means := _TERM_MEANS.match(text, m.end()):
+            what = means["what"]
+        else:
+            continue
+        if not _LAW_WORDS.search(what) or (name == "Code" and _CONDUCT.search(what)):
+            found.add(name)
+    return frozenset(found)
+
+
 _US_CODE_NEXT = re.compile(r"[^.;]{0,30}?\d+\s*U\.?\s?S\.?\s?C")
 _BRITISH_YEAR = re.compile(r"\s(?P<year>(?:1[6-9]|20)\d\d)\b(?!-\d)")
 _AMERICAN = Scanner(r"U\.\s?S\.|United\s+States|C\.F\.R|\bDelaware\b|\bNew\s+York\b")
@@ -465,7 +512,9 @@ def _is_label(text: str, mention: LawMention) -> bool:
 class Laws:
     """All references to written law in one text."""
 
-    def __init__(self, text: str, *, opinion: bool, home: str = "") -> None:
+    def __init__(self, text: str, *, opinion: bool, home: str = "", locale: str = "") -> None:
+        self.land = None if opinion else land(text, locale)
+        self.others = _other_terms(text)
         self.home = home
         self.text = text
         self.opinion = opinion
@@ -719,6 +768,8 @@ class Laws:
                         hits = laws()["bankruptcy code"]  # the act of 1898 ended in 1979
                 self._mention(start, end, hits, "act.name", 0.97)
         for m in _ACRONYM.finditer(text):
+            if m[0] in self.others:
+                continue
             if m[0] not in _ACRONYMS or (m[0] == "UCC" and text[m.end() : m.end() + 1] in "-–‑"):
                 continue
             if named := table.get(name_key(m[0])):
@@ -732,10 +783,12 @@ class Laws:
                 )
         self._cited_names()
         self._numbered_names()
+        if self.land == "other":
+            self.mentions = [x for x in self.mentions if self._means_ours(x)]
         shared = [x for x in self.mentions if name_key(text[x.start : x.end]) in _SHARED]
-        if shared and not self.opinion and (where := home(text)) != "us":
+        if shared and not self.opinion and self.land != "us":
             unclear = [x for x in shared if not _US_CODE_NEXT.match(text, x.end)]
-            if where == "gb":
+            if self.land == "gb":
                 self.mentions = [x for x in self.mentions if x not in unclear]
             else:
                 self.unclear = {x.start for x in unclear if x.laws[0].id.endswith("/s552")}
@@ -755,10 +808,29 @@ class Laws:
             kept.append(mention)
         self.mentions = kept
 
+    def _means_ours(self, mention: LawMention) -> bool:
+        """Say whether a document of a third country names an American law.
+
+        Most countries with English law have a Privacy Act and an Income Tax Act of their own.
+        """
+        if any(law.place != "us" for law in mention.laws):
+            return True
+        text, words = self.text, self.text[mention.start : mention.end]
+        return bool(
+            mention.rule == "act.cited"
+            or _WORLD_KNOWN.search(words)
+            or _WITH_YEAR.search(words)
+            or _US_CODE_NEXT.match(text, mention.end)
+            or _AMERICAN_AFTER.match(text, mention.end)
+            or _AMERICAN_BEFORE.search(text, max(0, mention.start - 40), mention.start)
+        )
+
     def _foreign_name(self, found: tuple[int, int, tuple[Law, ...]], end: int) -> bool:
         """``Freedom of Information Act 2000``: a year without "of" that is not the year of our act."""
         start, stop, hits = found
         year = _BRITISH_YEAR.match(self.text, end)
+        if stop == end and _NUMBER_OF_YEAR.match(self.text, end):
+            return True  # the Arbitration Act 42 of 1965 is South African
         if stop != end or not year or year["year"] in {law.year for law in hits}:
             return False
         self.foreign.add(self.text[start:stop])
@@ -908,7 +980,8 @@ class Laws:
         text = self.text
         defaults: dict[str, tuple[Law, ...]] = {}
         if not self.opinion:
-            defaults["Code"] = laws()["internal revenue code"]
+            if self.land != "other" and "Code" not in self.others:
+                defaults["Code"] = laws()["internal revenue code"]
             if _OFFERING.search(text):  # the usual meaning in a securities document
                 defaults["Act"] = laws()["securities act of 1933"]
         names = {**defaults, **self.defined}
@@ -2143,6 +2216,13 @@ _MAY_PRECEDE = frozenset(
 def _cut_off(text: str, start: int, low: int) -> bool:
     """Whether the match is only the end of a longer, unknown name."""
     m = re.search(r"([^\s]+) $", text[max(low, start - 30) : start])
+    joined = re.search(r"\b([A-Z][a-z]+)\s+(?:and|&)\s+$", text[max(low, start - 30) : start])
+    if (
+        joined
+        and re.match(r"[A-Z][a-z]+\s+Act\b", text[start : start + 30])
+        and joined[1] not in ("Act", "Acts", "Code", "Law", "Laws", "Regulations", "Rules")
+    ):
+        return True  # "Health and Safety Act" is no SAFETY Act
     if not m or (m[1][-1] in ',;:.)”"' and m[1].lower() not in ("u.s.",)):
         return False
     if m[1].lower() in STATE_NAMES:
