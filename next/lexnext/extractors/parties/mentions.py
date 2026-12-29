@@ -168,6 +168,7 @@ def short_names(text: str, draft: Draft, taken: set[str]) -> list[Alias]:
             or low in ORG_WORDS
             or low in _COMMON
             or place_code(low)
+            or re.fullmatch(r"[ivx]{2,5}", low)
             or is_role(option)
             or low.split()[-1] in {"of", "and", "the", "for", "in", "&"}
         ):
@@ -213,6 +214,15 @@ _COMMON = frozenset(
         "the united",
         "general",
         "national",
+        "regional",
+        "northern",
+        "southern",
+        "eastern",
+        "western",
+        "central",
+        "royal",
+        "institute",
+        "society",
         "american",
         "united",
         "first",

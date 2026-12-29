@@ -1,4 +1,5 @@
 # SPDX-License-Identifier: MIT
+# ruff: noqa: E501, RUF001 - long patterns, and quotes as contracts print them
 """Checking the names that were read, once the whole contract has been seen.
 
 Most wrong lists hold one name too many: a job title, a heading or an address. This
@@ -13,10 +14,12 @@ from .introduction import Draft, clean
 from .legal_forms import FORM_RE, GOVERNMENT_RE, strip_form
 from .names import has_form, looks_organisational
 from .places import PLACE
+from .roles import is_role
 
 # Words before a name that belong to the sentence or the heading.
 _LEAD = re.compile(
-    r"(?:(?:and|to|for|by|from|with|of|that)\s+(?=[A-Z])"
+    r"(?:(?:and|to|for|by|from|with|of|that|BY)\s+(?=[A-Z])"
+    r"|(?:SENDER|SHIPPER|CARRIER|LESSOR|LESSEE|BUYER|SELLER|SUPPLIER|CUSTOMER)\s+(?=(?:[A-Z][\w.&'’\-]*\s+){2})"
     rf"|[A-Z]{{1,2}}\d[\dA-Z]?\s\d[A-Z]{{2}},?\s+(?:(?i:{PLACE}),?\s+)?and\s+"
     r"|RECITALS?:?\s+(?:[A-Z1]\.\s+)?"
     r"|(?:EXHIBIT|Exhibit)\s+\d[\w.()\-]*\s+"
@@ -59,6 +62,27 @@ _JUNK = re.compile(
 )
 # "New Hyde Park, New York 11042"
 _IN_ADDRESS = re.compile(rf",?\s{{1,20}}(?:{PLACE}|[A-Z]{{2}})\s{{1,20}}\d{{5}}\b")
+# A kind of company and not the name of one: "Private Limited", "a Reputable Insurance Company".
+_KIND_ONLY = re.compile(
+    r"(?i)(?:(?:the|an?|any|new|name\s+of|public|private|limited|insurance|trust|contracting|parent|holding|special|purpose|reputable|surviving|operating|"
+    r"joint|stock|savings|bank|and|reinsurance|title|leasing|management|shipping|single|liability|listed|foreign|local|project|applicant)[\s\-]+)+"
+    r"(?:company|corporation|limited|private)$"
+)
+_COPY_MARK = re.compile(
+    r"(?i)(?:public|official|certified)\s+copy\b|\d+\.\s+[A-Z ]+\s+OF\s+(?:NEW\s+)?COMPANY$"
+)
+_LAW_TITLE = re.compile(r"\s+(?:Act|Law|Ordinance|Regulations?|Rules)\b")
+# The line above a name: "THE REGISTRY ACT", "TERMS AND CONDITIONS FOR", "A. Tenant", "1 Sellers"
+_LINE_ABOVE = re.compile(
+    r"(?i)(?:.*\b(?:act|for|agreement|contract|deed|lease|particulars|schedule|parties|annex(?:ure)?\s+\w{1,3}|representative|director|president|secretary|manager|officer|(?:undersigned))"
+    r"|(?:the\s+)?(?:\(?\w{1,2}[.)]?\s+)?(?P<role>[a-z]+))\s*$"
+)
+_OWNED = re.compile(r"(?:[A-Z]+\s+){0,4}(?:OWNED|ISSUED|OPERATED|SUPPLIED|MADE)\s+BY\s+")
+_ANY_FIRM = re.compile(r"(?i)\b(?:an?|any)\s$")
+# "“Auditor” means Finch and Rowe LLP"
+_MEANS = re.compile(
+    r"(?i)[\"“][\w ]*(?:auditor|valuer|registrar|rating\s+agency|exchange|expert|arbitrator)s?[\"”]\s*(?:means|shall\s+mean)[^.;]{0,60}$"
+)
 _LAW_FIRM = re.compile(
     r"(?i)(?:\bcop(?:y|ies)\b[^.;]{0,60}\bto\b|\breturn\s+to\b|\bprepared\s+by\b)[\s\S]{0,60}$"
 )
@@ -77,7 +101,19 @@ def _is_junk(text: str, draft: Draft) -> bool:
         return bool(_WITHIN.search(before)) and not has_form(name)
     if _JUNK.match(name) and not re.match(rf"(?i){_TITLES}\b.*\b(?:inc|llc|ltd)\b", name):
         return True
-    if FORM_RE.fullmatch(name):
+    if FORM_RE.fullmatch(name) or (
+        _KIND_ONLY.fullmatch(re.sub(r"^\d+\.\s", "", name)) and not draft.aliases
+    ):
+        return True
+    if _COPY_MARK.match(name) or re.fullmatch(r"[IVXivx]+\.", name):
+        return True
+    if _ANY_FIRM.search(before) and _KIND_ONLY.fullmatch(name):
+        return True  # "with a Reputable Insurance Company"
+    if _MEANS.search(before):
+        return True
+    if has_form(name) and _LAW_TITLE.match(text, draft.end):
+        return True  # "the Savings Bank and Trust Company Act"
+    if "\n" in text[draft.start : draft.end] and re.fullmatch(rf"(?i){PLACE}\s+company", name):
         return True
     return looks_organisational(name) and bool(_LAW_FIRM.search(before)) and not draft.aliases
 
@@ -113,11 +149,60 @@ def _incorporated(name: str) -> bool:
     return bool(re.search(r"(?i)\b(?:inc(?:orporated)?|corp(?:oration)?|co(?:mpany)?)\.?$", name))
 
 
+_AFTER_STATE = re.compile(
+    r",?\s+(?:(?:AND\s+|and\s+)?(?=(?:The|THE)\s+(?:Government|GOVERNMENT)\b)"
+    r"|(?i:extending|implementing|concerning|regarding|relating|respecting|amending|wishing|desiring|recogni[sz]ing|considering|constituting|on|for\s+the|in\s+respect)\b)"
+)
+
+
+def _end_of_state(text: str, draft: Draft) -> None:
+    """Cut "Government of Japan Implementing Article 9" after the name of the state."""
+    printed = text[draft.start : draft.end]
+    if not re.match(r"(?i)(?:the\s+)?(?:government|republic|kingdom)\s+of\s", printed):
+        return
+    if (cut := _AFTER_STATE.search(printed, 14)) or (cut := re.search(r",\s*THE$", printed)):
+        draft.end = draft.start + cut.start()
+    draft.name = clean(text[draft.start : draft.end])
+
+
+def _drop_line_above(text: str, draft: Draft) -> None:
+    """Take a heading or a role off a name that stands on the line below it."""
+    printed = text[draft.start : draft.end]
+    while "\n" in printed:
+        above, below = printed.split("\n", 1)
+        below = below.lstrip()
+        rest = clean(below)
+        found = _LINE_ABOVE.fullmatch(above.strip())
+        if (
+            found is None
+            or (found["role"] and not is_role(found["role"]))
+            or len(rest.split()) < 2
+            or not looks_organisational(rest)
+            or FORM_RE.fullmatch(rest)
+        ):
+            break
+        draft.start = draft.end - len(below)
+        if mark := re.match(r"\(?(?:[A-Z]|\d{1,2})[.)]\s+", below):
+            draft.start += mark.end()
+        printed = text[draft.start : draft.end]
+        draft.name = clean(printed)
+    if draft.name and (owned := _OWNED.match(printed)) and has_form(printed[owned.end() :]):
+        draft.start += owned.end()
+        draft.name = clean(text[draft.start : draft.end])
+
+
 def tidy(text: str, drafts: list[Draft]) -> list[Draft]:
     """Return ``drafts`` with clean names, without those that cannot be parties."""
     out: list[Draft] = []
     for draft in drafts:
         if draft.name:
+            _drop_line_above(text, draft)
+            _end_of_state(text, draft)
+            if draft.kind == "government" and any(
+                d.kind == "government" and d.name and d.name.lower() == draft.name.lower()
+                for d in out
+            ):
+                continue
             lead = _LEAD.match(draft.name) or (
                 _JOB_LEAD.match(draft.name) if draft.source == "signature" else None
             )

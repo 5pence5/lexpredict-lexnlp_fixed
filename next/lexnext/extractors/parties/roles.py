@@ -11,8 +11,8 @@ ROLE_CAPACITY: dict[str, str | None] = {}
 for _capacity, _words in {
     "licensor": "licensor,sublicensor",
     "licensee": "licensee,sublicensee",
-    "supplier": "supplier,seller,vendor",
-    "customer": "customer,client,buyer,purchaser,recipient,end user,subscriber,user",
+    "supplier": "supplier,seller,vendor,verkäufer,vendedor,vendedora,vendeur",
+    "customer": "customer,client,buyer,purchaser,recipient,käufer,comprador,compradora,acheteur,end user,subscriber,user",
     "distributor": "distributor,reseller,dealer,wholesaler,retailer,sub-distributor,subdistributor,var,remarketer",
     "manufacturer": "manufacturer,producer,fabricator",
     "service_provider": "provider,service provider,servicer,administrator,custodian,operator,host,adviser,advisor,investment adviser,manager,"
@@ -25,10 +25,10 @@ for _capacity, _words in {
     "principal": "principal,manufacturer principal",
     "lender": "lender,creditor",
     "borrower": "borrower,debtor",
-    "landlord": "landlord,lessor",
-    "tenant": "tenant,lessee",
-    "employer": "employer",
-    "employee": "employee,executive",
+    "landlord": "landlord,lessor,vermieter,locador,locadora,locadores,arrendador,arrendadora,bailleur,bailleurs",
+    "tenant": "tenant,lessee,mieter,locatário,locatária,arrendatario,arrendataria,locataire,preneur",
+    "employer": "employer,arbeitgeber,empregador,empleador,employeur",
+    "employee": "employee,executive,worker,arbeitnehmer,salarié,trabajador",
     "contractor": "contractor,independent contractor,subcontractor",
     "guarantor": "guarantor,surety",
     "investor": "investor,stockholder,shareholder,subscriber investor",
@@ -42,6 +42,15 @@ for _capacity, _words in {
     for _word in _words.split(","):
         ROLE_CAPACITY[_word] = _capacity
 for _word in [
+    "sender",
+    "shipper",
+    "consignee",
+    "grower",
+    "hirer",
+    "insurer",
+    "insured",
+    "researcher",
+    "surveyor",
     "company",
     "corporation",
     "parent",
