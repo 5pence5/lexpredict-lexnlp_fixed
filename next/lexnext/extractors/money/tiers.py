@@ -6,14 +6,17 @@ from __future__ import annotations
 from bisect import bisect_left
 from dataclasses import dataclass, replace
 
+from .currencies import SUBUNITS
 from .expr import Bracket, Const, Expr, Quantity, Tiered, Var, normal_name
-from .formulas import ZERO, Formula, FormulaReader
+from .formulas import ZERO, Formula, FormulaReader, singular
 from .phrases import CONDITIONS, ORDINALS
 from .read import Mention
+from .words import word_set
 
 __all__ = ["TierReader"]
 
 _MOST_TIERS = 12
+_BEFORE_RATE = word_set("at : - – = @ a the rate of")
 
 
 @dataclass(frozen=True, slots=True)
@@ -68,6 +71,86 @@ class TierReader:
         base = base or Var("amount")
         tiers = Tiered(base, tuple(brackets), marginal=not whole)
         return self.grammar.make(i, end, tiers, issues)
+
+    def read_bands(self, i: int, stop: int) -> Formula | None:
+        """Read "first 400,000 tons 6 cents; next 400,000 tons 8 cents", rate after band."""
+        if any(k in self.grammar.by_first for k in range(max(0, i - 4), i)):
+            return None  # "5% on the first $1,000,000": the rate stands before its band
+        brackets: list[Bracket] = []
+        base: Expr | None = None
+        previous: Quantity | None = None
+        unit = form = ""
+        k, end = i, i
+        while k < stop and len(brackets) < _MOST_TIERS:
+            band = self._band(k, previous, stop)
+            if band is None:
+                break
+            low, high, after, counted = band
+            unit = unit or counted
+            base = base or self._base_of_band(after, stop)
+            after = self._past_base(after, stop)
+            while after < stop and self.low(after) in _BEFORE_RATE:
+                after += 1
+            rate = self.grammar.by_first.get(after)
+            if rate is None or after >= stop or rate.quantity is None:
+                break
+            if rate.form not in {"money", "percent"} or rate.form != (form or rate.form):
+                break
+            form = rate.form
+            end, per = self.grammar.per_at(rate.last, stop)
+            if form == "money" and per is None and self.low(rate.last - 1) in SUBUNITS:
+                per = unit  # "first 400,000 tons 6 cents" is a price for each ton
+            if form == "money" and per != unit:
+                return None  # "first 30 days $500" is one sum for all of them
+            brackets.append(Bracket(Const(replace(rate.quantity, per=per)), low, high))
+            previous, k = high, end
+            if high is None:
+                break
+            while self.low(k) in {";", ",", "and"} and k < stop:
+                k += 1
+        if len(brackets) < 2:
+            return None
+        if form == "money":
+            base = Var(f"number of {unit}s", counts=unit)
+        tiers = Tiered(base or Var("amount"), tuple(brackets))
+        return self.grammar.make(i, end, tiers)
+
+    def _band(
+        self, i: int, previous: Quantity | None, stop: int
+    ) -> tuple[Quantity, Quantity | None, int, str] | None:
+        """Return the ends of a band such as "next 400,000 tons", what follows it and its unit."""
+        while self.low(i) in {"the", "for", "on"}:
+            i += 1
+        word, following = self.low(i), self.low(i + 1)
+        if previous is not None and word == "thereafter":
+            return previous, None, i + 1, ""
+        opens = self._opens_above(word, following) or (word == "in" and following == "excess")
+        if previous is None and word != "first":
+            return None
+        if previous is not None and not opens and word not in ORDINALS:
+            return None
+        at = i + 1
+        while opens and self.low(at) in {"excess", "of", "than"}:
+            at += 1
+        limit = self.grammar.threshold_at(at)
+        if limit is None or limit[1] > stop:
+            return None
+        amount, end = limit
+        unit = "" if amount.currency else singular(self.low(end - 1))
+        if previous is None:
+            return ZERO, amount, end, unit
+        if amount.currency != previous.currency:
+            return None
+        if opens:
+            return (previous, None, end, unit) if amount.value == previous.value else None
+        return previous, replace(amount, value=amount.value + previous.value), end, unit
+
+    def _base_of_band(self, end: int, stop: int) -> Expr | None:
+        """Return "Net Sales" in "first $1,000,000 of Net Sales: 5%"."""
+        if self.low(end) != "of":
+            return None
+        base = self.grammar.noun_at(end + 1, stop, listed=False)
+        return base.expr if base else None
 
     def _continues(self, previous: Quantity | None, zone: _Zone) -> bool:
         """Tell whether this is the next slice, in the same currency."""

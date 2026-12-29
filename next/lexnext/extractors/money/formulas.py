@@ -41,6 +41,7 @@ from .phrases import (
     COMPOUND_HEADS,
     CONDITIONS,
     DANGLING,
+    DEDUCTIONS,
     EXTRAS,
     FIGURE_WORDS,
     FLOOR_LEADS,
@@ -84,6 +85,7 @@ from .phrases import (
     THRESHOLD_FILLERS,
     TIME_STOPS,
     TIME_UNITS,
+    UNIT_ADJECTIVES,
     UNIT_ENDINGS,
     VALUE_WORDS,
     VERBS_BEFORE_CHANGE,
@@ -91,7 +93,7 @@ from .phrases import (
 from .read import Mention, Reader, Token
 from .words import word_set
 
-__all__ = ["Formula", "FormulaReader"]
+__all__ = ["Formula", "FormulaReader", "singular"]
 
 _ROMAN = "i ii iii iv v vi vii viii ix x xi xii"
 _NUMERALS = tuple(_ROMAN.split())
@@ -189,7 +191,7 @@ class FormulaReader:
         while i < len(self.tokens):
             floor = found[-1].last if found else 0
             start = self._start_for(i, floor)
-            formula = None
+            formula = tiers.read_bands(i, self._stops[i]) if self.low(i) == "first" else None
             if start is not None:
                 formula = tiers.read(start, self._stops[start]) or self._read(start)
                 if formula and self.low(start - 1) == "(" and start - 1 >= floor:
@@ -472,7 +474,34 @@ class FormulaReader:
             if self._belongs_to_rate(left, right.expr):
                 left = Parsed(left.expr, right.end)
                 continue
+            taken_off = sign == "-" and isinstance(right.expr, Var)
             left = Parsed(_join(sign, left.expr, right.expr), right.end)
+            if taken_off and not listed:
+                left = self._also_taken_off(left, stop)
+        return left
+
+    def _also_taken_off(self, left: Parsed, stop: int) -> Parsed:
+        """Read the rest of "net sales less returns, discounts and freight"."""
+        if self.low(left.end - 1) not in DEDUCTIONS:
+            return left
+        for _ in range(_CHAIN):
+            k = left.end + (self.low(left.end) == ",")
+            k += self.low(k) == "and"
+            if k == left.end or k >= stop:
+                break
+            begin = k
+            while self.tokens[k].kind == "word" and k < min(stop - 1, begin + 4):
+                if self.low(k) in DEDUCTIONS or self.low(k) in CLAUSE_WORDS:
+                    break
+                k += 1
+            # "less returns and discounts shall be ..." starts another thought
+            if self.low(k) not in DEDUCTIONS or self.low(k + 1) in CLAUSE_WORDS:
+                break
+            ends = k + 1 >= stop or self.low(k + 1) in {",", "and", ".", ";", ")", "for", "in"}
+            var = self._var(begin, begin, k + 1, k + 1) if ends else None
+            if var is None:
+                break
+            left = Parsed(Sub(left.expr, var), k + 1)
         return left
 
     def _belongs_to_rate(self, left: Parsed, right: Expr) -> bool:
@@ -941,6 +970,10 @@ class FormulaReader:
         word = self.low(i)
         if word in ADVERBS:
             return i + 1, TIME_UNITS[word]
+        if word == "for" and self.low(i + 1) in {"each", "every"}:
+            # Only periods: "for each year". What is paid "for each item" is read elsewhere.
+            end, unit = self._one_per(i + 1, stop)
+            return (end, unit) if unit in PERIODS else (i, None)
         if word not in {"per", "a", "an", "each", "every", "/"} or i + 1 >= stop:
             return i, None
         j = i + 1
@@ -956,19 +989,28 @@ class FormulaReader:
         counted = word == "per" and unit.isdecimal() and len(unit) <= 6 and j not in self.inside
         if counted and j + 1 < stop and self.tokens[j + 1].kind == "word":
             end = j + 2 + (self.low(j + 2) in {"period", "periods"} and j + 2 < stop)
-            return end, f"{unit} {_singular(self.low(j + 1))}"  # "per 100 kilograms"
+            return end, f"{unit} {singular(self.low(j + 1))}"  # "per 100 kilograms"
         if word not in {"per", "/"} or self.tokens[j].kind != "word" or j in self.inside:
             return i, None
         joined = unit in {"kilowatt", "megawatt", "man", "person"} and self.low(j + 1) == "-"
         if joined and j + 2 < stop and self.tokens[j + 2].kind == "word":
-            return j + 3, f"{unit}-{_singular(self.low(j + 2))}"  # "per kilowatt-hour"
+            return j + 3, f"{unit}-{singular(self.low(j + 2))}"  # "per kilowatt-hour"
         watts = unit in {"kilowatt", "megawatt"} and self.low(j + 1) in {"hour", "hours"}
         if (watts or unit in {"square", "cubic", "metric"}) and j + 1 < stop:
-            return j + 2, f"{unit} {_singular(self.low(j + 1))}"
+            return j + 2, f"{unit} {singular(self.low(j + 1))}"
         two = j + 1 < stop and self._is_capital(j) and self.tokens[j + 1].kind == "word"
         if two and self._is_capital(j + 1):
-            return j + 2, f"{unit} {_singular(self.low(j + 1))}"  # "per Ordinary Share"
-        return j + 1, _singular(unit)
+            return j + 2, f"{unit} {singular(self.low(j + 1))}"  # "per Ordinary Share"
+        counts = self.low(j + 1)
+        if (
+            unit in UNIT_ADJECTIVES
+            and j + 1 < stop
+            and self.tokens[j + 1].kind == "word"
+            and j + 1 not in self.inside
+            and counts not in CLAUSE_WORDS | NAME_ENDS | {"and", "or", "of", "per", "each"}
+        ):
+            return j + 2, f"{unit} {singular(counts)}"  # "per arriving passenger"
+        return j + 1, singular(unit)
 
     def period_at(self, i: int) -> tuple[int, str | None]:
         """Return the unit of a figure that ends just before token ``i``."""
@@ -1773,7 +1815,7 @@ class FormulaReader:
             end += 3
         if end >= len(self.tokens) or self.tokens[end].kind != "word":
             return None
-        same = unit is not None and _singular(self.low(end)) == unit
+        same = unit is not None and singular(self.low(end)) == unit
         return (Quantity(number.value), end + 1) if same or number.value >= 10 else None
 
 
@@ -1956,7 +1998,8 @@ def _with_period(expr: Expr, per: str) -> Expr:
     return Mul((dated, *expr.items[1:])) if isinstance(expr, Mul) else dated
 
 
-def _singular(word: str) -> str:
+def singular(word: str) -> str:
+    """Return "ton" for "tons"."""
     if word.endswith("ies"):
         return f"{word[:-3]}y"
     return word[:-1] if word.endswith("s") and not word.endswith(("ss", "us")) else word
@@ -1971,5 +2014,5 @@ def _counted(words: Sequence[Token]) -> str | None:
     for k, token in enumerate(words[:-1]):
         if token.low == "number" and words[k + 1].low == "of":
             nouns = [w for w in words[k + 2 :] if w.low not in LEADING | PERIOD_FILLERS | {"call"}]
-            return _singular(nouns[0].low) if nouns else None
+            return singular(nouns[0].low) if nouns else None
     return None
