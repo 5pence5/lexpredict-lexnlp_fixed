@@ -10,6 +10,8 @@ from dataclasses import dataclass
 from lexnext.scanning import Scanner
 
 from ..homeland import land
+from ..shorts import other_meanings
+from ..world.titles import title_start
 from ._data import (
     STATE_NAMES,
     Law,
@@ -98,7 +100,9 @@ _ORDINALS = [
     "Twenty-Seventh",
 ]
 _AMENDMENT = re.compile(
-    r"\bAmendments?\b(?!\s+(?:to\s+(?:the\s+|this\s+|that\s+|such\s+)?[A-Z]|and Restated|No\b))"
+    r"\bAmendments?\b(?!\s+(?:to\s+(?!the\s+(?:United\s+States|U\.S\.|US|[Ff]ederal)\s+Constitution)"
+    r"(?:the\s+|this\s+|that\s+|such\s+)?[A-Z]|and Restated|No\b))"
+    r"(?:\s+to\s+the\s+(?:United\s+States|U\.S\.|US|[Ff]ederal)\s+Constitution\b)?"
 )
 _WHICH = re.compile(
     rf"\b(?P<which>{'|'.join(sorted(_ORDINALS, key=len, reverse=True))}|\d{{1,2}}(?:st|nd|rd|d|th))\s+$"
@@ -136,7 +140,7 @@ _RULE = Scanner(r"\b(?:Rules?|RULES?)[\s\xa0]*(?=\d|[A-Z]\d{2})")
 _COURT_RULE_NUMBER = re.compile(r"\d{1,2}(?:\.\d{1,2})?|[1-9]\d{3}|\d{3}|1\d{3}-\d")
 
 _REGULATION = Scanner(
-    r"\bREG(?:ULATION)?\s+[A-Z][A-Z-]{0,3}\b|\bReg(?:ulations?|\.)\s+(?P<letter>[A-Z](?:[-‑–]?(?:[A-Z]{1,3}|[0-9]))?)\b(?![.']\w)"
+    r"\bREG(?:ULATION)?\s+[A-Z][A-Z-]{0,3}\b|\bReg(?:ulations?|\.)\s+(?P<letter>[A-Z](?:[-‑–]?(?:[A-Z]{1,3}|[0-9]))?)\b(?![.']\w|[I]{0,2}/\d)"
 )
 _MORE_LETTERS = re.compile(
     r"\s*,?\s*(?:,|and|or)\s*(?P<letter>[B-HJ-Z]{1,2})\b(?![.'’&-]?\w|\.\w|\s[A-Z])"
@@ -347,38 +351,6 @@ _AMERICAN_BEFORE = re.compile(
     r"\b(?:United\s+States|U\.\s?S\.|USA?|American?|Federal)(?:['\u2019]s?)?\s+(?:[Ff]ederal\s+)?$"
 )
 _NUMBER_OF_YEAR = re.compile(r",?\s+(?:\(?No\.?\s*)?\d{1,3}\s+of\s+(?:19|20)\d\d\b")
-_OTHER_TERM = re.compile(
-    r"[(\u201c\"]\s*(?:the\s+)?[\u201c\"]?(?P<name>Code|[A-Z]{3,6})[\u201d\"]?\s*(?P<close>[)\u201d\"])"
-)
-_TERM_MEANS = re.compile(r"\s*(?:means|refers\s+to|is)\s+(?P<what>[^.;\n]{3,120})")
-_LAW_WORDS = re.compile(r"\b(?:Acts?|Code|Laws?|Statutes?|U\.?\s?S\.?\s?C)\b")
-_CONDUCT = re.compile(r"\bCode\s+(?:of|for|on)\b|\b(?:[Cc]onduct|[Pp]ractice|[Ee]thics)\s+Code\b")
-
-
-def _other_terms(text: str) -> frozenset[str]:
-    """Return the abbreviations that the document gives to something that is no law.
-
-    In "the Amateur Pentathlon Association ("APA")", APA is a party, and ""Code" means the Rowing
-    Code of Conduct" is not the Internal Revenue Code.
-    """
-    found: set[str] = set()
-    for m in _OTHER_TERM.finditer(text):
-        name = m["name"]
-        if m["close"] == ")":
-            what = text[max(0, m.start() - 90) : m.start()]
-            initials = "".join(w[0] for w in re.findall(r"[A-Z][a-z]\w*", what))
-            if name != "Code" and not initials.endswith(name):
-                continue
-            what = what[-(12 * len(name) + 30) :]
-        elif means := _TERM_MEANS.match(text, m.end()):
-            what = means["what"]
-        else:
-            continue
-        if not _LAW_WORDS.search(what) or (name == "Code" and _CONDUCT.search(what)):
-            found.add(name)
-    return frozenset(found)
-
-
 _US_CODE_NEXT = re.compile(r"[^.;]{0,30}?\d+\s*U\.?\s?S\.?\s?C")
 _BRITISH_YEAR = re.compile(r"\s(?P<year>(?:1[6-9]|20)\d\d)\b(?!-\d)")
 _AMERICAN = Scanner(r"U\.\s?S\.|United\s+States|C\.F\.R|\bDelaware\b|\bNew\s+York\b")
@@ -411,6 +383,39 @@ _PART_OF_NAME = re.compile(
     r"\b(?!(?:Under|See|The|Any|With|Pursuant|Of|To|In|By|And|Or|Per)\s)[A-Z][\w.&’']*\s+$"
 )
 
+_ISLANDS = {
+    "gu": re.compile(r"\bGuam\b|\bG\.?C\.?A\.\s*§|\bGCA\s*§"),
+    "mp": re.compile(r"\bNorthern\s+Mariana\b|\bCNMI\b"),
+}
+_CONGRESS_NOW = 60
+"""Federal laws are cited by the number of the Congress since the 60th, in 1907."""
+_COMMENCING = Scanner(
+    r"\b(?P<unit>Title|Chapter|Article|Part|Division)\s(?P<number>\d{1,3}(?:\.\d{1,3})?|[IVX]{1,5})\s\(commencing\swith\s(?:Section|§)\s?(?P<section>\d{1,6}(?:\.\d{1,3})?)\)"
+    r"(?:,?\sof\s(?:Title|Chapter|Article|Part|Division)\s[\dIVX.]{1,6}){0,4},?\sof\sthe\s(?:California\s)?(?P<name>[A-Z][a-z]+(?:\s(?:and\s)?[A-Z][a-z]+){0,3})\sCode\b"
+)
+"""Only California writes "Title 7 (commencing with Section 92) of the Penal Code"."""
+_STATE_AMENDMENT = Scanner(
+    r"\bArticles?\s(?P<number>\d{1,3}|[IVXLC]{1,7})\sof\sthe\s(?:Articles\sof\s)?Amendments?\s(?:to|of)\sthe\s(?:Constitution\sof\s(?:the\s(?:Commonwealth|State)\sof\s)?(?P<after>[A-Z][a-z]+)|(?P<before>[A-Z][a-z]+)(?:\sState)?\sConstitution)\b"
+)
+_FAR_PART = Scanner(r"\bFAR\s(?:[Pp]art|PART)\s(?P<part>[1-9]\d?)\b(?!\.\d)")
+_SHORT_FORM = 4
+"""Codes with fewer letters, such as OS and AS, are words and labels too."""
+_MICHIGAN_ACT = Scanner(
+    r"(?<![\w.])(?P<year>(?:18|19|20)\d\d)\s(?:P\.\s?A\.|PA)\s(?P<number>[1-9]\d{0,2})\b(?![-/.]\d)"
+)
+_WASHINGTON = Scanner(
+    r"\b(?P<unit>[Cc]hapters?|CHAPTERS?|[Tt]itles?|TITLES?)\s(?P<number>\d{1,2}[A-Z]?(?:[.-]\d{1,3}[A-Z]?)?)\s(?P<code>RCW|WAC)\b"
+)
+_CODE_FIRST = Scanner(
+    r"\b(?P<name>Government|Vehicle|Labor|Education|Civil|Penal|Public Contract|Public Resources"
+    r"|Health and Safety|Business and Professions|Revenue and Taxation|Water|Corporations)\sCode\s(?=(?:[Ss]ections?|§§?)\s?\d)"
+)
+"""``Government Code Sections 53243 and 53244``. California cites its codes in this way."""
+_CALIFORNIA = re.compile(r"\b(?:California|Cal\.|Calif\.|CA\s9\d{4})")
+_CALIFORNIA_ALONE = re.compile(r"[1-9]\d{3,4}\b(?!-)")
+"""Texas has a Government Code too, whose sections are written 552.001."""
+_ESIGN = Scanner(r"\bE-?SIGN\s+Act\b(?:\s+of\s+2000\b)?")
+_OTHER_CODES = re.compile(r"\bTex(?:as|\.)")
 _BARE = re.compile(r"[^\w]")
 _NATIONAL = {
     "15:77a": "230",
@@ -514,7 +519,8 @@ class Laws:
 
     def __init__(self, text: str, *, opinion: bool, home: str = "", locale: str = "") -> None:
         self.land = None if opinion else land(text, locale)
-        self.others = _other_terms(text)
+        self.region = locale.replace("_", "-").rpartition("-")[2].lower()
+        self.others = other_meanings(text)
         self.home = home
         self.text = text
         self.opinion = opinion
@@ -537,6 +543,7 @@ class Laws:
         self._court_rules()
         self._sections()
         self._whole_acts()
+        self._codes_of_states()
         self._bare()
         for ref in self.refs:
             if (
@@ -611,11 +618,23 @@ class Laws:
                     ref.raw_score = 0.9
                 self._put(ref)
 
+    def _island(self) -> str:
+        """Return the territory whose public laws "P.L. 31-07" means, or an empty string."""
+        region = self.region if self.region in ("gu", "mp") else ""
+        named = [code for code, pattern in _ISLANDS.items() if pattern.search(self.text)]
+        return f"us-{region or named[0]}" if region or len(named) == 1 else ""
+
     def _numbered(self) -> None:
         text = self.text
+        island = self._island()
         for m in (
             _PUBLIC_LAW.finditer(text) if "Pub" in text or "P.L" in text or "P. L" in text else ()
         ):
+            if island and int(m["congress"]) < _CONGRESS_NOW:
+                ref = Ref(m.start(), m.end("law"), "legislation", "public_law", jurisdiction=island)
+                ref.status, ref.title = "unresolved", f"P.L. {m['congress']}-{m['law']}"
+                self._put(ref)
+                continue
             work = f"/us/pl/{m['congress']}/{m['law']}"
             url = (
                 f"https://www.govinfo.gov/link/plaw/{m['congress']}/public/{m['law']}"
@@ -760,6 +779,8 @@ class Laws:
                 continue
             if found:
                 start, end, hits = found
+                if name_key(text[start:end]) == "pension protection act":
+                    hits = table["pension protection act of 2006"]  # not that of 1987
                 if not self.opinion and hits[0].id == _OLD_BANKRUPTCY:
                     number = re.search(
                         r"\b(\d{1,4})[\w()]*\s+of\s+(?:the\s+)?$", text[:start][-40:]
@@ -781,6 +802,9 @@ class Laws:
                     "act.acronym" if m[0] not in _UNSURE else "act.unsure",
                     0.95,
                 )
+        for m in _ESIGN.finditer(text):
+            esign = table["electronic signatures in global and national commerce act"]
+            self._mention(m.start(), m.end(), esign, "act.name", 0.97)
         self._cited_names()
         self._numbered_names()
         if self.land == "other":
@@ -816,13 +840,17 @@ class Laws:
         if any(law.place != "us" for law in mention.laws):
             return True
         text, words = self.text, self.text[mention.start : mention.end]
+        if _AMERICAN_BEFORE.search(text, max(0, mention.start - 40), mention.start):
+            return True
+        whole = title_start(text, mention.start + words.rindex(" ") + 1) if " " in words else None
+        if whole is not None and re.search(r"[A-Z][a-z]", text[whole : mention.start]):
+            return False  # the end of "the Insolvency and Bankruptcy Code"
         return bool(
             mention.rule == "act.cited"
             or _WORLD_KNOWN.search(words)
             or _WITH_YEAR.search(words)
             or _US_CODE_NEXT.match(text, mention.end)
             or _AMERICAN_AFTER.match(text, mention.end)
-            or _AMERICAN_BEFORE.search(text, max(0, mention.start - 40), mention.start)
         )
 
     def _foreign_name(self, found: tuple[int, int, tuple[Law, ...]], end: int) -> bool:
@@ -1018,7 +1046,7 @@ class Laws:
             if generic and not _SAME.search(text, max(0, m.start() - _NEAR), m.start()):
                 continue
             if generic and re.match(
-                r"\s+of\s+(?:Conduct|Ethics|Business)", text[m.end() : m.end() + 20]
+                r"\s+(?:of|for|on)\s+(?:the\s+)?[A-Z][a-z]", text[m.end() : m.end() + 24]
             ):
                 continue
             known = alias in self.defined
@@ -1067,6 +1095,8 @@ class Laws:
         for m in _TREASURY.finditer(text) if "Treas" in text else ():
             self._cfr_list(m.start(), m.end(), "26", "rule.treasury")
         for m in _FAR.finditer(text) if any(w in text for w in _FAR_START) else ():
+            if m["which"] in self.others or "\t" in m[0] or "|" in m[0]:
+                continue
             low, high = _FAR_START[m["which"]]
             for i, item in enumerate(read_sections(text, m.end())):
                 if low <= int(re.match(r"\d+", item.number)[0]) <= high:  # type: ignore[index]
@@ -1106,6 +1136,8 @@ class Laws:
                             )
                         )
         for m in _FAR_ALONE.finditer(text) if not self.opinion else ():
+            if m[0] in self.others or (self.land == "other" and "Acquisition" not in text):
+                continue
             ref = Ref(m.start(), m.end(), "legislation", "rule.far", form="named")
             chapter = "1" if m[0] == "FAR" else "2"
             ref.work_id = "uslm:/us/cfr/t48"
@@ -1804,6 +1836,16 @@ class Laws:
                 codes = table[key]
         if best is None:
             return None
+        written = segment[best:stop]
+        if (
+            len(squash(written)) < _SHORT_FORM
+            and (  # "(as | - Section 7.12", "OS\t0.655"
+                "\t" in segment[best:]
+                or "\n" in segment[best:]
+                or (not written[-1:].isupper() and "." not in written)
+            )
+        ):
+            return None
         if title is None and (
             lead := re.search(r"\b(?P<title>\d{1,4}[A-Z]?(?:\.\d+)?)\s+$", segment[:best])
         ):
@@ -1917,6 +1959,60 @@ class Laws:
             elif items[0].number != number:
                 items = [Item(m.start(), m.start() + len(number), number, (), "")]
             self._put_state(begin, items, items[-1].end, title, tuple(pattern_fits))
+
+    def _codes_of_states(self) -> None:
+        """``1979 P.A. 12``, ``Chapter 59.12 RCW`` and ``Government Code Section 53243``."""
+        text = self.text
+        for m in _MICHIGAN_ACT.finditer(text):
+            title = f"{m['year']} PA {m['number']}"
+            ref = Ref(m.start(), m.end(), "legislation", "act.michigan", jurisdiction="us-mi")
+            ref.status, ref.title, ref.date = "unresolved", title, m["year"]
+            self._put(ref)
+        for m in _WASHINGTON.finditer(text):
+            code = "us-wa-rcw" if m["code"] == "RCW" else "us-wa-admin"
+            unit = m["unit"].lower().rstrip("s")
+            ref = Ref(m.start(), m.end(), "legislation", "state.division", jurisdiction="us-wa")
+            ref.work_id, ref.title = f"usstate:{code}", state_codes()[code].name
+            ref.id = f"{ref.work_id}/{'ch' if unit == 'chapter' else 't'}{m['number']}"
+            ref.pinpoint = ((unit, m["number"]),)
+            self._put(ref)
+        for m in _COMMENCING.finditer(text):
+            codes = self._state_form_at_name(f"California {m['name']} Code")
+            if codes:
+                ref = Ref(m.start(), m.end(), "legislation", "state.division", jurisdiction="us-ca")
+                ref.work_id, ref.title = f"usstate:{codes[0]}", state_codes()[codes[0]].name
+                ref.id = ref.work_id
+                ref.pinpoint = ((m["unit"].lower(), m["number"]),)
+                ref.fields["starts_at"] = m["section"]
+                self._put(ref)
+        for m in _STATE_AMENDMENT.finditer(text):
+            place = state_code(m["after"] or m["before"])
+            number = m["number"] if m["number"].isdigit() else str(_roman(m["number"]))
+            if place and f"{place}-const" in state_codes():
+                self._constitution(m.start(), m.end(), place, "amendment", int(number), "")
+        for m in _FAR_PART.finditer(text) if "FAR" not in self.others else ():
+            ref = Ref(m.start(), m.end(), "legislation", "rule.far", form="named")
+            ref.work_id, ref.title = "uslm:/us/cfr/t48", "Federal Acquisition Regulation"
+            ref.id = f"{ref.work_id}/pt{m['part']}"
+            ref.pinpoint = (("part", m["part"]),)
+            self._put(ref)
+        if self.land == "other" or _OTHER_CODES.search(text):
+            return
+        at_home = _CALIFORNIA.search(text) is not None
+        for m in _CODE_FIRST.finditer(text):
+            before = _PART_OF_NAME.search(text, max(0, m.start() - 30), m.start())
+            anchor = _ANCHOR.match(text, m.end())
+            if before or not anchor or not self._free(m.start(), anchor.end()):
+                continue
+            alone = m["name"] == "Government" and _CALIFORNIA_ALONE.match(text, anchor.end())
+            found = self._state_form_at_name(f"California {m['name']} Code")
+            items = read_sections(text, anchor.end())
+            if items and found and (at_home or alone):
+                self._put_state(m.start(), items, items[-1].end, None, found)
+
+    @staticmethod
+    def _state_form_at_name(name: str) -> tuple[str, ...]:
+        return state_forms().get(squash(name), ())
 
     # -- acts without a section
 

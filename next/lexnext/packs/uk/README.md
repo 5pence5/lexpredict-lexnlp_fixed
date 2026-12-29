@@ -68,7 +68,9 @@ High Court numbers from 2002 are shared by all divisions, so `[2012] EWHC 10 (Ch
 - **Old Acts** of the parliaments before 1801 link to the Act and not to the section, because the site numbers those in
   several ways.
 - **Foreign law stays out.** Titles shared with other countries need the exact UK year, and "of Bermuda", "(Cth)" and the
-  like rule a match out. A court name used in many countries needs a sign of the UK nearby.
+  like rule a match out. In a document from another country with English law, a dated Act counts as that country's own ("the
+  Arbitration Act 1996" of New Zealand) unless the text names the United Kingdom or London, or no other country has the
+  Act, as with the Bribery Act 2010. The [world pack](../world/README.md) then reports it. A court name used in many countries needs a sign of the UK nearby.
 - **Slips in a title.** "Contract (Right of Third Parties) Act 1999" finds the 1999 Act, with a lower score. Only small words
   and plurals may differ, and the year must be right.
 - **The country of a document** comes from `lexnext.packs.homeland`, which the American pack uses too: the governing-law

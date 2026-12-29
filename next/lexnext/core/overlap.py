@@ -43,3 +43,28 @@ def longest(
         ends.insert(index, item.end)
         winners.append(item)
     return winners
+
+
+def settle(
+    extractions: Sequence[Extraction[object]],
+    spare: Sequence[Extraction[object]],
+    priorities: Mapping[str, int],
+) -> list[Extraction[object]]:
+    """Keep the longest of each group, and fill the gaps with results of fallback extractors.
+
+    A spare result also competes with references that could not be resolved, such as a
+    bare "section 5".
+    """
+    winners = longest(extractions, priorities)
+    if not spare:
+        return winners
+    firm = sorted(
+        (w.start, w.end) for w in winners if getattr(w.value, "status", None) != "unresolved"
+    )
+    starts = [start for start, _ in firm]
+    fitting = []
+    for item in spare:
+        index = bisect_left(starts, item.end)
+        if not (index and firm[index - 1][1] > item.start):
+            fitting.append(item)
+    return longest([*winners, *fitting], priorities)

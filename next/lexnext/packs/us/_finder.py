@@ -17,11 +17,13 @@ from ._ref import Ref, read_sections, section_pinpoint
 #: No reference holds more white space than this in one place.
 _GAP = 64
 _LONG_GAP = re.compile(rf"\s{{{_GAP + 1},}}")
-_ID = Scanner(r"(?<![\w.])(?:[Ii]d\s?\.|[Ii]bid\b\s?\.?)")
+_ID = Scanner(
+    r"(?<![\w.])(?:[Ii]d\s?\.(?!\s{0,2}(?:[Nn]o|[Nn]r|[Nn]umber|[Cc]ard)\b)|[Ii]bid\b\s?\.?)"
+)
 _PARTY = re.compile(
     r"\b(?:[Pp]laintiff|[Dd]efendant|[Pp]etitioner|[Rr]espondent|[Aa]ppellant|[Aa]ppellee)\b"
 )
-_SUPRA = Scanner(r"\b[Ss]upra\b")
+_SUPRA = Scanner(r"\b[Ss]upra\b(?![-\u2010\u2011][A-Za-z])")
 _ID_PIN = re.compile(
     r"\s*,?\s*(?:at\s+)(?:pp?\.\s*)?(?P<page>\*?\d{1,5})(?P<more>\s?[-–]\s?\d{1,5})?"
 )

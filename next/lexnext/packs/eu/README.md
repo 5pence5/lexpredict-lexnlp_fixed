@@ -150,7 +150,7 @@ countries that share French, Spanish, Portuguese or Italian and whose law the pa
 of them more often than the language's own country gets no law, case or court of the own country: the reference stays,
 with the `jurisdiction` of that country, `status` "unresolved" and no identifier, title or address. EU law is not
 affected. A country named right after the law wins over that ("code civil belge", "code civil français"). A text that
-names no country counts as one from the language's own country.
+names no country counts as one from the country of the locale (`fr-SN`), and without one, from the language's own country.
 
 | Field | Meaning |
 |---|---|

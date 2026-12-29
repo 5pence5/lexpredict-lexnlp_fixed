@@ -12,10 +12,11 @@ from .entities import companies, identifiers
 from .lookalikes import is_other_court, without_lookalikes
 from .references import references
 from .rules import Words, languages, rules
+from .seats import placed
 from .values import values
 
 VERSION: Final = "1.0.0"
-_REFERENCES_VERSION: Final = "1.1.0"
+_REFERENCES_VERSION: Final = "1.2.0"
 _CITATIONS: Final = ("case", "legislation", "treaty", "rule", "court", "other")
 _IDENTIFIERS: Final = ("company", "tax", "bank", "security", "person", "other")
 _EVERYDAY: Final = "everyday"
@@ -61,7 +62,8 @@ class References:
         laws = context.wanted != {"citation.court"} and (
             context.wanted != {"citation.case"} or reader.cites_cases(view.text)
         )
-        found = reader.find(view.text, words) if laws else ()
+        region = _region(context.locale)
+        found = reader.find(view.text, words, region) if laws else ()
         for number, mention in without_lookalikes(view.text, found):
             if shared and mention.value.form == "relative" and mention.value.work_id is None:
                 continue
@@ -81,14 +83,24 @@ class References:
         for court in reader.courts(view.text, words) if "citation.court" in context.wanted else ():
             if is_other_court(view.text, court.start, court.end):
                 continue
+            value = reader.court_value(court, view.text, region)
+            seated = placed(view.text, court, value, context.locale) if shared else (court, value)
+            if seated is None:
+                continue
             yield Candidate(
                 kind="citation.court",
-                start=court.start,
-                end=court.end,
-                value=reader.court_value(court, view.text),
+                start=seated[0].start,
+                end=seated[0].end,
+                value=seated[1],
                 raw_score=0.95,
                 rule_id="court",
             )
+
+
+def _region(locale: str) -> str:
+    """Return the country of a locale in lower case: ``fr-SN`` gives ``sn``."""
+    parts = locale.replace("_", "-").split("-")[1:]
+    return next((part.lower() for part in parts if len(part) == 2), "")
 
 
 class Amounts:

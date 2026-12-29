@@ -41,6 +41,10 @@ _SMALL = frozenset(
 )
 
 
+_PARLIAMENT = court_key("General Court")
+"""The parliaments of Massachusetts and New Hampshire. Virginia had a court of that name."""
+
+
 def find_courts(text: str) -> list[Ref]:
     """Every court that a table names, in order, without overlaps."""
     refs: list[Ref] = []
@@ -53,6 +57,8 @@ def find_courts(text: str) -> list[Ref]:
         if found is None:
             continue
         start, end, court, sure = found
+        if court_key(text[start:end]) == _PARLIAMENT and "Virginia" not in text:
+            continue
         key = court_key(text[start:end])
         if not sure:
             if key not in seen:

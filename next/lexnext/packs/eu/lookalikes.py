@@ -14,6 +14,9 @@ from typing import TYPE_CHECKING, Final
 
 from lexnext import ReferenceValue
 
+from ..shorts import other_meanings
+from ..world.titles import title_start
+
 if TYPE_CHECKING:
     from .references import Mention
 
@@ -62,6 +65,34 @@ _OTHER_SEAT: Final = re.compile(
 )
 
 
+_CONTRACT: Final = (
+    r"(?:convention(?!\s{1,3}de\s{1,3})|contrat|accord|avenant|contrato|acordo|acuerdo|convenio|termo|estatuto"
+    r"|contratto|accordo|overeenkomst|vertrag(?:e?s)?)"
+)
+_OWN_AFTER: Final = re.compile(
+    rf"\s{{0,3}}(?:ci-(?:dessus|dessous|apr\u00e8s|avant)\b"
+    rf"|[)\s]{{0,3}}(?:[a-z\u00e0-\u00ff']{{1,14}}\s{{1,3}}){{0,3}}(?:pr\u00e9sente?|presente)\s{{1,3}}{_CONTRACT}\b"
+    rf"|\s{{0,3}}(?:deste|neste|de\s{{1,3}}este|del\s{{1,3}}presente)\s{{1,3}}{_CONTRACT}\b)",
+    re.IGNORECASE,
+)
+_OWN_INSIDE: Final = re.compile(
+    rf"\b(?:pr\u00e9sente?|presente|deste|neste|este|diese[rsm]?|vorliegenden|deze|onderhavige)\s{{1,3}}{_CONTRACT}$",
+    re.IGNORECASE,
+)
+"""``article 6 ci-dessus`` and ``cl\u00e1usula 8 deste contrato`` are clauses of the contract itself."""
+_HEADING: Final = re.compile(
+    r"[^\Wa-z\u00df-\u00ff]{4,}\s{1,3}[^\Wa-z\u00df-\u00ff]+(?=\s{0,3}(?:$|[.:\n]))"
+)
+_LINE_START: Final = re.compile(r"(?:^|\n)[ \t]{0,8}(?:[0-9]{1,4}[ \t]{1,8})?$")
+_POST_CODE: Final = re.compile(r"\s{0,3}[:n\u00ba\u00b0.]{0,3}\s{0,3}[0-9]{2}\.?[0-9]{3}")
+_IN_TABLE: Final = re.compile(r"[ ]?(?:[|\t\n]|$)")
+_TITLE_END: Final = re.compile(r"\b(?:Acts?|Regulations?|Rules|Code|Law)$")
+_SHORT_NAME: Final = 3
+_OURS: Final = frozenset(
+    {"EU", "EC", "EEC", "European", "Union", "Community", "Communities", "Commission"}
+)
+
+
 def is_other_court(text: str, start: int, end: int) -> bool:
     """Say whether "Court of Justice" is part of the name of a court outside the EU."""
     if " ".join(text[start:end].split()) != _COURT_OF_JUSTICE:
@@ -71,17 +102,50 @@ def is_other_court(text: str, start: int, end: int) -> bool:
     return longer or _OTHER_SEAT.match(text, end) is not None
 
 
+def _tail_of_title(text: str, start: int, end: int) -> bool:
+    """Say whether a name is only the end of a longer one: "Cal. Open Data Act"."""
+    if len(text[start:end].split()) > _SHORT_NAME:
+        return False  # "General Data Protection Regulation" is a whole name
+    last = _TITLE_END.search(text, start, end)
+    first = title_start(text, last.start()) if last else None
+    if first is None or first >= start:
+        return False
+    before = re.findall(r"[^\W\d_]+", text[first:start])
+    return any(w[0].isupper() and w not in _OURS and w.lower() != "new" for w in before)
+
+
+def _own_or_label(text: str, mention: Mention) -> bool:
+    """Say whether a name or number belongs to the contract, or is a label in it."""
+    start, end = mention.start, mention.end
+    if text[start:end] == "CEP":
+        return bool(_POST_CODE.match(text, end) or _IN_TABLE.match(text, end))
+    if mention.value.work_id is None and mention.antecedent is None:
+        if _OWN_AFTER.match(text, end) or _OWN_INSIDE.search(text, start, end):
+            return True
+        return bool(
+            _HEADING.fullmatch(text, start, end)
+            and _LINE_START.search(text, max(0, start - 20), start)
+        )
+    return False
+
+
 def without_lookalikes(text: str, mentions: Iterable[Mention]) -> list[tuple[int, Mention]]:
     """Return the mentions that stay, each with its number in the full list."""
     every: Sequence[Mention] = list(mentions)
     own = {int(m["number"]) for m in _ARTICLE_HEAD.finditer(text)}
     if len(own) < _LEAST_ARTICLES:
         own = set()
+    other = other_meanings(text)
     united = _UNITED_NATIONS.search(text) is not None and _OUR_RIGHTS.search(text) is None
     gone: set[int] = set()
     kept = []
     for number, mention in enumerate(every):
-        if mention.antecedent in gone or _is_other(text, mention, own, united=united):
+        if (
+            mention.antecedent in gone
+            or text[mention.start : mention.end] in other
+            or _own_or_label(text, mention)
+            or _is_other(text, mention, own, united=united)
+        ):
             gone.add(number)
         else:
             kept.append((number, _whole_number(text, mention)))
@@ -96,6 +160,8 @@ def _is_other(text: str, mention: Mention, own: Collection[int], *, united: bool
         first = re.match(r"[0-9]{1,3}", pinpoint[0][1]) if pinpoint else None
         inside = bool(pinpoint) and pinpoint[0][0] in {"article", "section"}
         return bool(own and inside and first and int(first[0]) <= 2 * max(own))
+    if mention.rule_id == "name" and _tail_of_title(text, mention.start, mention.end):
+        return True
     if mention.rule_id == "unknown":
         return _CONDITIONS.search(words) is not None
     if _CHARTER.search(words):

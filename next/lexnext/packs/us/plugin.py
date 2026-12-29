@@ -20,7 +20,7 @@ class UsLawExtractor:
 
     spec = ExtractorSpec(
         id="us.law",
-        version="1.1.0",
+        version="1.2.0",
         kinds=KINDS,
         locales=frozenset({"en"}),
         relations=frozenset({"citation.antecedent"}),
