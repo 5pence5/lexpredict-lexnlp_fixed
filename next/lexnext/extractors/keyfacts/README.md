@@ -125,7 +125,7 @@ Found means that a result lies in a passage that people marked. Whether the valu
 - A renewal that needs both sides to agree is outside CUAD's question. The 17 found in the test half are not counted as errors.
 - The gap between the two columns is the usual one for rules: expect the test figures on new contracts, and look at the sentence.
 
-- Version 1.9.0 gives fewer facts that a passing word set off, such as an audit right from "employees may inspect their time sheets", and does not read footers, website menus, contents lists or specimen forms. On CUAD's 227 development contracts no contract with a marked right lost it, and one or two false finds went for audits, insurance, warranties and new owners. The test half was not scored again. CUAD holds few contracts of the kinds that this is about, such as collective agreements, loans and mining.
+- Version 1.11.0 gives fewer facts that a passing word set off, such as an audit right from "employees may inspect their time sheets", and does not read footers, website menus, contents lists or specimen forms. On CUAD's 227 development contracts no contract with a marked right lost it, and one or two false finds went for audits, insurance, warranties and new owners. The test half was not scored again. CUAD holds few contracts of the kinds that this is about, such as collective agreements, loans and mining.
 
 The wording was learned from CUAD: see [SOURCES.md](SOURCES.md).
 - Version 1.7.0 prefers any other end to one told in a recital ("WHEREAS, the term is to expire on 30 June"), which is often that of an earlier agreement.

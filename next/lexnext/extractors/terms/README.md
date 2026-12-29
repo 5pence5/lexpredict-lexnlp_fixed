@@ -52,7 +52,7 @@ The model is 38 MB. It reads 100,000 characters in about 1.3 seconds on a 4-core
 
 Look at `likely` first: it marks the findings that are worth showing. The others are possible faults, and many are none.
 
-Version 1.3.0 looks for a plain explanation before it reports something: a number that belongs to a law or another agreement, a clause under a heading that the outline missed, a term explained after a colon or a tab, a name of a body, or two agreements in one file. On 703 public contracts it gives 613 broken references instead of 1,222, 877 undefined terms instead of 2,911, 216 unused terms instead of 828 and 107 double definitions instead of 245. Those marked likely hardly change: 91 missing attachments instead of 95, and the same for the rest. These are counts and no measure of accuracy. In the samples that were read, most of the findings that went were wrong, and many of those that stay without `likely` still are.
+Version 1.5.0 looks for a plain explanation before it reports something: a number that belongs to a law or another agreement, a clause under a heading that the outline missed, a term explained after a colon or a tab, a name of a body, or two agreements in one file. On 703 public contracts it gives 621 broken references instead of 1,222 with version 1.2.0, 987 undefined terms instead of 2,911, 216 unused terms instead of 828 and 107 double definitions instead of 245. Those marked likely hardly change: 89 missing attachments instead of 95, and the same for the rest. These are counts and no measure of accuracy. In the samples that were read, most of the findings that went were wrong, and many of those that stay without `likely` still are.
 
 ## Weak spots
 
