@@ -14,7 +14,8 @@ from dataclasses import replace
 
 from . import activities
 from . import lexicon as lx
-from .judge import JudgeReader
+from .bans import BanReader
+from .judge import JudgeReader, rest_of
 from .lists import Action, Entry, ListReader, trigger_of
 from .model import Consequence, Norm, NormKind, Result, Span
 from .people import is_adverb
@@ -85,7 +86,20 @@ class ActionFinisher:
         return self._reader.finish(self._starts, self._ends, verb, action)
 
 
-class _Reader(TriggerReader, ListReader, JudgeReader):
+NARROWING = lx.word_set("unreasonably arbitrarily knowingly wilfully willfully intentionally")
+WITHHELD = lx.word_set("withheld delayed conditioned refused denied")
+CURRENCIES = frozenset(
+    (
+        "USD", "EUR", "GBP", "CHF", "SEK", "NOK", "DKK", "CAD", "AUD", "NZD",
+        "JPY", "CNY", "RMB", "HKD", "SGD", "INR", "ZAR", "PLN", "CZK", "HUF",
+    )
+)  # fmt: skip
+PARTS = lx.word_set("schedule annex appendix exhibit part page")
+_LINE = 14
+_SHORT_TITLE = 4
+
+
+class _Reader(TriggerReader, ListReader, JudgeReader, BanReader):
     """Runs the steps over a whole text."""
 
     def run(self) -> Result:
@@ -95,7 +109,12 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
         for a, b in blocks(self.toks, rules=True):
             drafts = self._block(a, b)
             for d in drafts:
+                if d.kind == "prohibition" and not d.spread and (cut := self._carved_out(d, b)):
+                    d.carved = cut
+                    d.end = max(d.end, cut[1]) if cut[1] > cut[0] else cut[0]
                 n, last_bearer = self._norm(d, len(norms), last_bearer)
+                if n and norms and d.kind == "prohibition":
+                    self._share_with_first(norms, n[0])
                 norms.extend(n)
             if (c := self._consequence(a, b, drafts, len(effects))) is not None:
                 effects.append(c)
@@ -438,6 +457,8 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
             s = Subject(s.a, s.b, item.start, s.person, s.negative, True, s.promisor)
         else:
             s = self._subject(t, lo, prev if prev and prev.trig.a >= unit - 400 else None)
+        if s and not s.relative and not s.inherited and self._second_subject(t, s):
+            unit = s.a  # An exception before "and no refund shall be made" is not shared.
         if s and prev and self._shared_object(prev, s):
             # A reported question ("tell them who will sign") or a capacity
             # ("an officer who can drive") does not assign a new duty.
@@ -520,6 +541,11 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
             ):
                 self._open_actions(t, b)
             judged = self._judge(t, s, b, receivers)
+            if judged and judged[0] == "prohibition":
+                reread = self._reread(t, s, b, judged[1])
+                judged = (*reread, judged[2]) if reread else None
+                if reread and reread[1] in receivers:
+                    receivers.clear()
             if s.clause > lo and not s.inherited and not s.relative:
                 s.clause = self._clause_back(s.clause, lo)
             if judged is None:
@@ -531,6 +557,8 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
                     and out[-1].trig.verb < s.clause < out[-1].end
                     and not self._object_description(out[-1], s.clause, t.a)
                     and not out[-1].spread
+                    and not self._within_a_form(t.a)
+                    and not self._in_brackets(out[-1].trig.verb, s.clause)
                     and not (
                         opening is not None
                         and t.passive
@@ -551,6 +579,13 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
             ):
                 # The original quote, including the marker, stays intact.
                 bearer = (bearer[0] + 1, bearer[1])
+            if bearer:
+                name = self._below_heading(*bearer)
+                if name > bearer[0] and s.b == bearer[1]:
+                    s.a = max(s.a, name)
+                bearer = self._acts_for((name, bearer[1]))
+            if kind == "prohibition" and t.act < 0 and self._low(t.verb - 1) in NARROWING:
+                t.act = t.verb - 1  # "shall not | unreasonably withhold its consent"
             d = Draft(
                 t,
                 s,
@@ -592,6 +627,10 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
             d.end = self._right_edge(t, b, item)
         if s and not s.relative:
             d.fronted = self._front(s, t, unit, prev)
+            if item and s.inherited:
+                # The condition in "b) if it is late, pays a fee" does not go with item c).
+                top = self._firsts[item.group].start
+                d.fronted = [p for p in d.fronted if not top <= p.a < item.start]
         elif t.rule in AT_LARGE:
             ahead = phrases(toks, self._left_edge(t, a, prev), t.a, True)
             d.fronted = [p for p in ahead if p.kind == "condition"]
@@ -772,7 +811,18 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
                         and not (p.cue == "provided that" and self._has_finite(p.a + 2, p.b))
                     )
                 ]
-        return out
+        return [self._until_next_rule(p, prev) for p in out]
+
+    def _until_next_rule(self, p: Phrase, prev: Draft | None) -> Phrase:
+        """End "If it rains" before "the Umpire shall cover the pitch, and the Players must"."""
+        if (
+            prev
+            and prev.subj
+            and p.kind == "condition"
+            and p.a + 1 < prev.subj.a <= prev.trig.a < p.b
+        ):
+            return replace(p, b=prev.subj.a)
+        return p
 
     def _left_edge(self, t: Trigger, a: int, prev: Draft | None) -> int:
         lo = self._left_edge_at(t.a, a)
@@ -815,6 +865,18 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
                 and "of which" in " ".join(self._low(q) for q in range(k + 2, k + 6))
             ):
                 return k
+            if (
+                tok.text == ","
+                and t.passive
+                and depth == 0
+                and self._low(k - 1) in WITHHELD
+                and any(self._low(q) == "which" for q in range(max(0, t.a - 6), t.a))
+            ):
+                after = k + 1 + (self._low(k + 1) in ("and", "or", "nor"))
+                if self._low(after) not in WITHHELD:
+                    return k  # "with consent, which shall not be withheld, | a shed"
+            if not listing and k > t.verb and self._new_matter(k, item):
+                return k
             if tok.low == "failing" and self._low(k + 1) in ("which", "that"):
                 return k
             if (
@@ -841,12 +903,47 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
             if (
                 tok.text == ";"
                 and depth == 0
+                and not (
+                    t.kind == "prohibition"
+                    and self._low(k + 1) == "provided"
+                    and "however" in rest_of(self.toks, k + 1)
+                )
                 and not (listing and self._list_goes_on(k, end))
                 and not (t.rule == "promise" and self._promise_goes_on(k, end))
             ):
                 return k
             k += 1
         return end
+
+    def _new_matter(self, k: int, item: Item | None) -> bool:
+        """Return whether a heading, a numbered title or a signature line begins here."""
+        toks = self.toks
+        if "\n" in toks[k].gap and toks[k].text[0] == "*" and ends_sentence(toks, k):
+            return True
+        if "\n" not in toks[k].gap or not toks[k].text[:1].isalnum():
+            return False
+        e = k + 1
+        while e < len(toks) and "\n" not in toks[e].gap and e - k < _LINE:
+            e += 1
+        if e - k >= _LINE:
+            return False
+        line = toks[k:e]
+        words = [t for t in line if t.word and t.text[0].isalpha()]
+        if toks[k].low in PARTS and toks[k].cap and len(line) > 1 and line[1].text[0].isdigit():
+            return len(line) == 2 or line[2].low == "of"  # "Schedule 2", "Page 3 of 9"
+        if words and all(t.text.isupper() for t in words) and not toks[k - 1].text.isupper():
+            return sum(len(t.text) for t in words) > _SHORT_TITLE
+        if toks[k].low in ("signed", "executed") and self._low(k + 1) in ("at", "on", "by", "this"):
+            return True
+        return bool(
+            item is None
+            and toks[k].text[0].isdigit()
+            and words
+            and all(t.cap or t.low in lx.PREPOSITIONS | lx.CONJ | lx.DETERMINERS for t in words)
+            and line[-1].text not in ".;,:"
+            and e < len(toks)
+            and toks[e].cap
+        )
 
     def _list_goes_on(self, k: int, end: int) -> bool:
         n = k + 1
@@ -877,9 +974,10 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
             ):
                 ref = None
             if self._low(d.bearer[0]) in ("it", "he", "she") and ref is last:
-                sure = last and self.people.full_phrase(*last) == last[1]
-                ref = self._named_before(d.bearer[0]) or (ref if sure else None)
-            resolved = self._span(*ref) if ref else None
+                ref = self._pointed_at(d.bearer[0], last)
+            resolved = self._whose_promise(d.bearer[0]) or (
+                self._span(self._below_heading(*ref), ref[1]) if ref else None
+            )
         elif d.bearer:
             last = d.bearer
         out: list[Norm] = []
@@ -1011,6 +1109,21 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
                 span = Span(norm.span.start, hi, self.text[norm.span.start : hi])
                 out[n] = replace(norm, span=span, exceptions=norm.exceptions + shared)
 
+    def _share_with_first(self, norms: list[Norm], second: Norm) -> None:
+        """Give both bans the ending of "shall not be sold, nor shall it be let without consent"."""
+        first = norms[-1]
+        after = tuple(x for x in second.exceptions if x.start > second.verb.end)
+        between = self.text[first.action.end : second.trigger.start]
+        if (
+            after
+            and first.kind == "prohibition"
+            and not first.exceptions
+            and second.trigger.text.lower().startswith("nor")
+            and not between.strip(" ,\n")
+        ):
+            span = self._quote(first.span.start, max(first.span.end, after[-1].end))
+            norms[-1] = replace(first, span=span, exceptions=after)
+
     def _joined(self, d: Draft) -> Iterator[Draft]:
         """Split joined promises once, keeping the opening and the local negative distinct."""
         t = d.trig
@@ -1081,6 +1194,23 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
             return k, e  # "The Buyer was offered the Shares, and it shall"
         return None
 
+    def _pointed_at(self, it: int, last: tuple[int, int] | None) -> tuple[int, int] | None:
+        """Return whom "it" means: a name just before, or the last person bound."""
+        sure = last and self.people.full_phrase(*last) == last[1]
+        named = self._named_before(it)
+        if last and sure and (named is None or self._only_aside(last, named, it)):
+            return last
+        return named
+
+    def _only_aside(self, last: tuple[int, int], ref: tuple[int, int], it: int) -> bool:
+        """Prefer the Buyer in "The Buyer shall wait until the Seller signs. It shall ..."."""
+        return (
+            last[1] < ref[0]
+            and ends_sentence(self.toks, it)
+            and self._low(ref[0] - 1) in lx.SUBORDINATORS
+            and not any(ends_sentence(self.toks, k) for k in range(last[1], ref[0]))
+        )
+
     def _own_clause(self, a: int, b: int) -> bool:
         own = {"shall", "will", "must", "does", "do", "is", "are", "has"}
         for k in range(a + 1, min(b, a + 8)):
@@ -1116,7 +1246,8 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
         while k > d.trig.a and is_adverb(toks[k]):
             k -= 1
         if k > d.trig.a and toks[k].low == "be":
-            act = k  # "may not | be sold"
+            act = k - (kind == "prohibition" and self._low(k - 1) in NARROWING)
+            # "may not | be sold", "shall not | unreasonably be withheld"
         found = list(d.fronted) + [Phrase("timing", x, y, "") for x, y in d.trig.times]
         if d.trig.rule == "breach-exclusion" and d.subj:
             # Keep the act with this exclusion so later duties do not inherit it.
@@ -1127,6 +1258,9 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
             inside = self._object_modifiers(verb + 1, end)
         else:
             inside = phrases(toks, max(verb + 1, act), end) if verb + 1 < end else []
+        if d.carved and d.carved[1] > d.carved[0]:
+            inside = [p for p in inside if p.a < d.carved[0]]
+            inside.append(Phrase("exception", *d.carved, "except"))
         found = [p for p in (*found, *inside) if p.b > p.a]
         stop = self._without_tail(inside, verb, act, end)
         action = self._span(act, max(stop, verb + 1))
@@ -1214,6 +1348,8 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
                     either = stop - 1 - (toks[stop - 1].text in (":", "—", "\u2013", "-"))
                     if either > verb and toks[either].low == "either":
                         stop = either
+        if stop - 2 > verb and [self._low(k) for k in (stop - 2, stop - 1)] == ["save", "and"]:
+            return stop - 2  # "save and except"
         return stop
 
     def _about(self, s: Subject) -> Span:
@@ -1374,7 +1510,10 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
                     out.append(self._span(k, k + 2))
                     found = k = k + 2
                     continue
-                if e := self._counter_end(k, end):
+                if (e := self._counter_end(k, end)) and self._describes(k, e, end):
+                    k = e
+                    continue
+                if e:
                     after = self._low(e) if e < end else ""
                     if (
                         (before == "against" and after in _CLAIMS)
@@ -1405,6 +1544,36 @@ class _Reader(TriggerReader, ListReader, JudgeReader):
                 break
             k += 1
         return out
+
+    def _describes(self, k: int, e: int, end: int) -> bool:
+        """Return whether "bank" only describes a noun in "bank details", or is a currency."""
+        toks = self.toks
+        if e != k + 1 or e >= end:
+            return False
+        n = toks[e]
+        if toks[k].text in CURRENCIES or (toks[k].text == "US" and n.text == "$"):
+            return n.text[0].isdigit() or n.text == "$"
+        return (
+            not toks[k].cap
+            and not toks[k].low.endswith("s")
+            and toks[k].low in lx.PERSON_NOUNS
+            and n.word
+            and not n.cap
+            and n.text[0].isalpha()
+            and n.low not in ("harmless", "liable", "responsible", "free")
+            and n.low
+            not in lx.PREPOSITIONS
+            | lx.DETERMINERS
+            | lx.CONJ
+            | lx.MODALS
+            | lx.RELATIVES
+            | lx.PRONOUNS
+            | lx.SUBORDINATORS
+            | lx.ADVERBS
+            and not is_adverb(n)
+            and not cue_at(toks, e, end)
+            and not self._participle(e)
+        )
 
     def _for_whom(self, verb: int) -> bool:
         """Return whether "for X" after this verb names who is served."""

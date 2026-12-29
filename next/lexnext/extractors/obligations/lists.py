@@ -395,6 +395,8 @@ class ListReader(SubjectReader):
         mid: list[tuple[int, int]] = []
         if self._low(join) in JOINS and self._low(k) != "to":
             k = self._before_infinitive(k, b, mid)
+        if self._low(join) == "or" and self._low(join - 1) == "whether":
+            return None  # "decide whether or not to sell" leaves the choice open.
         before = self._low(k) in ("not", "never")
         to = k + before
         if to + 1 >= b or self._low(to) != "to":
