@@ -27,6 +27,7 @@ from .gaps import ShortText, shorten
 from .lookup import Definitions, dates_starting
 from .quantities import Quantity
 from .scan import Limit, Link, Relation, TimeScan, scan
+from .signing import signing_dates
 from .spans import SpanRelation, find_spans
 from .timeline import duration
 
@@ -180,12 +181,13 @@ class TimeExtractor:
 
     spec = ExtractorSpec(
         id="deadlines.time",
-        version="1.14.0",
+        version="1.15.0",
         kinds=frozenset(
             {
                 "date",
                 "date.effective",
                 "date.agreement",
+                "date.signature",
                 "duration",
                 "recurrence",
                 "deadline",
@@ -288,17 +290,24 @@ class TimeExtractor:
             effective.add(starts.start)
         if own is not None and own.effective and not effective:
             effective.add(own.mention.start)
+        signing = signing_dates(text, found.dates)
         for mention in found.dates:
             both = mention.start == made and mention.start in effective
             notes: dict[str, str | int | bool | None] = {"effective": True} if both else {}
             if own is not None and own.signed and mention.start == made:
                 notes["signed"] = True  # the last date beside a signature
-            yield Candidate(
-                kind="date.agreement"
+            signed = mention.start in signing
+            kind = (
+                "date.agreement"
                 if mention.start == made
                 else "date.effective"
                 if mention.start in effective
-                else "date",
+                else "date.signature"
+                if signed
+                else "date"
+            )
+            dated = Candidate(
+                kind=kind,
                 start=mention.start,
                 end=mention.end,
                 value=mention.value,
@@ -307,6 +316,10 @@ class TimeExtractor:
                 attributes=notes,
                 key=_date_key(mention.start),
             )
+            yield dated
+            if signed and kind != "date.signature":
+                # The day of a signature is often the date of the contract too: return both.
+                yield replace(dated, kind="date.signature", key=None, attributes={})
         for repeat in found.recurring:
             yield Candidate(
                 kind="recurrence",

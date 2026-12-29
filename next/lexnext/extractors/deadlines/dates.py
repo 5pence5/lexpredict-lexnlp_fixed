@@ -77,7 +77,9 @@ _WORD_DAYS: Final = [
     "thirtieth",
     "thirty-first",
 ]
-_WORD_DAY: Final = "|".join(sorted(_WORD_DAYS, key=len, reverse=True))
+_WORD_DAY: Final = "|".join(
+    name.replace("-", r"[-\s]") for name in sorted(_WORD_DAYS, key=len, reverse=True)
+)
 
 _WEEKDAY: Final = r"(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day"
 
@@ -107,8 +109,8 @@ _DATE: Final = re.compile(
     rf"|(?P<m4>{_MONTH})\s*,?\s+(?:of\s+)?(?P<y4>{_YEAR})"
     # "15-Mar-2021"
     rf"|(?P<d7>{_DAY})-(?P<m7>{_MONTH})-(?P<y7>{_YEAR}|\d\d)"
-    # "1999-03-05"
-    rf"|(?P<y5>{_YEAR})-(?P<m5>0[1-9]|1[0-2])-(?P<d5>0[1-9]|[12]\d|3[01])"
+    # "1999-03-05", and the "2024.12.16" of digital signatures
+    rf"|(?P<y5>{_YEAR})(?P<sep5>[-./])(?P<m5>0[1-9]|1[0-2])(?P=sep5)(?P<d5>0[1-9]|[12]\d|3[01])"
     # "3/5/1999", "3-5-98", "05.03.1999"
     rf"|(?P<n1>\d{{1,2}})(?P<sep>[/.-])(?P<n2>\d{{1,2}})(?P=sep)(?P<y6>{_YEAR}|(?<!\.)(?<!\.\d)(?<!\.\d\d)\d\d)"
     rf")(?![^\W_]|/)"
@@ -117,6 +119,10 @@ _DATE: Final = re.compile(
 _DOTTED: Final = Scanner(
     r"\b(?i:dated?|signed|agreement|contract)(?:\s+(?:on|of\s+signature))?[^\S\n]*[:-]?[^\S\n]*"
     r"(?P<d>\d{1,2})\.(?P<m>\d{1,2})\.(?P<y>\d\d)(?![\w.])(?=\.?\s|,|$)"
+)
+# "25 / 05 / 2023", as a form prints it
+_SPACED: Final = re.compile(
+    r"(?<![\d/])(?P<d>\d{1,2})[^\S\n]/[^\S\n](?P<m>\d{1,2})[^\S\n]/[^\S\n](?P<y>20\d\d)(?!\d|[^\S\n]?/)"
 )
 _BLANK_DATE: Final = re.compile(rf"(?<!\w)(?:{_BLANK}\s*)?day\s+of\s*(?:{_BLANK})?\s*,\s*{_YEAR}")
 # Page furniture that filings repeat: "ACME INC, 10-K, 3/30/2020". It is not contract text.
@@ -148,6 +154,10 @@ def _month(name: str) -> int:
     return _MONTH_NUMBER[name.rstrip(".").lower()]
 
 
+def _word_day(name: str) -> int:
+    return _WORD_DAYS.index("-".join(name.lower().replace("-", " ").split())) + 1
+
+
 def _full_year(year: int) -> int:
     if year >= 100:
         return year
@@ -163,6 +173,23 @@ def _day_leads(written: list[re.Match[str]]) -> bool | None:
             if (first > 12) != (second > 12):
                 leads.add(first > 12)
     return leads.pop() if len(leads) == 1 else None
+
+
+def _forms(text: str, *, day_leads: bool) -> list[DateMention]:
+    """Return the dates that forms print in their own ways: "4.5.20", "25 / 05 / 2023"."""
+    found: list[DateMention] = []
+    for match in _DOTTED.finditer(text):
+        value = _value(_full_year(int(match["y"])), int(match["m"]), int(match["d"]))
+        if value is not None:
+            found.append(DateMention(match.start("d"), match.end("y"), value))
+    for match in _SPACED.finditer(text):
+        first, second, year = int(match["d"]), int(match["m"]), int(match["y"])
+        us_order, uk_order = _value(year, first, second), _value(year, second, first)
+        readings = [r for r in (us_order, uk_order)[:: -1 if day_leads else 1] if r is not None]
+        if readings:
+            others = tuple(r for r in readings[1:] if r != readings[0])
+            found.append(DateMention(match.start(), match.end(), readings[0], others))
+    return found
 
 
 def find_dates(text: str, *, day_first: bool = False) -> list[DateMention]:
@@ -193,7 +220,7 @@ def find_dates(text: str, *, day_first: bool = False) -> list[DateMention]:
             others = tuple(r for r in readings[1:] if r != value)
         elif match["m1"] or match["bm1"]:
             if match["m1"] and match["y1"] and not match["b1"]:
-                day = int(match["d1"]) if match["d1"] else _WORD_DAYS.index(match["w1"].lower()) + 1
+                day = int(match["d1"]) if match["d1"] else _word_day(match["w1"])
                 value = _value(read_year(match["y1"]), _month(match["m1"]), day)
         elif match["m2"]:
             if match["d2"]:
@@ -210,7 +237,7 @@ def find_dates(text: str, *, day_first: bool = False) -> list[DateMention]:
                 int(match["d3"]),
             )
         elif match["m9"]:
-            day = int(match["d9"]) if match["d9"] else _WORD_DAYS.index(match["w9"].lower()) + 1
+            day = int(match["d9"]) if match["d9"] else _word_day(match["w9"])
             value = _value(None, _month(match["m9"]), day)
         elif match["m8"]:
             value = _value(int(match["y8"]), _month(match["m8"]), int(match["d8"]))
@@ -223,10 +250,7 @@ def find_dates(text: str, *, day_first: bool = False) -> list[DateMention]:
             if value is None:
                 continue
         found.append(DateMention(match.start(), match.end(), value, others))
-    for match in _DOTTED.finditer(text):
-        value = _value(_full_year(int(match["y"])), int(match["m"]), int(match["d"]))
-        if value is not None:
-            found.append(DateMention(match.start("d"), match.end("y"), value))
+    found += _forms(text, day_leads=day_leads)
     taken = {(m.start, m.end) for m in found}
     for match in _BLANK_DATE.finditer(text):
         if not any(s < match.end() and match.start() < e for s, e in taken):
