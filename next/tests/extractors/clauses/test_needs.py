@@ -187,6 +187,10 @@ def test_a_clause_that_names_its_subject_keeps_its_type(kind: str, title: str, w
             True,
         ),
         ("notices", "Notices shall be in writing.", False),
+        ("fees", "A visitor who fees a guide is welcome.", False),
+        ("fees", "The Tenant pays no regard to prices.", False),
+        ("duties", "2. Duties of the processor", True),
+        ("data_protection", "Categories of data: names and order history.", True),
         (
             "interest",
             "10. All interest and other gains earned on the deposit go to the Tenant.",
@@ -197,6 +201,16 @@ def test_a_clause_that_names_its_subject_keeps_its_type(kind: str, title: str, w
 )
 def test_what_names_a_subject(kind: str, words: str, named: bool) -> None:
     assert names_itself(kind, words, 0, len(words)) is named
+
+
+@pytest.mark.parametrize("words", ["must not exceed", "are capped at", "will be"])
+@pytest.mark.parametrize(
+    ("subject", "kind"), [("Fees", "fees"), ("Prices", "fees"), ("Rent", "rent")]
+)
+def test_a_limit_on_a_price_is_about_the_price(subject: str, kind: str, words: str) -> None:
+    clause = f"The {subject} {words} 900 dollars in any year."
+    assert names_itself(kind, f"3.3 {clause}", 0, len(clause) + 4)
+    assert f"clause.{kind}" in _types("Money", clause)
 
 
 def test_the_words_needed() -> None:

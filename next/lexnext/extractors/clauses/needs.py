@@ -35,11 +35,18 @@ NEEDS: Final[dict[str, re.Pattern[str]]] = {
 }
 
 
+# "3.3 The Fees must not exceed": the first words of a clause, and what follows its subject
+_FIRST: Final = r"^\W*(?:[\d.]+\s+)?(?:the|all|any|each|every|such)\s+"
+_RULED: Final = r"\s+(?:(?:shall|must|will|may|can)\s+(?:not\s+)?(?:be|exceed|increase|rise|go|include|cover|remain|stay)|(?:is|are)\s+(?:capped|fixed|limited|payable|set|due))\b"
 # A clause that opens with its subject, as in "Any publicity given to the project must"
 _SUBJECT: Final[dict[str, re.Pattern[str]]] = {
     kind: re.compile(words, re.IGNORECASE)
     for kind, words in {
         "publicity": r"\b(?:publicity|press\s+releases?)\b|\bpublish\s+the\s+names?\b",
+        "fees": rf"{_FIRST}(?:\w+\s+){{0,2}}?(?:fees?|charges?|prices?){_RULED}",
+        "rent": rf"{_FIRST}(?:\w+\s+){{0,2}}?rent{_RULED}",
+        "duties": r"^\W*(?:[\d.]+\s+)?(?:duties|responsibilities|obligations)\s+of\s+the\b",
+        "data_protection": r"\b(?:categories|types)\s+of\s+(?:personal\s+)?data\b|\bdata\s+subjects?\b",
         "effectiveness": r"\bth(?:is|e)\s+(?:\w+\s+)?(?:agreement|contract|amendment|deed|lease|arrangement)\s+"
         r"(?:(?:shall|will)\s+)?(?:be(?:come)?s?|is|comes?\s+into|takes?)\s+(?:effective|effect|force)\b",
         "change_control": r"^\W*(?:[\d.]+\s+)?(?:revisions?|variations?|changes?|amendments?)\s+(?:and|or)\s+"
