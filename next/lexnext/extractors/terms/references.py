@@ -4,6 +4,7 @@
 
 from __future__ import annotations
 
+import bisect
 import re
 from bisect import bisect_left, bisect_right
 from collections.abc import Iterable, Sequence
@@ -131,6 +132,25 @@ _LAW_AFTER = re.compile(
     r"[\s\xa0]*(?:,[\s\xa0]*)?(?:\([^()]{1,30}\)[\s\xa0]*)?(?:et\.?[\s\xa0]+seq"
     r"|of[\s\xa0]+Title[\s\xa0]+\d|U\.?S\.?C|C\.?F\.?R)",
     re.IGNORECASE,
+)
+_NUMBERED = frozenset({"article", "section", "clause", "paragraph"})
+# "Part C.2 of the Project" is a piece of work.
+_WORKS = re.compile(
+    r"\s+of\s+(?:the|each|such)\s+(?:Project|Programme|Program|Works?|Building|Property|Premises|Land|Site)\b"
+)
+# "SECTION 9: Consultation Plans 51", a line of a table of contents
+_CONTENTS_LINE = re.compile(
+    r"[ \t\xa0]*[:.–—-]?[ \t\xa0]+[A-Z][^\n.;]{2,80}?[ \t.]+\d{1,3}[ \t\r]*(?:\n|$)"
+)
+# "the Rowing Standards (§§ 3.2, 4.1)"
+_NAME_OPENS = re.compile(r"(?<![\w’'-])[A-Z][\w’'-]*+\s+[A-Z][\w’'-]*+\s*\(\s*$")
+_CHANGES = re.compile(
+    r"(?<![\w’'-])(?P<name>(?:[A-Z][\w’'-]{0,30}+\s+){1,5}(?:Conditions|Terms|Provisions|Rules|Regulations))\b[^\n]{0,250}?"
+    r"\b(?:changes|modifications|amendments|exceptions|alterations|qualifications)\b[^\n:]{0,60}:",
+)
+_OF_NAMED = re.compile(
+    r"(?:\s*(?:,|and|or|to|through)\s*[\d.()a-z]{1,12})*\s+of\s+(?:the|its|such|said)\s+"
+    r"(?P<name>[A-Z][\w’'-]*(?:\s+(?:and|of|for)?\s*[A-Z][\w’'-]*)*)"
 )
 _RELATIONS: tuple[tuple[ReferenceRelation, re.Pattern[str]], ...] = (
     (
@@ -392,7 +412,7 @@ class Resolver:
             result = self._descend([listed], marks)
             result.confidence *= 0.7
             return result
-        if len(num) == 1 and not marks and not only and keyword in {"article", "section", "clause"}:
+        if len(num) == 1 and not marks and not only and keyword in _NUMBERED:
             # No number stands above 4.1 to 4.4, so "Article 4" means all of them.
             inside = [
                 c
@@ -575,11 +595,14 @@ class Resolver:
             heads = [c for c in self.boxes.get(None, {}).get(value, []) if c.kind == "article"]
             if len(heads) == 1:
                 return Resolution("resolved", heads, 0.8)
-        return (
-            Resolution("resolved", [found[0]], 1.0 if len(found) == 1 else 0.6)
-            if found
-            else Resolution("missing", [])
-        )
+        if found:
+            return Resolution("resolved", [found[0]], 1.0 if len(found) == 1 else 0.6)
+        if len(label) == 1 and label.isupper():  # "Part B", printed as "B. Works"
+            items = self._below(box) if box is not None else self.outline.clauses
+            heads = [c for c in items if c.marks == (label,) and not c.number and c.label[0] != "("]
+            if len(heads) == 1:
+                return Resolution("resolved", heads, 0.8)
+        return Resolution("missing", [])
 
 
 def _hollow(clauses: Sequence[Clause]) -> frozenset[str]:
@@ -881,7 +904,11 @@ def resolve_mentions(
     mentions = [
         m
         for m in mentions
-        if m.start not in titles and not _is_filing(text, m) and not _is_title(text, m)
+        if m.start not in titles
+        and not _is_filing(text, m)
+        and not _is_title(text, m)
+        and not (m.keyword == "part" and _WORKS.match(text, m.end))
+        and not (_opens_line(text, m.start) and _CONTENTS_LINE.match(text, m.end))
     ]
     kept = {id(m) for m in mentions}
     for mention in mentions:
@@ -889,6 +916,7 @@ def resolve_mentions(
         if box is not None and not box.silent and id(box) not in kept:
             mention.container = None
     scopes = _scopes(text, mentions, own, foreign)
+    changes = [(m.end(), " ".join(m["name"].split())) for m in _CHANGES.finditer(text)]
     highest = max((c.number[0] for c in outline.clauses if c.number and not c.marks), default=0)
     out: list[Resolved] = []
     for mention in mentions:
@@ -935,6 +963,11 @@ def resolve_mentions(
             previous: tuple[str, ...] = ()
             for item in mention.items:
                 filled = _fill(resolver, mention, item, blank, scope, highest)
+                if filled.status == "missing" and (
+                    other := _another(resolver, mention, item, own, changes)
+                ):
+                    filled.status = filled.scope = "external"
+                    instrument = other
                 if mention.ordinal and (
                     filled.status != "resolved"
                     or (mention.keyword == "paragraph" and mention.container is not None)
@@ -953,6 +986,33 @@ def resolve_mentions(
                 out.append(filled)
     _tie_containers(out, mentions)
     return out
+
+
+def _another(
+    resolver: Resolver,
+    mention: Mention,
+    item: Item,
+    own: frozenset[str],
+    changes: Sequence[tuple[int, str]],
+) -> str:
+    """Name the other document that a number missing here belongs to, or return ""."""
+    text = resolver.outline.text
+    if mention.keyword in ATTACHMENTS or mention.container is not None or mention.this:
+        return ""
+    if m := _OF_NAMED.match(text, item.end):
+        name = " ".join(m["name"].split())
+        if name.lower() not in own and not _STRUCTURE.match(name):
+            return name
+    if m := _NAME_OPENS.search(text, max(0, mention.start - 60), mention.start):
+        return m[0].strip(" (")
+    # "The General Conditions apply with these changes: (a) Section 3.08 is deleted"
+    i = bisect.bisect_right(changes, (mention.start, "")) - 1
+    if i >= 0:
+        at, name = changes[i]
+        here = resolver.outline.at(at - 1)
+        if here is not None and mention.start < here.end:
+            return str(name)
+    return ""
 
 
 def _scopes(
