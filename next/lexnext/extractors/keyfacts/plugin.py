@@ -4,8 +4,9 @@
 from __future__ import annotations
 
 import re
-from collections.abc import Iterator
-from dataclasses import replace
+from bisect import bisect_right
+from collections.abc import Iterator, Mapping, Sequence
+from dataclasses import dataclass, replace
 from math import exp
 from pathlib import Path
 from typing import Protocol
@@ -32,10 +33,12 @@ from .audit import find_audit
 from .challenge import find_no_challenge
 from .control import find_change_of_control
 from .exclusive import find_exclusivity, find_non_compete
+from .finder import RuleFinder, units
 from .insurance import find_insurance
 from .law import find_laws, is_wider
 from .leads import Item, items
 from .liability import find_exclusion
+from .loosely import READ_LOOSELY, read_loosely
 from .notice import NoticeFind, read_notice
 from .ownership import find_ownership
 from .pointed import read_pointed_end
@@ -136,6 +139,10 @@ _GOES_ON = re.compile(r"(?:\b(?:or|and|of)|:|;|,)\s*$", re.IGNORECASE)
 
 
 MODEL_VERSION = "1.0.1"
+ADDS = 1.0
+"""What the finder must score above for a sentence that the rules did not choose."""
+DROPS = -5.0
+"""Below this score of the finder, what the rules found is dropped."""
 OVERRULES = 4.0
 """How much better a sentence must score than the one the rules chose, to take its place."""
 
@@ -178,6 +185,11 @@ class KeyFactsExtractor:
 
     def extract(self, view: TextView, context: Context) -> Iterator[Candidate]:
         """Yield at most one title, end, renewal and notice, and every governing law."""
+        yield from self._find(view, context, self._pointer())
+
+    def _find(
+        self, view: TextView, context: Context, pointer: Pointer | None
+    ) -> Iterator[Candidate]:
         wanted = context.wanted
         if TITLE in wanted and (title := find_title(view.text)):
             start, end, rule = title
@@ -211,7 +223,7 @@ class KeyFactsExtractor:
         yield from listed.values()
         if not wanted.isdisjoint((END, RENEWAL, NOTICE)):
             times = _times(text, context, lengths, windows)
-            yield from _term(text, sentences, times, wanted, self._pointer())
+            yield from _term(text, sentences, times, wanted, pointer)
 
     def _pointer(self) -> Pointer | None:
         return None
@@ -352,6 +364,126 @@ def _owners(text: str, sentences: tuple[Span, ...], wanted: frozenset[str]) -> I
         if NO_CHALLENGE in wanted and (peace := find_no_challenge(text, s.start, s.end)):
             action = Part("action", peace.start, peace.end)
             yield _whole(NO_CHALLENGE, s, peace.value, peace.value.form, action)
+
+
+@dataclass(frozen=True, slots=True)
+class _Marked:
+    """The scores of one text, as a pointer to its end."""
+
+    spans: Sequence[Span]
+    scores: Sequence[Mapping[str, float]]
+
+    def at(self, kind: str, start: int, end: int) -> float | None:
+        """Return the best score of the units that share more than a few words with a place."""
+        return max(
+            (
+                scores[kind]
+                for s, scores in zip(self.spans, self.scores, strict=True)
+                if min(end, s.end) - max(start, s.start) > min(10, end - start - 1)
+            ),
+            default=None,
+        )
+
+    def point(
+        self,
+        text: str,  # noqa: ARG002
+        sentences: tuple[Span, ...],
+        also: tuple[int, ...],  # noqa: ARG002
+    ) -> list[Pointed]:
+        """Return the sentence that fills most of each unit with its score, best first."""
+        best: dict[int, float] = {}
+        ends = [s.end for s in sentences]
+        for unit, scores in zip(self.spans, self.scores, strict=True):
+            n = bisect_right(ends, unit.start)
+            shared = []
+            while n < len(sentences) and sentences[n].start < unit.end:
+                s = sentences[n]
+                shared.append((min(unit.end, s.end) - max(unit.start, s.start), -n))
+                n += 1
+            if shared:
+                n = -max(shared)[1]
+                best[n] = max(best.get(n, -99.0), scores[END] - ADDS)
+        found = [Pointed(s, best.get(n, -99.0)) for n, s in enumerate(sentences)]
+        return sorted(found, key=lambda p: (-p.score, p.span.start))
+
+
+class FoundKeyFactsExtractor(KeyFactsExtractor):
+    """Finds the same facts, with a small model that has read which sentences state them.
+
+    The model takes away what the rules found in a sentence that it is sure says something
+    else, and adds sentences that the rules missed. Register it instead of
+    ``KeyFactsExtractor``, or every fact is reported twice.
+    """
+
+    def __init__(self, folder: str | Path) -> None:
+        rules = KeyFactsExtractor.spec
+        manifest = read_manifest(folder)
+        fingerprint = manifest.fingerprint
+        self.spec = replace(
+            rules,
+            id="keyfacts.finder",
+            version=f"{manifest.version}+{rules.version}.{fingerprint[:8]}",
+        )
+        self._model: LazyResource[RuleFinder] = LazyResource(
+            lambda: RuleFinder(folder, expected_fingerprint=fingerprint)
+        )
+
+    def load(self) -> None:
+        """Load the model now instead of on first use."""
+        self._model.get()
+
+    def extract(self, view: TextView, context: Context) -> Iterator[Candidate]:
+        """Yield what the rules and the model find together."""
+        wanted = context.wanted
+        model = self._model.get()
+        if wanted.isdisjoint(model.kinds) or not view.text.strip():
+            yield from super().extract(view, context)
+            return
+        spans = units(view.text)
+        marked = _Marked(spans, model.scores(view.text, spans))
+        kept: dict[str, list[Candidate]] = {}
+        for c in self._find(view, context, marked if END in model.kinds else None):
+            score = marked.at(c.kind, c.start, c.end) if c.kind in model.kinds else None
+            if score is not None and score < DROPS:
+                continue
+            kept.setdefault(c.kind, []).append(c)
+            yield (
+                c
+                if score is None or c.raw_score is not None
+                else replace(c, raw_score=_chance(score))
+            )
+        lengths, _ = _lengths(context)
+        for kind in sorted(READ_LOOSELY & wanted & {*model.kinds}):
+            more = sorted(
+                ((scores[kind], s) for s, scores in zip(spans, marked.scores, strict=True)),
+                key=lambda item: (-item[0], item[1].start),
+            )
+            if kind == RENEWAL:
+                more = [] if kept.get(kind) else more[:1]
+            for score, s in more:
+                if score <= ADDS:
+                    break
+                if any(c.start < s.end and s.start < c.end for c in kept.get(kind, ())):
+                    continue
+                value = read_loosely(kind, view.text, s.start, s.end, lengths)
+                if value is None or (
+                    kind == LAW and any(c.value == value for c in kept.get(kind, ()))
+                ):
+                    continue
+                c = Candidate(
+                    kind=kind,
+                    start=s.start,
+                    end=s.end,
+                    value=value,
+                    rule_id="model",
+                    raw_score=_chance(score),
+                )
+                kept.setdefault(kind, []).append(c)
+                yield c
+
+
+def _chance(score: float) -> float:
+    return 1 / (1 + exp(-max(-30.0, min(30.0, score))))
 
 
 def _says_more(alone: Candidate, read: Candidate) -> bool:
@@ -674,3 +806,9 @@ def _add_values(registry: Registry) -> None:
     registry.add_value("keyfacts.non_solicit", NonSolicitValue)
     registry.add_value("keyfacts.change_of_control", ChangeOfControlValue)
     registry.add_value("keyfacts.no_challenge", NoChallengeValue)
+
+
+def register_with_finder(registry: Registry, folder: str | Path) -> None:
+    """Add the extractor whose model marks the sentences of every kind."""
+    _add_values(registry)
+    registry.add(FoundKeyFactsExtractor(folder))

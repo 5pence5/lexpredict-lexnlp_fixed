@@ -129,6 +129,12 @@ _LEFT_OUT: Final = re.compile(
 _THE_PARTIES: Final = re.compile(r"\bthe\s+parties\s+(?:shall|will|agree)\b", re.IGNORECASE)
 
 
+def cover_in(text: str, start: int, end: int) -> tuple[str, ...]:
+    """Return the types of insurance that the words name."""
+    said = _LEFT_OUT.sub(lambda m: " " * len(m[0]), text[start:end])
+    return tuple(dict.fromkeys(m.lastgroup or "" for m in _COVER.finditer(said)))
+
+
 def find_insurance(text: str, start: int, end: int) -> InsuranceFind | None:
     """Return the rule about insurance that a sentence sets."""
     end = min(end, start + _LONGEST)
@@ -142,8 +148,7 @@ def find_insurance(text: str, start: int, end: int) -> InsuranceFind | None:
         if found is None:
             return None
         rule = found.span()
-    said = _LEFT_OUT.sub(lambda m: " " * len(m[0]), text[start:end])
-    covers = tuple(dict.fromkeys(m.lastgroup or "" for m in _COVER.finditer(said)))
+    covers = cover_in(text, start, end)
     scope: Literal["both", "one"] = (
         "both"
         if EITHER.search(text, start, rule[0] + 20)

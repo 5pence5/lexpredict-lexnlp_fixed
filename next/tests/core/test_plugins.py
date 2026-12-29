@@ -237,6 +237,16 @@ def test_kit_rejects_cost_that_grows_too_fast(clock):
         check_hostile(costs(clock, lambda n: 2.0 ** (n - 35)))
 
 
+def test_a_clock_with_wide_steps_is_no_fault(clock, monkeypatch):
+    """Windows moves processor time on in steps of 1/64 s."""
+    monkeypatch.setattr(testing, "_now", lambda: math.floor(clock[0] * 64) / 64)
+    monkeypatch.setattr(testing, "_LONG_ENOUGH", 0.15)
+    # The short text takes 0.030 s. One run of it can come out as 0.0156.
+    check_scaling(costs(clock, lambda n: 0.030 * (n / 11) ** 1.2), "some words")
+    with pytest.raises(AssertionError, match="times as long"):
+        check_scaling(costs(clock, lambda n: n**2 / 10**5), "some words")
+
+
 def test_kit_finds_a_slow_pattern_that_needs_a_real_start(clock):
     def run(view, context):
         for match in re.finditer(r"within \d+ days( *)", view.text):

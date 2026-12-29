@@ -249,7 +249,7 @@ def _elsewhere(text: str, start: int, end: int, grant: tuple[int, int]) -> bool:
     )
 
 
-def _covers(
+def covers_in(
     text: str, start: int, low: int, high: int
 ) -> tuple[Literal["records", "premises"], ...]:
     """Tell what may be looked at. "Records of sales made on the Premises" are only records."""
@@ -280,7 +280,7 @@ def find_audit(text: str, start: int, end: int, lengths: Sequence[Lasting]) -> A
     if _NOT_THIS.search(text, start, grant[1]) or _elsewhere(text, start, end, grant):
         return None
     low, high = max(start, grant[0] - 260), min(end, grant[1] + 420)
-    covers = _covers(text, start, low, high)
+    covers = covers_in(text, start, low, high)
     notice = notice_near(lengths, text, low, high)
     often = _PER_YEAR.search(text, start, end)
     scope: Literal["both", "one"] = (
