@@ -246,7 +246,16 @@ def find_drafts(text: str) -> list[Draft]:
         return []
     drafts = tidy(text, [*drafts, *signing_parties(text, drafts)])
     _add_unnamed(text, drafts)
-    return drafts
+    return [d for d in drafts if not _repeats(text, d, drafts)]
+
+
+def _repeats(text: str, draft: Draft, drafts: list[Draft]) -> bool:
+    """Tell whether a name is another party's, with the line above it in a signature block."""
+    printed = text[draft.start : draft.end]
+    if draft.aliases or "\n" not in printed:
+        return False
+    last = clean(printed.rsplit("\n", 1)[1])
+    return has_form(last) and any(d is not draft and d.name == last for d in drafts)
 
 
 def complete(text: str, drafts: list[Draft], *, title: str | None = None) -> PartyResult:

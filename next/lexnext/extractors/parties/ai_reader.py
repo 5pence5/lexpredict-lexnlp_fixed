@@ -22,7 +22,8 @@ from lexnext.ai.models import Model, Request, check_allowed
 
 from .extract import complete, find_drafts, prepare
 from .introduction import Draft, clean, kind_of
-from .legal_forms import same_name
+from .joining import join
+from .members import spell_out
 from .names import has_form
 from .records import Alias, PartyResult
 from .roles import is_role, only_role
@@ -143,7 +144,10 @@ def _loose(word: str) -> str:
 def _place(text: str, words: str) -> tuple[int, int] | None:
     """Find words in the text. Only spacing and marks may differ, and then capitals."""
     words = _ARTICLE.sub("", words.strip())
-    parts = words.strip(" \t\n\"'“”‘’()[]<>,;:").split()  # noqa: RUF001
+    words = words.strip(" \t\n\"'“”‘’[]<>,;:")  # noqa: RUF001
+    if words.count("(") != words.count(")") or words[:1] == "(":
+        words = words.strip("()")
+    parts = words.split()
     if not parts or len(words) > 300:
         return None
     pattern = r"(?<!\w)" + r"\s+".join(map(_loose, parts)) + r"(?!\w)"
@@ -151,8 +155,34 @@ def _place(text: str, words: str) -> tuple[int, int] | None:
     return match.span() if match else None
 
 
+_NOTHING: Final = re.compile(
+    r"(?i)^\W*(?:n\s*/\s*a|none|unknown|not\s+(?:applicable|stated|named))?\W*$"
+)
+# "<insert full legal Agency name>" is a blank for the Agency.
+_TO_FILL: Final = re.compile(
+    r"(?i)(?:insert|enter|add|type|write)\s+(?:the\s+)?(?:(?:full|legal|registered)\s+)*"
+    r"(?:name\s+of\s+(?:the\s+)?(?P<b>.+)|(?P<a>.+?)(?:['’]s)?\s+(?:legal\s+)?name)"  # noqa: RUF001
+)
+
+
 def _draft(text: str, said: _Said) -> Draft | None:
     """Turn what the model said into a record, with only what the text has."""
+    if _NOTHING.match(said.name):
+        if not said.called:
+            return None
+        said = _Said(said.called[0], said.called)
+    blank = _TO_FILL.fullmatch(said.name.strip(" \t\n<>[](){}"))
+    if blank and not any(map(is_role, said.called)):
+        role = blank["a"] or blank["b"]
+        said = _Said(role, said.called) if len(role.split()) == 1 and is_role(role) else said
+    # "Alder Housing Agency (AHA)" is a name and its short form.
+    short = re.fullmatch(
+        r"(?P<name>.{6,}?)\s*\((?:the\s+)?[\"'“‘]?(?P<label>[A-Z][\w&.-]{1,14})[\"'”’]?\)",  # noqa: RUF001
+        said.name.strip(),
+    )
+    if short and not only_role(short["name"]):
+        labels = [c for c in said.called if clean(c) != clean(said.name)]
+        said = _Said(short["name"], (*labels, short["label"]))
     span = _place(text, said.name)
     aliases: list[Alias] = []
     for label in said.called:
@@ -178,43 +208,6 @@ def _draft(text: str, said: _Said) -> Draft | None:
         score=5.0,
         sure=True,
     )
-
-
-def _labels(draft: Draft) -> set[str]:
-    return {a.text.lower() for a in draft.aliases}
-
-
-def _same(a: Draft, b: Draft) -> bool:
-    if a.name and b.name:
-        return same_name(a.name, b.name)
-    return bool(_labels(a) & _labels(b))
-
-
-def _join(said: list[Draft], ruled: list[Draft]) -> list[Draft]:
-    """Keep the model's list, with what the rules know about each party on it."""
-    out: list[Draft] = []
-    left = list(ruled)
-    for draft in said:
-        if any(_same(draft, d) for d in out):
-            continue
-        known = next((d for d in left if _same(draft, d)), None) or next(
-            # The model names the minister, and the text says that the State is bound.
-            (d for d in left if d.sure and _labels(d) & _labels(draft)),
-            None,
-        )
-        draft.rules_agree = known is not None
-        if known is None:
-            out.append(draft)
-            continue
-        left.remove(known)
-        have = {a.text for a in known.aliases}
-        known.aliases += [a for a in draft.aliases if a.text not in have and a.text != known.name]
-        if known.name is None and draft.name:
-            known.name, known.start, known.end = draft.name, draft.start, draft.end
-            known.kind = draft.kind
-        known.sure = known.rules_agree = True
-        out.append(known)
-    return sorted(out, key=lambda d: d.start)
 
 
 # "the Lenders", "the several banks", "other Initial Stockholders", "Lenders party hereto".
@@ -274,5 +267,5 @@ def read_parties(
         raise ModelError("bad_reply", "the model did not finish its list of parties")
     text = prepare(text)
     said = [d for s in _parse(reply.text) if (d := _draft(text, s))]
-    listed = _with_signers(text, _join(said, find_drafts(text)))
+    listed = _with_signers(text, spell_out(text, join(said, find_drafts(text))))
     return complete(text, listed, title=title)

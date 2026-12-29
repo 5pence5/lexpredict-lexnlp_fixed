@@ -188,9 +188,9 @@ def _touch(a: Range, b: Range) -> bool:
 class Settings:
     """When to believe the model. Chosen on passages that were not used for training."""
 
-    add: float = 0.5
+    add: float = 0.35
     """A norm the rules missed is added from this score on."""
-    keep: float = 0.4
+    keep: float = 0.3
     """A norm the rules found is kept from this score on."""
 
     def __post_init__(self) -> None:

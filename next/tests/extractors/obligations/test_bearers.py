@@ -17,6 +17,7 @@ from lexnext.extractors.obligations.bearers import (
     mentions,
     points_only,
     with_actors,
+    with_other_side,
 )
 from lexnext.extractors.obligations.neural import Guess
 from lexnext.extractors.obligations.plugin import NormValue, ObligationExtractor
@@ -263,3 +264,66 @@ def test_a_shorter_form_is_another_name_of_the_same_party():
 
 def test_actors_of_two_kinds_are_not_one_party():
     assert names_after("The Seller or the Buyer shall pay. The goods, if any, must arrive.") == []
+
+
+@pytest.mark.parametrize("who", ["Each party", "The Parties", "All parties"])
+def test_every_party_of_three(who):
+    parties = [*PARTIES, KnownParty("Cedar LLP", ("Guarantor",))]
+    found = bearers(f"{who} shall keep the terms secret.", parties, keep=(0.9, 0.1, 0.1))
+    assert found == {"keep": (("Acme Ltd", "Birch plc", "Cedar LLP"), True)}
+
+
+def test_two_names_joined_are_both():
+    parties = [*PARTIES, KnownParty("Cedar LLP", ("Guarantor",))]
+    found = bearers("The Supplier and the Guarantor shall pay.", parties, pay=(0.9, 0.1, 0.1))
+    assert found == {"pay": (("Acme Ltd", "Cedar LLP"), True)}
+
+
+OPENING = (
+    "This Agreement is between Acme Ltd, party of the first part, and Birch plc, "
+    "party of the second part. "
+)
+
+
+@pytest.mark.parametrize("who", ["The party of the second part", "The second party"])
+def test_the_party_of_the_second_part(who):
+    assert bearers(f"{OPENING}{who} shall pay the rent.", pay=(0.9, 0.1)) == {
+        "pay": (("Birch plc",), True)
+    }
+
+
+def test_a_person_who_is_not_in_the_list_is_given_in_the_words_of_the_text():
+    found = bearers("The Harbour Inspector shall open the gates.", open=(0.6, 0.2))
+    assert found == {"open": (("Harbour Inspector",), True)}
+
+
+def owed(text, parties=PARTIES, **scores):
+    norms = extract(text).norms
+    found = find_bearers(text, parties, norms, Says(**scores))
+    done = with_other_side(text, parties, norms, found)
+    return {n.verb.text: b and b.owed_to for n, b in zip(norms, done, strict=True)}
+
+
+def test_to_whom_is_the_other_party_of_two():
+    text = "The Supplier shall deliver the Goods. The Customer shall pay."
+    assert owed(text) == {"deliver": ("Birch plc",), "pay": ("Acme Ltd",)}
+
+
+def test_a_duty_of_both_is_owed_to_both():
+    assert owed("Each party shall keep the terms secret.") == {"keep": ("Acme Ltd", "Birch plc")}
+
+
+def test_among_three_parties_the_named_one_comes_first():
+    parties = [*PARTIES, KnownParty("Cedar LLP", ("Guarantor",))]
+    text = "The Supplier shall give the Guarantor a copy."
+    assert owed(text, parties) == {"give": ("Cedar LLP",)}
+
+
+def test_among_three_parties_it_is_the_one_with_duties():
+    parties = [*PARTIES, KnownParty("Cedar LLP", ("Guarantor",))]
+    text = "The Supplier shall deliver the Goods. The Customer shall pay."
+    assert owed(text, parties) == {"deliver": ("Birch plc",), "pay": ("Acme Ltd",)}
+
+
+def test_nobody_known_is_owed_nothing():
+    assert owed("The Fee shall be paid.") == {"paid": None}

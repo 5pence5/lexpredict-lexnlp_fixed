@@ -117,7 +117,10 @@ def test_passing_words_set_nothing_off(sentence: str) -> None:
 @pytest.mark.parametrize(
     ("kind", "sentence"),
     [
-        ("contract.insurance", "The Adviser warrants that it maintains, and shall continue to maintain for 6 years, professional indemnity insurance with sound insurers at reasonable rates and terms with a limit of indemnity and basis of cover of not less than $1,000,000."),
+        (
+            "contract.insurance",
+            "The Adviser warrants that it maintains, and shall continue to maintain for 6 years, professional indemnity insurance with sound insurers at reasonable rates and terms with a limit of indemnity and basis of cover of not less than $1,000,000.",
+        ),
         (
             "contract.audit",
             "The Bank may inspect the Borrower's books and records at any reasonable time.",

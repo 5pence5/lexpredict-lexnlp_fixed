@@ -100,7 +100,7 @@ _TOKEN = re.compile(
       (?P<blank>\[[\s.*●•_]{0,40}[*●•_][\s.*●•_]{0,40}\]|\*{2,}|\*(?:\s\*)+|_{2,}|[●•]|\[(?i:redacted|omitted|blank|amount|x|\s{1,40})\]
          |(?:(?<=[$£€])|(?<=[$£€][ ]))(?:\.{4,}|…+|<[^\W\d_][^<>\n]{0,40}>|[Xx]{1,3}(?:,[Xx]{3})+))
     | (?P<abbr>(?:[^\W\d_]\.){2,})
-    | (?P<num>\d+(?:[.,'’]\d+)*|\.\d+)
+    | (?P<num>\d+(?:[.,'’]\d+)*|(?<![^\W\d_])\.\d+)
     | (?P<frac>[½¼¾⅓⅔⅛⅜⅝⅞⅕⅖⅗⅘⅙⅚])
     | (?P<word>[^\W\d_]+(?:['’][^\W\d_]+)*)
     | (?P<sym>[$＄€£￡¥￥₹₨₩₽₺₪₫฿₦₱₴₡₲₵₸₭₮₼₾֏₣₤₧¢%‰])
@@ -311,6 +311,11 @@ _WEIGHTS = re.compile(r"\b(?:lbs?|weigh\w*|kilogram\w*|kgs?|tons?|tonnes?)\b", r
 _OLD_POUNDS = Scanner(r"\bpounds\s*\(\s*L\s*\d", re.IGNORECASE)  # "Pounds (L2,500)"
 _SCREEN_SIZES = frozenset({"480", "576", "720", "1080", "1440", "2160"})  # "1080p"
 _ROUNDING = word_set("nearest next higher highest")
+# Half of one of these is a length, a time or an area, not a share.
+_MEASURES = word_set(
+    "mile kilometre kilometer metre meter yard foot inch acre hectare litre liter gallon pint "
+    "ounce pound ton tonne second minute hour day week month year page mil"
+)
 _TO_FILL_IN = word_set("insert note figure amount tbc tba complete")
 
 
@@ -555,6 +560,8 @@ class Reader:
             text, end = self._mend(i)
         if text.isdecimal() and len(text) <= 3 and end == i + 1:
             text, end = self._spaced_digits(i, with_currency, spaced)
+        if not with_currency and end == i + 1:
+            text, end = self._grouped_decimals(i)
         read = read_digits(text, self.comma_decimal)
         if read is None:
             return None
@@ -626,9 +633,27 @@ class Reader:
                 return first, i + 1
         return joined, end
 
+    def _grouped_decimals(self, i: int) -> tuple[str, int]:
+        """Read "27.183 4 cents", where a space also groups the digits after the point."""
+        text, end = self.tokens[i].text, i + 1
+        if (
+            re.fullmatch(r"\d{1,3}\.\d{3}", text)
+            and end + 1 < len(self.tokens)
+            and re.fullmatch(r"\d{1,3}", self.tokens[end].text)
+            and self.text[self.tokens[i].end : self.tokens[end].start] in _DIGIT_SPACES
+            and (self.low(end + 1) in SUBUNITS or self.low(end + 1) in {"%", "percent"})
+        ):
+            return text + self.tokens[end].text, end + 1
+        return text, end
+
     def _mend(self, i: int) -> tuple[str, int]:
         """Join a figure that a scanner split: "£71 .8 million" and "$1 ,250"."""
         text, end = self.tokens[i].text, i + 1
+        if self._adjacent(end) and self._adjacent(end + 1):
+            sign, rest = self.low(end), self.tokens[end + 1].text  # "$2~75" and "$1;200"
+            thousands = re.fullmatch(r"\d{3}(?:,\d{3})*", rest) if len(text) <= 3 else None
+            if (sign == "~" and re.fullmatch(r"\d\d", rest)) or (sign == ";" and thousands):
+                return f"{text}{'.' if sign == '~' else ','}{rest}", end + 2
         if end >= len(self.tokens) or self.text[self.tokens[i].end : self.tokens[end].start] != " ":
             return text, end
         after = self.tokens[end].text
@@ -695,6 +720,11 @@ class Reader:
             if word in _HYPHENS and last and i + 1 < len(self.tokens):
                 # "Twenty-Five", but not "five - ten"
                 following = self.low(i + 1)
+                if following == "and" and self.low(i + 2) in _HYPHENS and self._adjacent(i + 1):
+                    part = self._word_fraction(i + 3)  # "one-and-one-half"
+                    if part:
+                        current, end = current + part.value, part.end
+                    break
                 joins = (last == "tens" and _UNITS.get(following, 0) in range(1, 10)) or (
                     self._adjacent(i)
                     and self._adjacent(i + 1)
@@ -1129,7 +1159,7 @@ class Reader:
             total, after = self._shillings_and_pence(worth, last, shillings=shillings)
             if after > last:
                 number, last = replace(number, value=total / currency.factor), after
-        if currency and number and self.low(last) == "and":
+        if currency and currency.factor == 1 and number and self.low(last) == "and":
             # "one hundred dollars and eighty-nine cents"
             small = self.number_at(last + 1)
             if small and small.value < 100 and self.low(small.end) in SUBUNITS:
@@ -1343,6 +1373,8 @@ class Reader:
             )
         if self.low(i - 1) in _ROUNDING:
             return None  # "rounded to the nearest 1/100th of a share"
+        if self.low(end + 1) in {"a", "an", "one"} and self.low(end + 2) in _MEASURES:
+            return None  # "a quarter of a mile"
         return self._make(i, end, "percent", replace(number, value=number.value * 100))
 
     def _words_then_money(self, i: int, number: _Number | None) -> Mention | None:

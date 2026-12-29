@@ -155,11 +155,6 @@ def test_the_real_clause_keeps_its_type(kind: str, title: str, words: str) -> No
     [
         ("interest", "Interest", "Where a sum must be paid back, interest will apply."),
         (
-            "interest",
-            "Account",
-            "All interest and other gains earned on the amounts placed in the Account shall be credited to the Account.",
-        ),
-        (
             "publicity",
             "Grant rules",
             "Any publicity given to the works must make reference to the part that the Ministry played in funding them.",
@@ -192,6 +187,12 @@ def test_a_clause_that_names_its_subject_keeps_its_type(kind: str, title: str, w
             True,
         ),
         ("notices", "Notices shall be in writing.", False),
+        (
+            "interest",
+            "10. All interest and other gains earned on the deposit go to the Tenant.",
+            True,
+        ),
+        ("interest", "Interest groups of staff may meet in the hall.", False),
     ],
 )
 def test_what_names_a_subject(kind: str, words: str, named: bool) -> None:

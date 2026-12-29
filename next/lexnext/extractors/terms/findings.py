@@ -837,6 +837,16 @@ def _where(outline: Outline, pos: int) -> str:
     return f"clause {clause.full}" + (f" of {box.full}" if box else "")
 
 
+def _no_repeat(doubts: Doubts, earlier: Definition, d: Definition) -> bool:
+    """Tell whether a second meaning only looks like one."""
+    if "bracket-unquoted" in {d.rule, earlier.rule}:
+        return True  # an abbreviation spelled out again, or a name at a signature
+    if d.kind == "includes" or not re.search(r"[A-Za-z]", d.term):
+        return True  # it adds to the first one, or is something to fill in
+    # Two agreements in one file have terms of their own
+    return doubts.in_other_papers(earlier.start, d.start)
+
+
 def _definitions(
     report: _Report,
     text: str,
@@ -876,13 +886,7 @@ def _definitions(
             ):
                 continue
             for earlier in real[max(0, i - 40) : i]:
-                if "bracket-unquoted" in {d.rule, earlier.rule}:
-                    continue  # an abbreviation spelled out again, or a name at a signature
-                if d.kind == "includes" or not re.search(r"[A-Za-z]", d.term):
-                    continue  # it adds to the first one, or is something to fill in
-                if doubts.in_other_papers(earlier.start, d.start):
-                    continue  # two agreements in one file, each with terms of its own
-                if _clash(text, outline, earlier, d):
+                if not _no_repeat(doubts, earlier, d) and _clash(text, outline, earlier, d):
                     same = squashed(earlier.body) == squashed(d.body)
                     # "If A is sued, A is the "Lead Party". If B is sued, B is."
                     same = same or "includes" in {d.kind, earlier.kind}
@@ -928,6 +932,9 @@ def _definitions(
             counter.count(form) for form in _respelled(d.term)
         ):
             continue
+        small = d.term.lower() if " " in d.term else ""
+        if small and (counter.count(small) or counter.count(singular(small))):
+            continue  # "the repair yard", for the Repair Yard
         report.add(
             "unused_term",
             "warning",
@@ -1282,6 +1289,7 @@ def _undefined(
     )
     lower_forms = {tuple(w.lower() for w in key(d.term)): d for d in definitions}
     plain = Counter(t.word for t in words)
+    given = _named_elsewhere(text)
     for phrase, places in seen.items():
         near = lower_forms.get(tuple(w.lower() for w in phrase))
         if len(places) < (2 if near or doubts.sounds_defined(phrase) else 3):
@@ -1291,7 +1299,14 @@ def _undefined(
         ):
             continue  # the same word is mostly written without a capital
         name = text[slice(*places[0])]
-        if _squash(name) in titled or doubts.is_named(phrase) or doubts.is_a_name(phrase, places):
+        if (
+            _squash(name) in titled
+            or " ".join(name.split()) in given
+            or _BODY.search(name)
+            or any(_LONGER.match(text, end) for _, end in places)
+            or doubts.is_named(phrase)
+            or doubts.is_a_name(phrase, places)
+        ):
             continue
         extra = f' A similar term, "{near.term}", is.' if near else ""
         report.add(
@@ -1326,6 +1341,26 @@ _PUBLIC = frozenset(
         "European Union",
         "United Nations",
     }
+)
+
+
+def _named_elsewhere(text: str) -> set[str]:
+    """Names that stand in quotation marks, in brackets after a name, or open a table row."""
+    return {
+        " ".join((m["quoted"] or m["bracket"] or m["row"]).split()) for m in _GIVEN.finditer(text)
+    }
+
+
+_GIVEN = re.compile(
+    r"[\"“”‘’'](?P<quoted>[A-Z][^\"“”‘’'\n]{1,60})[\"“”‘’']"
+    r"|(?<=\w\s)\((?:the\s)?(?P<bracket>[A-Z][^()\n]{1,60})\)"
+    r"|^(?P<row>[A-Z][^\t\n]{1,60})\t",
+    re.MULTILINE,
+)
+_LONGER = re.compile(r"\s(?:on|for)\s[A-Z][\w-]+\s[A-Z]")  # "the Working Party on Rural Lakes"
+_BODY = re.compile(
+    r"\b(?:Council|Ministry|Department|Authority|University|Institute|Association|Agency|Board"
+    r"|Committee|Commission|Bank|Office|Union|Federation|Society|Government)$"
 )
 
 

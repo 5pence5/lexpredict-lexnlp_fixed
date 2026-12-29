@@ -30,6 +30,8 @@ _DOCUMENTS = lx.word_set("""
     invoice invoices notice notices
 """)
 _WORK = lx.word_set("work works function functions service services task tasks")
+_TAKE_ON = lx.word_set("bear assume accept undertake have")
+_BLAME = lx.word_set("responsibility responsibilities liability liabilities")
 _AUTHORSHIP = lx.word_set("prepared submitted issued made given sent filed")
 
 
@@ -60,6 +62,10 @@ class JudgeReader(TextReader):
             return "obligation", (s.a, s.b), 0.95
         if t.rule == "defect-standard":
             return ("obligation", s.promisor, 0.75) if self._product(s) else None
+        if self._low(s.a - 1) == "order" and self._low(s.a) == "that":
+            return None  # "In order that members can attend" gives a purpose.
+        if t.rule == "be-to" and self._low(s.a) in ("this", "these") and s.b == s.a + 1:
+            return None  # "This is to confirm that the goods were sent."
         found = self._first_look(t, s, b, d_counter)
         if found and found[0] == "prohibition":
             return self._ban(t, s, b, found)
@@ -71,6 +77,33 @@ class JudgeReader(TextReader):
         ):
             return found[0], actor, found[2]
         return found
+
+    def _blame(self, k: int, b: int) -> bool:
+        """Return whether "any further responsibility" or the like is the object at ``k``."""
+        for j in range(k, min(b, k + 4)):
+            if self._low(j) in _BLAME:
+                return True
+            if self._low(j) in lx.PREPOSITIONS or not self.toks[j].word:
+                return False
+        return False
+
+    def _by_choice(self, t: Trigger, b: int) -> bool:
+        """Return whether taking on a liability is the act that is banned.
+
+        "Shall not assume any liability" spares somebody. With "voluntarily", "without
+        consent", "on behalf of" or another banned act after it, it stops them from doing so.
+        """
+        if self._low(t.verb) in ("bear", "have") or self._low(t.verb + 1) == "no":
+            return False
+        for k in range(t.a, min(b, t.verb + 30)):
+            word, after = self._low(k), self._low(k + 1)
+            if (
+                word in ("voluntarily", "without", "behalf")
+                or (word in ("except", "save") and after in ("at", "with"))
+                or (k > t.verb and word in (",", "or") and after in lx.ACTION_VERBS)
+            ):
+                return True
+        return False
 
     def _product(self, s: Subject) -> bool:
         """Keep the standard in a denied or reported warranty out of the duty list."""
@@ -139,6 +172,7 @@ class JudgeReader(TextReader):
             return None
         spared = (
             (verb == "incur" and near & {"liability", "liabilities"})
+            or (verb in _TAKE_ON and self._blame(t.verb + 1, b) and not self._by_choice(t, b))
             or verb in ("penalized", "penalised")
             or (verb == "held" and near & {"liable", "responsible"})
             or (t.rule == "be-under-duty" and s.negative)
@@ -266,6 +300,9 @@ class JudgeReader(TextReader):
                 kind = "prohibition"
             elif verb == "receive" and t.modal in ("shall", "will"):
                 kind = "right"
+            elif verb == "enjoy" and t.modal in ("shall", "will"):
+                spared = {"immunity", "immunities", "exemption", "exemptions"}
+                kind = "exemption" if rest_of(self.toks, t.verb) & spared else "right"
         happens = ("incurred", "suffered", "sustained", "arise", "occur", "result", "happen")
         if t.modal in ("may", "can") and verb in happens and not t.negative and not neg:
             return None  # "expenses that may be incurred by the Buyer"

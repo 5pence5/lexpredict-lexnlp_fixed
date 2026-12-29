@@ -32,8 +32,8 @@ Spaces between digit groups can belong to one amount, as in `1 234,50 €` or `$
 - `formula`: a tree of exact numbers and named inputs. `term.inputs` lists what must be supplied.
 - `bound`: `at_most` (cap), `at_least` (floor), `more_than`, `less_than`, `approximately`, `range_low` and `range_high` (the ends of "$5 to $10"), `not_a_limit` or `exact`.
 - `is_trigger`, on the found term: the amount sets something off, as in "if 10% or more are returned". It keeps its `bound`, but it is not reported as a cap or a floor.
-- `is_note`, on the found term: the amount stands in a note to the drafter, such as "[Explanatory Note: ...]". It is not reported as a cap or a floor either.
-- `purpose`: liability, rent, royalty and so on, or `other`. A small word model decides, except as described under caps below. `purpose_words` on the found term shows what decided it, and `purpose_probability` how sure the model is.
+- `is_note`, on the found term: the amount stands in a note to the drafter, such as "[Explanatory Note: ...]", in a sample form, or in a worked example ("For example, if the rent is $900 ..."). It is not reported as a cap or a floor either.
+- `purpose`: liability, rent, royalty and so on, or `other`. A small word model decides, except as described under caps below. `purpose_words` on the found term shows what decided it, and `purpose_probability` how sure the model is. Since version 1.14.0 the words beside the amount decide first in a few plain cases, and three purposes come only from them: `penalty` ("a civil penalty of $75,000", while a contract's own penalties stay `damages`), `grant` ("a grant of $5,000,000") and `contribution` ("3% of salary into the pension fund"). Loans, rent, royalties, commission, tax, insurance, audits, deposits and interest are named only when the document has a word for them.
 - `defined_as`: the name the document gives the amount. `found.evaluate(term)` uses these to fill inputs.
 - `issues`: what to check by hand.
 
@@ -81,7 +81,7 @@ When a document uses one currency throughout, that currency also holds for a col
 
 When bars or tabs mark the columns, each column is judged on its own. A price is then found although words follow it ("45.00 | per hour"), and a quantity between two prices is left alone. If neither the column nor a figure in it names a currency, a heading such as "Price" or "Fee" is enough when a line just above the table says which currency is used ("All prices are in US dollars").
 
-An amount or a percentage that is a rate has the attribute `per`, such as `month` in "£500 per month", and a part `rate` that covers the whole phrase. The result itself covers only "£500". Not read: a unit of several words ("per series of survey"), "for each item sold", and "in any month".
+An amount or a percentage that is a rate has the attribute `per`, such as `month` in "£500 per month", and a part `rate` that covers the whole phrase. The result itself covers only "£500". Not read: a unit of several words ("per series of survey"), "for each item sold", and "in any month". "For each year" and other periods are read.
 
 ## Which dollar
 

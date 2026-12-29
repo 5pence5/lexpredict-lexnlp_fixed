@@ -119,6 +119,7 @@ _BODIES = frozenset(
 )
 _ROLE = re.compile(r"(?:er|or|ee|ent|ant|ary|ist|ian)$")
 _NOUNS = frozenset(
+    "levy charge royalty contribution toll penalty premium commission bonus "
     "service product good work fee price term date period area site property share note loan security collateral "
     "event default project goods premises equipment software material data information territory claim loss cost "
     "expense amount payment benefit interest right obligation order invoice deliverable milestone budget person "
