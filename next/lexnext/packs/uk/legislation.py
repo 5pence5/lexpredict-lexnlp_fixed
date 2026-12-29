@@ -706,7 +706,13 @@ def _nicknames(
         written = " ".join(match[0].split())
         if written in defined or name in defined:
             continue
-        if name and country == "other" and name not in names.fixed and name not in _NO_RIVAL:
+        if (
+            name
+            and country == "other"
+            and name not in names.fixed
+            and name not in _NO_RIVAL
+            and not _called_british(text, match.start(), match.end("free"))
+        ):
             continue
         doubtful = name and name.isupper() and name not in _NO_RIVAL
         if name in _NEEDS_RULE or (doubtful and not (match["year"] or british)):
@@ -828,6 +834,9 @@ _BRITISH_AFTER = re.compile(
     r"\s{0,3}(?:\((?:the\s{1,3})?(?:UK|U\.K\.|GB|United\s{1,3}Kingdom|England)\b"
     r"|,?\s{0,3}(?:of|in)\s{1,3}(?:the\s{1,3})?(?:UK|U\.K\.|United\s{1,3}Kingdom|England|Great\s{1,3}Britain)\b)"
 )
+_BRITISH_NAMED = re.compile(
+    r"\b(?:UK|U\.K\.|English|British|United\s{1,3}Kingdom|England|Scottish|GB|Great\s{1,3}Britain)"
+)
 _NOT_NAMING = frozenset(
     [
         "act",
@@ -864,6 +873,14 @@ _WORD_BEFORE = re.compile(
 )
 
 
+def _called_british(text: str, start: int, end: int) -> bool:
+    """Say whether the words around a law name its country: "the UK Bribery Act"."""
+    return (
+        _BRITISH_BEFORE.search(text, max(0, start - 40), start) is not None
+        or _BRITISH_AFTER.match(text, end) is not None
+    )
+
+
 def _unsettled(text: str, mentions: list[_Mention]) -> frozenset[str]:
     """Return the laws that a document of a third country may not mean.
 
@@ -879,8 +896,7 @@ def _unsettled(text: str, mentions: list[_Mention]) -> frozenset[str]:
         if (
             mention.rule in {"number", "title-and-number"}
             or _BRITISH_TITLES.search(mention.title or "")
-            or _BRITISH_BEFORE.search(text, max(0, mention.start - 40), mention.start)
-            or _BRITISH_AFTER.match(text, mention.end)
+            or _called_british(text, mention.start, mention.end)
         ):
             settled.update(mention.works)
     return frozenset(named - settled)
@@ -1295,11 +1311,13 @@ def _all_mentions(text: str, table: TitleTable, country: Land | None) -> list[_M
     mentions = _full_mentions(text, table, country)
 
     def undated(text: str, mentions: list[_Mention]) -> list[_Mention]:
-        if country != "gb":
+        if country != "gb" and _BRITISH_NAMED.search(text) is None:
             return []
         defined = {" ".join(m["name"].split()) for m in _ANY_QUOTED.finditer(text)}
         defined |= {" ".join(m[1].split()) for m in _NAME_MEANS.finditer(text)}
-        return list(_without_year(text, mentions, table, defined))
+        found = list(_without_year(text, mentions, table, defined))
+        # Elsewhere "the Companies Act" is that country's own, but "the UK Companies Act" is not.
+        return [m for m in found if country == "gb" or _called_british(text, m.start, m.end)]
 
     for step in (_short_mentions, undated, _unknown_laws, _back_references, _undefined_act):
         taken = [(m.start, m.end) for m in mentions]

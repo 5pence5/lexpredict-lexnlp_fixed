@@ -72,3 +72,31 @@ def test_a_gap_in_a_number_is_in_doubt() -> None:
     ).extractions
     assert [e.value.status for e in found] == ["ambiguous"]
     assert set(found[0].value.candidates) == {"celex:32019R2034", "celex:32019R0002"}
+
+
+@pytest.mark.parametrize(
+    ("text", "law", "country"),
+    [
+        ("It shall obey the UK Bribery Act.", "Bribery Act", "gb"),
+        ("It shall obey the Bribery Act of the United Kingdom.", "Bribery Act", "gb"),
+        ("It shall obey the English Arbitration Act.", "Arbitration Act", "gb"),
+        ("It shall obey the United Kingdom Companies Act.", "Companies Act", "gb"),
+        ("It shall obey the U.S. Securities Act.", "Securities Act", "us"),
+        ("It shall obey the United States Privacy Act.", "Privacy Act", "us"),
+    ],
+)
+@pytest.mark.parametrize("locale", ["en-AU", "en-SG"])
+def test_a_law_whose_country_is_named(text: str, law: str, country: str, locale: str) -> None:
+    found = lexnext.extract(text, locale=locale, kinds=["citation.legislation"]).extractions
+    assert [(e.text, e.value.jurisdiction) for e in found] == [(law, country)]
+
+
+def test_two_foreign_laws_in_one_contract() -> None:
+    text = (
+        "This Agreement is governed by the laws of Singapore. The Supplier shall not breach the "
+        "US Foreign Corrupt Practices Act, the UK Bribery Act, or any other law against bribes."
+    )
+    assert [name for name, _ in _found(text, "en")] == [
+        "Foreign Corrupt Practices Act",
+        "Bribery Act",
+    ]
