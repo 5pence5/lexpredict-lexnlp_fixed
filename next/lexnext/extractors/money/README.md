@@ -33,7 +33,7 @@ Spaces between digit groups can belong to one amount, as in `1 234,50 €` or `$
 - `bound`: `at_most` (cap), `at_least` (floor), `more_than`, `less_than`, `approximately`, `range_low` and `range_high` (the ends of "$5 to $10"), `not_a_limit` or `exact`.
 - `is_trigger`, on the found term: the amount sets something off, as in "if 10% or more are returned". It keeps its `bound`, but it is not reported as a cap or a floor.
 - `is_note`, on the found term: the amount stands in a note to the drafter, such as "[Explanatory Note: ...]", in a sample form, or in a worked example ("For example, if the rent is $900 ..."). It is not reported as a cap or a floor either.
-- `purpose`: liability, rent, royalty and so on, or `other`. A small word model decides, except as described under caps below. `purpose_words` on the found term shows what decided it, and `purpose_probability` how sure the model is. Since version 1.14.0 the words beside the amount decide first in a few plain cases, and three purposes come only from them: `penalty` ("a civil penalty of $75,000", while a contract's own penalties stay `damages`), `grant` ("a grant of $5,000,000") and `contribution` ("3% of salary into the pension fund"). Loans, rent, royalties, commission, tax, insurance, audits, deposits and interest are named only when the document has a word for them.
+- `purpose`: liability, rent, royalty and so on, or `other`. A small word model decides, except as described under caps below. `purpose_words` on the found term shows what decided it, and `purpose_probability` how sure the model is. Since version 1.14.0 the words beside the amount decide first in a few plain cases, and three purposes come only from them: `penalty` ("a civil penalty of $75,000", while a contract's own penalties stay `damages`), `grant` ("a grant of $5,000,000") and `contribution` ("3% of salary into the pension fund"). The 95% probability given for those three is a guess that has not been measured. Loans, rent, royalties, commission, tax, insurance, audits, deposits and interest are named only when the document has a word for them.
 - `defined_as`: the name the document gives the amount. `found.evaluate(term)` uses these to fill inputs.
 - `issues`: what to check by hand.
 
@@ -49,6 +49,7 @@ Spaces between digit groups can belong to one amount, as in `1 234,50 €` or `$
 | `left_side_may_be_longer` | The first part may be the end of a longer list |
 | `conditional_change_not_applied`, `steps_not_modelled` | "reduced by 50% if ...", "for each 0.1% below ..." |
 | `tier_method_not_stated` | The text does not say whether a higher rate applies to the whole amount or only the slice. The slice is assumed |
+| `currency_assumed` | The document does not say which country's dollar it means, so USD was assumed. The same goes for other shared signs, such as "¥" |
 | `total_differs` | Instalments do not add up to the stated total |
 
 ## Payment schedules
@@ -85,7 +86,11 @@ An amount or a percentage that is a rate has the attribute `per`, such as `month
 
 ## Which dollar
 
-A bare "$" is the currency the document names ("all amounts are in Australian dollars"). Failing that it follows the locale: `en-AU` gives AUD, `en-NZ` NZD, `en-CA` CAD. Plain `en` looks at the governing law, so "the laws of New South Wales" gives AUD, and falls back to USD. Pass the country when you know it. When the document does not name the currency, `currency_basis` and the rule id say what it rests on: `country` (the locale), `law` (the governing law) or `assumed` (nothing says, so check it). Confidence can then be measured for each. When calling `analyse` directly, pass `dollar="AUD"`.
+A bare "$" is the currency the document names ("all amounts are in Australian dollars"). Failing that it follows the locale: `en-AU` gives AUD, `en-NZ` NZD, `en-CA` CAD. Pass the country when you know it.
+
+Plain `en` looks for the country in the document. The governing law comes first, so "the laws of New South Wales" gives AUD. The law a company was founded under does not count. If no law is named, the places, public bodies, web addresses and business numbers decide, such as "Wellington, New Zealand" or an ABN. One country needs at least three such signs, and four times as many as any other. In a document under 3,000 characters one sign is enough if no other country has any.
+
+`currency_basis` and the rule id say what the currency rests on: `country` (the locale), `law`, `places` or `assumed`. `assumed` means that the document does not tell, or that its signs disagree. The amount is then read as USD, with the issue `currency_assumed` and the other dollars in `alternatives`. Ask someone before relying on it. When calling `analyse` directly, pass `dollar="AUD"`. The issue is added by the extractor, so with `analyse` check `currency_basis`.
 
 ## A better reader of purpose, if you have the model
 

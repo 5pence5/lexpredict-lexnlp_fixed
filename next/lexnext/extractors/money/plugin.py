@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Iterator
+from collections.abc import Iterable, Iterator
 from dataclasses import replace
 from pathlib import Path
 from typing import Any
@@ -50,7 +50,7 @@ class MoneyExtractor:
 
     spec = ExtractorSpec(
         id="money.en",
-        version="1.14.0",
+        version="1.15.0",
         kinds=word_set(
             "money percent ratio number.multiple payment.term payment.cap payment.floor "
             "payment.schedule measure.term"
@@ -96,8 +96,9 @@ def _quantity(mention: Mention) -> Candidate:
         attributes["blank"] = True
         if mention.currency:
             attributes["currency"] = mention.currency
-    if mention.issues:
-        attributes["issues"] = " ".join(mention.issues)
+    issues = _with_doubt(mention.issues, (mention,))
+    if issues:
+        attributes["issues"] = " ".join(issues)
     if mention.range_end:
         attributes["range_end"] = mention.range_end
     parts: tuple[Part, ...] = ()
@@ -106,7 +107,7 @@ def _quantity(mention: Mention) -> Candidate:
         parts = (Part("rate", mention.start, mention.rate_end),)
     # How often a currency is right depends on where it came from, so confidence is measured apart.
     basis = mention.currency_basis
-    rule = basis if basis in {"assumed", "country", "law", "table"} else mention.form
+    rule = basis if basis in {"assumed", "country", "law", "places", "table"} else mention.form
     return Candidate(
         kind=_SIMPLE_KINDS.get(mention.form, "number.multiple"),
         start=mention.start,
@@ -117,6 +118,12 @@ def _quantity(mention: Mention) -> Candidate:
         attributes=attributes,
         parts=parts,
     )
+
+
+def _with_doubt(issues: tuple[str, ...], mentions: Iterable[Mention]) -> tuple[str, ...]:
+    """Say when nothing in the document tells which currency an amount is in."""
+    guessed = any(m.currency_basis == "assumed" for m in mentions)
+    return (*issues, "currency_assumed") if guessed else issues
 
 
 def _core_value(quantity: Quantity) -> MoneyValue | PercentValue | NumberValue:
@@ -162,7 +169,7 @@ def _terms(found: MoneyAnalysis) -> Iterator[Candidate]:
             kind=_kind(item),
             start=item.start,
             end=item.end,
-            value=term,
+            value=replace(term, issues=_with_doubt(term.issues, item.mentions)),
             rule_id=type(term.formula).__name__.lower(),
             parts=tuple(parts),
             attributes={
