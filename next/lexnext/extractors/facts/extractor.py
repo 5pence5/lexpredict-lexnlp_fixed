@@ -21,6 +21,7 @@ from lexnext.core.document import Intervals
 from lexnext.core.plugins import LazyResource
 from lexnext.extractors.deadlines import plugin as deadlines
 from lexnext.extractors.deadlines.finds import TimeFind, read_finds
+from lexnext.extractors.deadlines.signing import near_signature
 from lexnext.extractors.parties import plugin as parties
 from lexnext.extractors.parties.names import has_form
 from lexnext.extractors.parties.plugin import PartyRecord
@@ -58,7 +59,7 @@ class FactExtractor:
     def __init__(self, model: FactModel | str | Path) -> None:
         self._rules = (parties.PartyExtractor(), deadlines.TimeExtractor())
         people, times = (rule.spec for rule in self._rules)
-        version = f"1.4.0+parties.{people.version}.times.{times.version}"
+        version = f"1.5.0+parties.{people.version}.times.{times.version}"
         self._model: LazyResource[FactModel]
         if isinstance(model, (str, Path)):
             # Confidence tables go by version, and each model needs its own.
@@ -92,11 +93,11 @@ class FactExtractor:
         dates = Intervals(facts.dates)
         signed = {found.start for found in known if found.kind == "date.signature"}
         for found in known:
-            named = _with_purpose(found, dates) if found.kind == "date" else found
+            named = _with_purpose(view.text, found, dates) if found.kind == "date" else found
             yield _limited(named) if id(found) in marked else named
             if found.kind == "date.agreement" and found.start not in signed:
                 # The day of the last signature is often the only date that a contract has.
-                named = _with_purpose(found, dates)
+                named = _with_purpose(view.text, found, dates)
                 if named.kind == "date.signature":
                     yield replace(named, key=None, links=(), attributes={})
         yield from _new_parties(facts.parties, known)
@@ -163,12 +164,14 @@ def _limited(found: Candidate) -> Candidate:
     return replace(found, attributes={**dict(found.attributes), LIMITED: True})
 
 
-def _with_purpose(date: Candidate, finds: Intervals[DateFind]) -> Candidate:
+def _with_purpose(text: str, date: Candidate, finds: Intervals[DateFind]) -> Candidate:
     """Say what a date is for, if the model can tell."""
     matches = finds.overlapping(date.start, date.end)
     if not matches:
         return date
     find = matches[0]
+    if find.role == "signature" and not near_signature(text, date.start, date.end, date.value):
+        return date  # a blank, or the "last modified" at the top of a page
     return replace(
         date, kind=f"date.{find.role}", rule_id="model-date", raw_score=min(1.0, find.score)
     )
