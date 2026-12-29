@@ -20,6 +20,7 @@ from itertools import pairwise
 from lexnext.scanning import Scanner
 
 from .definitions import Occurrences
+from .doubts import Doubts, is_head_line
 from .labels import number, readings
 from .mentions import ATTACHMENTS, split_label
 from .model import Clause, Definition, Finding, FindingKind, Import, Range, Reference, Severity, Use
@@ -482,11 +483,12 @@ def find_faults(
 ) -> list[Finding]:
     """Run every check and return the findings in document order."""
     report = _Report()
-    _definitions(report, text, outline, definitions, uses, references)
-    _undefined(report, text, outline, words, definitions, uses, references, imports)
+    doubts = Doubts(text, words)
+    _definitions(report, text, outline, definitions, uses, references, doubts)
+    _undefined(report, text, outline, doubts, words, definitions, uses, references, imports)
     _outside_scope(report, text, outline, definitions, uses)
-    _references(report, text, outline, references, definitions)
-    _attachments(report, outline, references)
+    _references(report, text, outline, references, definitions, doubts)
+    _attachments(report, outline, references, doubts)
     _numbers(report, outline)
     report.items.sort(key=lambda f: (f.start, f.end, f.kind))
     support = _Support(text, outline, definitions)
@@ -842,6 +844,7 @@ def _definitions(
     definitions: Sequence[Definition],
     uses: Sequence[Use],
     references: Sequence[Reference],
+    doubts: Doubts,
 ) -> None:
     used: Counter[str] = Counter()
     by_id = {d.id: d for d in definitions}
@@ -873,8 +876,12 @@ def _definitions(
             ):
                 continue
             for earlier in real[max(0, i - 40) : i]:
-                if "bracket-unquoted" in {d.rule, earlier.rule} and d.term.isupper():
-                    continue  # an abbreviation spelled out again
+                if "bracket-unquoted" in {d.rule, earlier.rule}:
+                    continue  # an abbreviation spelled out again, or a name at a signature
+                if d.kind == "includes" or not re.search(r"[A-Za-z]", d.term):
+                    continue  # it adds to the first one, or is something to fill in
+                if doubts.in_other_papers(earlier.start, d.start):
+                    continue  # two agreements in one file, each with terms of its own
                 if _clash(text, outline, earlier, d):
                     same = squashed(earlier.body) == squashed(d.body)
                     # "If A is sued, A is the "Lead Party". If B is sued, B is."
@@ -903,7 +910,8 @@ def _definitions(
             or any(used[definitions[int(x[1:]) - 1].term] for x in d.aliases)
             or _SELF_NAMES.search(d.term)
             or not d.term[:1].isupper()
-            or d.rule == "borrowed"
+            or d.rule in {"borrowed", "bracket-unquoted"}  # only an abbreviation, or a code
+            or doubts.is_used(d)
         ):
             continue
         if d.kind == "inline" and _NAME_BEFORE.search(text[d.body[0] : d.start]) and d.start < 6000:
@@ -1202,6 +1210,7 @@ def _undefined(
     report: _Report,
     text: str,
     outline: Outline,
+    doubts: Doubts,
     words: Sequence[Token],
     definitions: Sequence[Definition],
     uses: Sequence[Use],
@@ -1274,14 +1283,16 @@ def _undefined(
     lower_forms = {tuple(w.lower() for w in key(d.term)): d for d in definitions}
     plain = Counter(t.word for t in words)
     for phrase, places in seen.items():
-        if len(places) < 2:
-            continue
+        near = lower_forms.get(tuple(w.lower() for w in phrase))
+        if len(places) < (2 if near or doubts.sounds_defined(phrase) else 3):
+            continue  # too few to be more than a name or a heading
         if len(phrase) == 1 and plain[phrase[0].lower()] + plain[phrase[0].lower() + "s"] > 3 * len(
             places
         ):
             continue  # the same word is mostly written without a capital
         name = text[slice(*places[0])]
-        near = lower_forms.get(tuple(w.lower() for w in phrase))
+        if _squash(name) in titled or doubts.is_named(phrase) or doubts.is_a_name(phrase, places):
+            continue
         extra = f' A similar term, "{near.term}", is.' if near else ""
         report.add(
             "undefined_term",
@@ -1346,6 +1357,7 @@ def _references(
     outline: Outline,
     references: Sequence[Reference],
     definitions: Sequence[Definition],
+    doubts: Doubts,
 ) -> None:
     numbered = [c for c in outline.clauses if c.number and not c.marks]
     defined = {d.start for d in definitions}
@@ -1380,6 +1392,12 @@ def _references(
                 continue  # too little numbering was read to say that one is missing
             if (not head and not any(c.marks for c in outline.clauses)) or r.keyword == "recital":
                 continue
+            if is_head_line(text, (r.start, r.end)) or doubts.of_another(r.start, r.end):
+                continue
+            if doubts.is_headed(r.keyword, r.label if head else r.label.strip("()")):
+                continue
+            if not head and any(doubts.has_item(m) for m in split_label(r.label)[1]):
+                continue
             beyond = bool(head) and _beyond(outline, number(head) or ())
             report.add(
                 "broken_reference",
@@ -1395,6 +1413,10 @@ def _references(
             if number(r.label) == base.number:
                 continue  # the number is there, but a PDF tore it off its text
             kids = [c for c in outline.children.get(base.id, []) if c.marks or c.number]
+            if doubts.of_another(r.start, r.end) or doubts.is_headed(r.keyword, r.label):
+                continue
+            if _torn_off(text, outline, base, kids, r.label, doubts):
+                continue
             listed = ", ".join(c.label for c in kids[:8])
             report.add(
                 "broken_reference",
@@ -1417,6 +1439,31 @@ def _references(
             _title(report, text, outline, r)
         elif not amending and r.status == "resolved" and len(r.targets) == 1:
             _termination(report, text, outline, r)
+
+
+def _torn_off(
+    text: str, outline: Outline, base: Clause, kids: Sequence[Clause], label: str, doubts: Doubts
+) -> bool:
+    """Whether the part is there after all, but was not read as part of its clause."""
+    head, marks = split_label(label)
+    if not marks:
+        cut = re.search(r"\.([A-Za-z])$", head)
+        marks = (cut[1],) if cut else ()
+    missing = [m for i, m in enumerate(marks) if base.marks[: i + 1] != tuple(marks[: i + 1])]
+    if any(doubts.has_item(m, base.start, base.end) for m in missing[:1]):
+        return True
+    if kids:
+        return False
+    after = next(
+        (c.start for c in outline.clauses if c.start > base.start and c.number and not c.marks),
+        len(text),
+    )
+    if any(doubts.has_item(m, base.start, max(after, base.end)) for m in missing[:1]):
+        return True
+    return len(text[base.start : base.end].split()) < _WORDS_OF_A_HEADING
+
+
+_WORDS_OF_A_HEADING = 12
 
 
 _TERMINATES = re.compile(
@@ -1602,7 +1649,9 @@ def _title(report: _Report, text: str, outline: Outline, r: Reference) -> None:
     )
 
 
-def _attachments(report: _Report, outline: Outline, references: Sequence[Reference]) -> None:
+def _attachments(
+    report: _Report, outline: Outline, references: Sequence[Reference], doubts: Doubts
+) -> None:
     missing: dict[str, list[Reference]] = defaultdict(list)
     self_names: dict[str, set[str]] = defaultdict(set)
     cited: set[str] = set()
@@ -1627,13 +1676,20 @@ def _attachments(report: _Report, outline: Outline, references: Sequence[Referen
             # A stand-alone schedule can repeatedly call itself "this Schedule 5.1"
             # without printing a title. Leave the targets open, as for a single file.
             continue
+        ours = [r for r in group if not doubts.of_another(r.start, r.end)]
+        if not ours or (
+            all(r.status == "missing" for r in ours)
+            and doubts.is_headed(first.keyword, label, attached=True)
+        ):
+            continue
+        first = ours[0]
         report.add(
             "missing_attachment",
             "warning",
             (first.start, first.end),
             f"{label} is referred to but is not included in this document."
             + (" It appears in a list of attachments." if first.status == "listed" else ""),
-            [(r.start, r.end) for r in group[1:]],
+            [(r.start, r.end) for r in ours[1:]],
             label,
         )
     for c in outline.clauses:

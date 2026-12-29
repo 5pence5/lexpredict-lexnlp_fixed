@@ -25,6 +25,8 @@ from lexnext import (
     TextView,
 )
 from lexnext.models import read_manifest
+from lexnext.structure.contents import contents
+from lexnext.structure.furniture import without_furniture
 
 from .audit import find_audit
 from .challenge import find_no_challenge
@@ -170,23 +172,27 @@ class KeyFactsExtractor:
             name = " ".join(view.text[start:end].split())
             yield Candidate(kind=TITLE, start=start, end=end, value=TextValue(name), rule_id=rule)
         sentences = context.layer("sentences")
-        if shown := specimens(view.text):
-            sentences = tuple(
-                s for s in sentences if not any(f.start <= s.start < f.end for f in shown)
-            )
+        text = without_furniture(view.text)
+        out = [*specimens(text), *(Span(*lines) for lines in contents(text))]
+        sentences = tuple(
+            s
+            for s in sentences
+            if not any(f.start <= s.start < f.end for f in out)
+            and not text[s.start : s.end].isspace()
+        )
         if LAW in wanted:
-            yield from _laws(view.text, sentences)
+            yield from _laws(text, sentences)
         lengths, windows = _lengths(context) if not wanted.isdisjoint(_TIMED) else ([], [])
-        yield from _rules(view.text, sentences, lengths, wanted)
+        yield from _rules(text, sentences, lengths, wanted)
         if not wanted.isdisjoint((EXCLUSIVITY, NON_COMPETE, AUDIT)):
-            yield from _dealings(view.text, sentences, lengths, wanted)
+            yield from _dealings(text, sentences, lengths, wanted)
         if not wanted.isdisjoint(_PROMISES):
-            yield from _promises(view.text, sentences, lengths, wanted)
+            yield from _promises(text, sentences, lengths, wanted)
         if not wanted.isdisjoint(_OWNERS):
-            yield from _owners(view.text, sentences, wanted)
+            yield from _owners(text, sentences, wanted)
         if not wanted.isdisjoint((END, RENEWAL, NOTICE)):
-            times = _times(view.text, context, lengths, windows)
-            yield from _term(view.text, sentences, times, wanted, self._pointer())
+            times = _times(text, context, lengths, windows)
+            yield from _term(text, sentences, times, wanted, self._pointer())
 
     def _pointer(self) -> Pointer | None:
         return None
@@ -557,6 +563,8 @@ def _times(text: str, context: Context, lengths: list[Lasting], windows: list[La
     made = starts = both = None
     for e in sorted(context.results("date"), key=lambda e: e.start):
         if isinstance(e.value, DateValue) and (at := context.to_view(e.span)):
+            if text[at.start : at.end].isspace():
+                continue  # the day on which a page was printed
             others = tuple(v for v in e.alternatives if isinstance(v, DateValue))
             day = Dated(at.start, at.end, e.value, others)
             if not dates or (dates[-1].start, dates[-1].end) != (day.start, day.end):

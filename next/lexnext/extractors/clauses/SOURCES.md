@@ -37,4 +37,4 @@ The network is not in the package or in this repository. `MODEL_CARD.md` describ
 
 ## Tables
 
-The clause types in `taxonomy.py` and the heading patterns in `captions.py` were written by hand from counts of headings in the filings above.
+The clause types in `taxonomy.py` and the heading patterns in `captions.py` were written by hand from counts of headings in the filings above. The words in `needs.py` were written by hand on 2026-12-29 and checked against the KL3M clauses above: at least 98 of 100 clauses of a type hold one of its words.

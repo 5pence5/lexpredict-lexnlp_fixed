@@ -17,6 +17,7 @@ from lexnext import (
     Span,
     TextView,
 )
+from lexnext.structure.furniture import without_furniture
 
 from .captions import form_lines, types_of
 from .model import ClauseModel, Reading, Scored
@@ -201,7 +202,7 @@ def _from_blocks(document: Document, text: str) -> Iterator[Clause]:
 
 def clauses_of(document: Document) -> Iterator[Clause]:
     """Yield the clauses of a document, from its structure or else from its text."""
-    text = plain(document.text)
+    text = without_furniture(plain(document.text))
     found = _from_blocks(document, text) if document.blocks_of("clause") else split_clauses(text)
     for clause in found:
         for span in _span(text, clause.start, clause.end):
@@ -238,8 +239,9 @@ class ClauseExtractor:
     def extract(self, view: TextView, context: Context) -> Iterable[Candidate]:
         """Return one candidate for each type of each clause."""
         clauses = list(clauses_of(context.document))
-        for clause, found in zip(clauses, self._read(view.text, clauses), strict=True):
-            yield from self._label(view, clause, found)
+        text = without_furniture(view.text)
+        for clause, found in zip(clauses, self._read(text, clauses), strict=True):
+            yield from self._label(text, clause, found)
 
     def _read(self, text: str, clauses: list[Clause]) -> Iterator[Scores]:
         """Score each clause and its sentences."""
@@ -257,14 +259,14 @@ class ClauseExtractor:
                 if len(part.words) >= SHORTEST_IN_SENTENCE:
                     yield sentence, Scored(reading.model.weigh(part), part)
 
-    def _label(self, view: TextView, clause: Clause, found: Scores) -> Iterator[Candidate]:
+    def _label(self, text: str, clause: Clause, found: Scores) -> Iterator[Candidate]:
         model, scored = self._model.get(), found.whole
         short = len(scored.part.words) < _SHORTEST
-        lines = form_lines(view.text, clause.start, clause.end)
+        lines = form_lines(text, clause.start, clause.end)
         if short and clause.label is None and not lines and not types_of(clause.caption or ""):
             return  # a page number, a stray word or a line of a form
         scores = dict(zip(model.types, scored.scores, strict=True))
-        result = self._sift(view.text, clause, scored, judge(scores, clause.caption, self.limits))
+        result = self._sift(text, clause, scored, judge(scores, clause.caption, self.limits))
 
         def value(kind: str) -> ClauseValue:
             title = TYPES[kind][0] if kind in TYPES else "Unknown"
@@ -302,9 +304,7 @@ class ClauseExtractor:
                 rule_id="text+heading" if kind in result.from_heading else "text",
                 evidence=tuple(Span(start, end) for start, end in reasons),
             )
-        inside = (
-            {} if short else self._inside(found, {kind for kind, _ in result.chosen}, view.text)
-        )
+        inside = {} if short else self._inside(found, {kind for kind, _ in result.chosen}, text)
         for kind, (score, sentence) in inside.items():
             yield Candidate(
                 kind=f"clause.{kind}",
