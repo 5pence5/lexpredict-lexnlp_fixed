@@ -824,7 +824,13 @@ class _Builder:
         box = self._container()
         depth = self.stack.index(box)
         article = next((x for x in reversed(self.stack[depth:]) if x.kind == "article"), None)
-        runs = [x for x in self.stack[depth:] if x.style == "decimal"]
+        # "11e." is a part of 11, so 12 follows 11 and not 11e.
+        runs = [
+            x
+            for x in self.stack[depth:]
+            if x.style == "decimal"
+            and not (x.mark.kind == "inserted" and x.mark.text[-1].islower())
+        ]
         # An article resets the stack, but its sections may carry on the count.
         carried = self._last_decimal(box) if article is not None and not runs else None
 

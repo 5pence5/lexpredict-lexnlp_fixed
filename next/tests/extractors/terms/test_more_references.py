@@ -155,3 +155,17 @@ def test_clause_4b_is_no_item_further_down() -> None:
 
 def test_at_this_point() -> None:
     assert cited("1. Data. If the data are not in use at this point, we delete them.\n") == []
+
+
+def test_clause_12_follows_11_and_not_11e() -> None:
+    text = "10. Leave\n\nYou may take ten days of leave each year.\n\n11. Pensions\n\n"
+    text += "".join(f"11{x}. You may join the pension plan in year {x}.\n\n" for x in "abcde")
+    text += (
+        "12. Maternity, paternity, adoption, shared parental and parental bereavement leave, and "
+        "leave for carers\n\nThe rules are on our site.\n\n13. Place of work\n\nYou work here.\n"
+    )
+    clauses = analyze(text).clauses
+    by_id = {c.id: c for c in clauses}
+    inside = {c.full: by_id[c.parent].full for c in clauses if c.parent}
+    assert inside == {f"11{x}": "11" for x in "abcde"}
+    assert [c.full for c in clauses if not c.parent] == ["10", "11", "12", "13"]
