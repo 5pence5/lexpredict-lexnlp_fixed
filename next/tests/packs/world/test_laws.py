@@ -29,6 +29,16 @@ CASES = [
     ("en-KE", "Under the Constitution 2010 Article 60 land is held fairly.", "Constitution 2010 Article 60", "ke", "Constitution 2010"),
     ("en-AU", "Leave follows the Public Wharves (Long Service Leave) Regulations.", "Public Wharves (Long Service Leave) Regulations", "au", "Public Wharves (Long Service Leave) Regulations"),
     ("en-US", "Hangars follow the Pine Lake County Code Title 7.", "Pine Lake County Code Title 7", "us", "Pine Lake County Code"),
+    ("en-US", "Work follows the Indian Orchards and Wells Act.", "Indian Orchards and Wells Act", "us", "Indian Orchards and Wells Act"),
+    ("en-CA", "Land is held under the Indian Act, on the reserve.", "Indian Act", "ca", "Indian Act"),
+    ("en", "The laws of the State of Montana apply. Work follows the Indian Orchards Act of 1951.", "Indian Orchards Act of 1951", "us", "Indian Orchards Act"),
+    ("en-NZ", "It cites the American Indian Orchards Act 1950.", "American Indian Orchards Act 1950", "us", "American Indian Orchards Act"),
+    ("en-US", "It is void under the Indian Contract Act, 1872.", "Indian Contract Act, 1872", "in", "Indian Contract Act"),
+    ("en-US", "Its office in India follows the Indian Orchards Act of 1951.", "Indian Orchards Act of 1951", "in", "Indian Orchards Act"),
+    ("en-IN", "It is under the Indian Orchards Act.", "Indian Orchards Act", "in", "Indian Orchards Act"),
+    ("en-US", "Wells follow the New Mexico Orchards Act of 1951.", "New Mexico Orchards Act of 1951", "us", "New Mexico Orchards Act"),
+    ("en-US", "It was paid for by the Department of the Harbors Appropriations Act of 1979.", "Department of the Harbors Appropriations Act of 1979", "us", "Department of the Harbors Appropriations Act"),
+    ("en-US", "Under the Pilots Act, Limited Partners pay a fee.", "Pilots Act", "us", "Pilots Act"),
 ]  # fmt: skip
 
 
@@ -56,6 +66,12 @@ def test_a_law_is_found_and_not_resolved(
         ("en-ZA", "Lot No 17 of 1974 was sold, and Act 2 of the play begins at eight."),
         ("en-AU", "The Harvest Festival 2004 (NSW) paid $300."),
         ("en-US", "The First Amendment to the Lease adds a garage."),
+        (
+            "en-US",
+            'It is made between Pilot Act Ltd HK ("PILOT"), a Nevada Corporation, and Bo Reed.',
+        ),
+        ("en-HK", "It is made by Harbour Act Holdings Limited. The rent of Harbour Act is late."),
+        ("en-US", "Harbor Act, Inc. and Orchard Act L.L.C. sell boats."),
     ],
 )
 def test_what_only_looks_like_a_law(locale: str, text: str) -> None:

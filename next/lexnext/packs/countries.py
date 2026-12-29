@@ -259,7 +259,9 @@ _STATE: Final = (
     r"(?:the\s{1,3})?(?:(?:State|Province|Commonwealth|Territory|Government|Kingdom|(?:[A-Z][a-z]+\s{1,3}){0,3}Republic|"
     r"Laws?|Parliament|Special\s{1,3}Administrative\s{1,3}Region)\s{1,3}of\s{1,3}(?:the\s{1,3})?)?"
 )
-_BEFORE: Final = re.compile(rf"\b(?P<name>{_WORDS})(?:['\u2019]s)?\s{{1,3}}(?:the\s{{1,3}})?$")
+_BEFORE: Final = re.compile(
+    rf"\b(?<!New\s)(?P<name>{_WORDS})(?:['\u2019]s)?\s{{1,3}}(?:the\s{{1,3}})?$"
+)
 _AFTER: Final = re.compile(
     rf"(?:\s{{0,3}}\([^()\n]{{1,60}}\))?,?\s{{1,3}}(?:(?:as\s{{1,3}})?in\s{{1,3}}force\s{{1,3}})?(?:of|in)\s{{1,3}}{_STATE}(?P<name>{_NAMES})\b"
 )

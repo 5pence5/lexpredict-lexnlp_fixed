@@ -382,6 +382,43 @@ def iso_date(words: str) -> str | None:
     return f"{numbers[1]}-{_MONTHS[month[0]]:02}-{int(numbers[0]):02}"
 
 
+_INDIAN = re.compile(
+    r"\b(?:(?P<american>American)\s{1,3})?Indian(?:['\u2019]s)?\s{1,3}(?:the\s{1,3})?$"
+)
+_INDIA = re.compile(r"\bINDIA\b|\bIndia\b")
+_TRIBES = re.compile(r"\bTrib(?:es?|al)\b")
+_OF_INDIA = re.compile(
+    r"(?:Arbitration|Boilers|Companies|Contract|Copyright|Easements|Electricity|Evidence|Factories|Forest|Income[ -]Tax|"
+    r"Partnership|Patents|Penal|Ports|Railways|Registration|Sale\s{1,3}of\s{1,3}Goods|Stamp|Succession|Telegraph|Trade\s{1,3}Marks|Trusts)\b"
+)
+"""How the best known acts go on that begin with "Indian" and are of India."""
+
+
+def _land_before(text: str, start: int, country: str) -> str | None:
+    """Return the country named right before ``start``.
+
+    In the United States and Canada "Indian" is about the first peoples: "the Indian Act".
+    """
+    code = country_before(text, start)
+    if code != "in" or not (indian := _INDIAN.search(text, max(0, start - 50), start)):
+        return code
+    if indian["american"]:
+        return "us"
+    here = country[:2] in ("us", "ca") or (not country and _TRIBES.search(text))
+    if here and not _INDIA.search(text) and not _OF_INDIA.match(text, start):
+        return country
+    return code
+
+
+_FIRM = re.compile(
+    r"\s{1,3}(?:(?:HK|UK|USA|US|Asia|Europe|Holdings?|Group|International|Global|Services|Solutions|Software|Systems|"
+    r"Technolog(?:y|ies)|Capital|Partners|Consulting|\([A-Z][A-Za-z. ]{1,20}\)),?\s{1,3}){0,2}"
+    r"(?:Ltd|LTD|Limited(?!\s{1,3}(?:Liability|Partner))|Inc|INC|LLC|L\.L\.C|LLP|L\.L\.P|PLC|Plc|plc|Corp|GmbH|Pty|Pte|Pvt|Sdn|AB|Oy|BV|B\.V|N\.V|S\.A|S\.r\.l|SpA|S\.p\.A)(?!\w)"
+    r"|\s{0,3},\s{0,3}(?:Ltd|LTD|Inc|INC|LLC|L\.L\.C|LLP|L\.L\.P|PLC|Plc|plc|Corp)(?!\w)"
+)
+"""The end of a company's name: "Harbour Act Ltd"."""
+
+
 def _named(words: str) -> str | None:
     return country_after(f" of {words}", 0)
 
@@ -471,6 +508,7 @@ def _reaches_provision(text: str, start: int) -> bool:
 
 def _titled(text: str, country: str) -> Iterator[Law]:
     done = 0
+    firms: set[str] = set()
     for match in _CLASS.finditer(text):
         if match.start() < done:
             continue
@@ -483,9 +521,11 @@ def _titled(text: str, country: str) -> Iterator[Law]:
             if named and (head := title_after(text, end)) != end:
                 end = head  # "the Swedish Act on Limitations"
         if start is not None:
-            law.jurisdiction = country_before(text, start) or _inside(text[start:end]) or country
+            law.jurisdiction = (
+                _land_before(text, start, country) or _inside(text, start, end, country) or country
+            )
         else:
-            law.jurisdiction = country_before(text, end - len(word)) or country
+            law.jurisdiction = _land_before(text, end - len(word), country) or country
             head = title_after(text, end)
             if head == end:
                 continue
@@ -493,6 +533,11 @@ def _titled(text: str, country: str) -> Iterator[Law]:
         title_end = end
         end = _collect(text, end, law)
         title = " ".join(text[law.start : title_end].split())
+        if _FIRM.match(text, end):
+            firms.add(title)
+            continue
+        if title in firms and not (law.year or law.fields):
+            continue
         words = title_words(title)
         if start is None:
             if not (law.year or law.fields or law.jurisdiction != country):
@@ -534,13 +579,17 @@ _MEANS = re.compile(
 )
 
 
-def _inside(title: str) -> str | None:
+def _inside(text: str, start: int, end: int, country: str) -> str | None:
     """Return the country in the first words of a title: "Canada Health Act"."""
-    words = title.split()
+    words = list(re.finditer(r"\S+", text[start:end]))
     for count in (3, 2, 1):
-        lead = " ".join(words[:count])
-        if count < len(words) and (code := country_before(lead + " ", len(lead) + 1)):
-            return None if words[count].lower() == "language" else code
+        if count >= len(words):
+            continue
+        after = start + words[count].start()
+        if code := country_before(text[start:after], after - start):
+            if code == "in":
+                code = _land_before(text, after, country) or code
+            return None if words[count][0].lower() == "language" else code
     return None
 
 
@@ -571,7 +620,11 @@ def _numbered(text: str, country: str) -> Iterator[Law]:
         if title.startswith("The "):
             start, title = start + 4, title[4:]
         law = Law(
-            start, end, f"{title} No. {number}", country_before(text, start) or country, "number"
+            start,
+            end,
+            f"{title} No. {number}",
+            _land_before(text, start, country) or country,
+            "number",
         )
         law.fields["number"] = number
         if date:
@@ -592,7 +645,9 @@ def _numbered(text: str, country: str) -> Iterator[Law]:
             spelled := _LOWER_TITLE.search(text, max(0, start - 120), start)
         ):
             law.start, law.title = spelled.start(), " ".join(spelled["title"].split())
-            law.jurisdiction = country_before(text, spelled.start("title")) or law.jurisdiction
+            law.jurisdiction = (
+                _land_before(text, spelled.start("title"), country) or law.jurisdiction
+            )
             law.end += text[law.end : law.end + 1] == ")"
         yield law
     if country not in ("us", "gb"):
@@ -662,7 +717,7 @@ def _constitutions(text: str, country: str) -> Iterator[Law]:
         rest = _CONSTITUTION_REST.match(text, m.end())
         land = _named(rest["land"]) if rest and rest["land"] else None
         end = rest.end() if rest and (land or not rest["land"]) else m.end()
-        before = country_before(text, m.start())
+        before = _land_before(text, m.start(), country)
         sectioned = _reaches_provision(text, m.start())
         code = land or before or country
         after = _CONSTITUTION_ARTICLE.match(text, end)

@@ -58,6 +58,7 @@ _KEEPS_THE: Final = frozenset(
         "use",
         "carriage",
         "administration",
+        "department",
     ]
 )
 """Words after which "of the" goes on: "Freedom of the Press Act"."""
