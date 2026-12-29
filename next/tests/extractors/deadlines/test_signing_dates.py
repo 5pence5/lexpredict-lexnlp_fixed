@@ -52,6 +52,8 @@ def test_dates_of_signatures(ending: str, expected: list[str]) -> None:
         "NAME J. Roe   A. Poe   B. Coe\nDATE   05/15/17   05/16/17   05/18/17\n",
         "The first payment is due on 5 May 2030.\n",
         "“Agreed Minutes” means the minutes entitled “Agreed Minutes”, signed in Paris on 5 May 2030;\n",
+        "THE ALDER TRUST DATED 11/04/98\n\nBy: /s/ Jo Roe\n",
+        "Signature ____________\nHall form v1.3: Published 18/11/2025\n",
         "By: ____________\nJo Roe, Trustee U/A/T of Jo Roe, Jr.; dated 2/9/67\n",
         f"{SIGNED}Date: ____________\n",
     ],
@@ -94,32 +96,3 @@ def test_long_runs_take_little_time(filler: str) -> None:
 )  # fmt: skip
 def test_first_pages(opening: str, expected: list[str]) -> None:
     assert signed(opening + BODY) == expected
-
-
-def people(ending: str) -> list[object]:
-    text = f"{BODY}\n\n{ending}"
-    result = lexnext.extract(text, locale="en-GB", kinds={"date.signature"})
-    found = result.of_kind("date.signature")
-    for item in found:
-        for part in item.parts:
-            assert " ".join(text[part.start : part.end].split()) == dict(item.attributes)["signer"]
-    return [dict(item.attributes).get("signer") for item in found]
-
-
-@pytest.mark.parametrize(
-    ("ending", "expected"),
-    [
-        ("Name: Jo Roe\nTitle: Chair\nDate: 5 May 2030\n\nName: Al Poe\nDate: 6 May 2030\n", ["Jo Roe", "Al Poe"]),
-        ("By: /s/ Jo Roe By: /s/ Al Poe Date: 1/26/2020 Date: 1/27/2020", ["Jo Roe", "Al Poe"]),
-        ("/s/ Jo Roe /s/ Al Poe Name: Jo Roe Name: Al Poe Date: 1/26/2020 Date: 1/27/2020", ["Jo Roe", "Al Poe"]),
-        ("Date: 5 May 2030\n/s/ Jo Roe\n\nDate: 6 May 2030\n/s/ Al Poe\n", ["Jo Roe", "Al Poe"]),
-        ("Digitally signed by JO ROE\nDate: 2024.12.16 07:14:31\n", ["JO ROE"]),
-        # Nobody is named where the page leaves a doubt
-        ("Name: Jo Roe\nName: Al Poe\nDate: 5 May 2030\n", [None]),
-        ("/s/ Jo Roe\nName: Al Poe\nDate: 5 May 2030\n", [None]),
-        ("Signature: ____________\nDate: 5 May 2030\n", [None]),
-        ("IN WITNESS WHEREOF, the parties signed this 5th day of May 2030.\nName: Jo Roe\n", [None]),
-    ],
-)  # fmt: skip
-def test_who_signed(ending: str, expected: list[object]) -> None:
-    assert people(ending) == expected

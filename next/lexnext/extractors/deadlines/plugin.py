@@ -27,7 +27,6 @@ from .gaps import ShortText, shorten
 from .lookup import Definitions, dates_starting
 from .quantities import Quantity
 from .scan import Limit, Link, Relation, TimeScan, scan
-from .signers import signers
 from .signing import signing_dates
 from .spans import SpanRelation, find_spans
 from .timeline import duration
@@ -292,7 +291,6 @@ class TimeExtractor:
         if own is not None and own.effective and not effective:
             effective.add(own.mention.start)
         signing = signing_dates(text, found.dates)
-        people = signers(text, found.dates, signing)
         for mention in found.dates:
             both = mention.start == made and mention.start in effective
             notes: dict[str, str | int | bool | None] = {"effective": True} if both else {}
@@ -318,20 +316,10 @@ class TimeExtractor:
                 attributes=notes,
                 key=_date_key(mention.start),
             )
-            person = people.get(mention.start)
-            signer: dict[str, str | int | bool | None] = {}
-            parts: tuple[Part, ...] = ()
-            if person is not None:
-                signer = {"signer": " ".join(text[slice(*person)].split())}
-                parts = (Part("signer", *person),)
-            if kind == "date.signature":
-                dated = replace(dated, attributes=signer, parts=parts)
             yield dated
             if signed and kind != "date.signature":
                 # The day of a signature is often the date of the contract too: return both.
-                yield replace(
-                    dated, kind="date.signature", key=None, attributes=signer, parts=parts
-                )
+                yield replace(dated, kind="date.signature", key=None, attributes={})
         for repeat in found.recurring:
             yield Candidate(
                 kind="recurrence",

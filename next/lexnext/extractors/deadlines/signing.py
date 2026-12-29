@@ -74,7 +74,7 @@ _AS_OF: Final = re.compile(
 _ANOTHER: Final = re.compile(
     r"\b(?:agreement|lease|contract|letter|deed|amendment|note|order|plan|report|invoice|proposal|schedule|filed|exhibit|"
     r"attorney|understanding|born|birth|expir\w+|effective|start|end|due|delivery|issue|revision|version|review|closing|completion|print(?:ed)?|"
-    r"commencement|termination|distribution|cut-?off|determination|renewal|payment|maturity|record|hearing|application|update[d]?|modified|created|received)"
+    r"commencement|termination|distribution|cut-?off|determination|renewal|payment|maturity|record|hearing|application|update[d]?|modified|created|published|received)"
     r"(?:[^\S\n]*,)?\s{1,4}\(?(?:dated?|on|date)[\s:]*(?:the\s+)?$",
     re.IGNORECASE,
 )
@@ -83,7 +83,7 @@ _ANOTHER: Final = re.compile(
 # "Trustees U/A/T of Russell Roe, Jr.; dated 2/9/67": the trust, not the signature
 _TRUST: Final = re.compile(
     r"(?:\bU/A|\bu/t/a\b|\bU/D/T\b|\b(?:under|by)\s+(?:an?\s+|the\s+)?(?:trust|will|declaration|indenture)\b)"
-    r"[^:]{0,120}\bdated\s*$",
+    r"[^:]{0,120}\bdated\s*$|\btrust\s+dated\s*$",
     re.IGNORECASE,
 )
 _PAGE_HEAD: Final = re.compile(r"\s{1,20}(?:Page|PAGE)\b")
@@ -124,7 +124,7 @@ _SALUTATION: Final = re.compile(r"\s*(?:Dear|Sirs?|Madam|To|Gentlemen|Re)\b")
 _REVISION: Final = re.compile(r"(?i:\b(?:rev(?:ision)?|version|form|page|ver)\b)[^\n]{0,20}$")
 _LEFT_BLANK: Final = re.compile(r"_{3,}[^\S\n]*\n\s*$")
 _LEADS_ON: Final = re.compile(
-    r"(?:\b(?:by|on|to|in|into\s+force|until|from|of|after|before|than|and|or|between)|(?i:\bexpires?(?:\s+on)?|(?:updated|revised|printed|modified|received)(?:\s+on)?)):?\s+$"
+    r"(?:\b(?:by|on|to|in|into\s+force|until|from|of|after|before|than|and|or|between)|(?i:\bexpires?(?:\s+on)?|(?:updated|revised|published|printed|modified|received)(?:\s+on)?)):?\s+$"
 )
 # "Note No. 2 ... Buenos Aires, 11 April 2023, I have the honour": letters that make a treaty
 _NOTE: Final = re.compile(r"(?:^|\n)[^\S\n]*(?:Note\s+)?No\.?\s*[1-9I]{1,3}\b")
