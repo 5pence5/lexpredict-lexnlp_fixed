@@ -30,7 +30,9 @@ NAME_ENDS = word_set(
 )
 NAME_KEEPS = word_set("allowed permitted outstanding available payable")
 # May begin a noun phrase although they end one elsewhere: "the outstanding principal amount".
-NAME_OPENERS = word_set("net accrued outstanding available allowed permitted after before")
+NAME_OPENERS = word_set(
+    "net accrued outstanding available allowed permitted after before published"
+)
 PARTICIPLES = word_set(
     "paid payable due received receivable owed owing collected charged billed invoiced accrued "
     "incurred earned allowed permitted"
@@ -78,7 +80,8 @@ PERIOD_FILLERS = word_set(
 UNIT_ADJECTIVES = word_set(
     "arriving departing embarking disembarking travelling traveling registered enrolled eligible "
     "participating attending covered billable chargeable rentable leasable insured insurable dry "
-    "wet gross net adult completed qualifying active new single individual"
+    "wet gross net adult completed qualifying active new single individual delivered started "
+    "commenced sold supplied"
 )
 UNIT_ENDINGS = word_set("sold delivered shipped purchased used supplied produced")
 LATENESS = word_set("delay late lateness default breach overrun delinquency non")
@@ -109,9 +112,11 @@ MONEY_WORDS = word_set(
 # What a share is taken of. Joined by "and" or "or", these make one base: "assets or earnings".
 SHARED_WORDS = MONEY_WORDS | word_set(
     "stock shares share securities interest interests equity ownership power business property "
-    "units participations membership rights obligations notes loans commitments bonus"
+    "balances units participations membership rights obligations notes loans commitments bonus"
 )
-JOINED_ADJECTIVES = word_set("issued authorized authorised voting unpaid direct legal gross net")
+JOINED_ADJECTIVES = word_set(
+    "issued authorized authorised voting unpaid direct legal gross net opening closing"
+)
 # A name made of one of these alone says nothing: "the amount", "a rate".
 # "The Applicable Percentage of the Loan" is a share of the Loan, although no figure is given.
 SHARE_NAMES = word_set("proportion percentage")
@@ -136,7 +141,9 @@ NOT_NOUNS = word_set("equals solely only pay pays provided no not except otherwi
 DANGLING = word_set(
     "of in into under for on with from by preceding following after before during within"
 )
-PAID_TO = word_set("paid payable due owed owing granted issued made provided delivered")
+PAID_TO = word_set(
+    "paid payable due owed owing granted issued made provided delivered sold shipped supplied"
+)
 PAYING = word_set("payment payments receipt refund rate amount sum")
 NOT_VALUES = word_set("date day time term period anniversary point")
 VALUE_WORDS = SHARED_WORDS | word_set(
@@ -177,3 +184,15 @@ LIMIT_FILLERS = word_set("aggregate total overall amount cumulative")
 THRESHOLD_FILLERS = word_set("and including to the first an additional a total of")
 CONDITIONS = word_set("if when where unless provided once")
 ORDINALS = word_set("next second third fourth fifth")
+
+# "$200 per apple tree": the second word of a unit is none of these.
+NOT_UNITS = word_set(
+    "late thereafter only plus extra net gross each every total maximum minimum basis rate shall "
+    "not up due if when unless until subject less more then thereof there here daily monthly "
+    "yearly annually weekly while so too but nor its his her their such all any than therefore "
+    "whichever"
+)
+REFERENCES = word_set(
+    "article articles section sections clause clauses paragraph paragraphs schedule schedules "
+    "annex annexes appendix table rule rules item items"
+)

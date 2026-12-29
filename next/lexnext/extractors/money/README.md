@@ -32,8 +32,9 @@ Spaces between digit groups can belong to one amount, as in `1 234,50 €` or `$
 - `formula`: a tree of exact numbers and named inputs. `term.inputs` lists what must be supplied.
 - `bound`: `at_most` (cap), `at_least` (floor), `more_than`, `less_than`, `approximately`, `range_low` and `range_high` (the ends of "$5 to $10"), `not_a_limit` or `exact`.
 - `is_trigger`, on the found term: the amount sets something off, as in "if 10% or more are returned". It keeps its `bound`, but it is not reported as a cap or a floor.
+  Since version 1.16.0 the same goes for an amount that says who or what a rule is for ("families whose yearly income does not exceed $41,000") and for the bands in the first column of a table ("Up to $80 million | 1.2%").
 - `is_note`, on the found term: the amount stands in a note to the drafter, such as "[Explanatory Note: ...]", in a sample form, or in a worked example ("For example, if the rent is $900 ..."). It is not reported as a cap or a floor either.
-- `purpose`: liability, rent, royalty and so on, or `other`. A small word model decides, except as described under caps below. `purpose_words` on the found term shows what decided it, and `purpose_probability` how sure the model is. Since version 1.14.0 the words beside the amount decide first in a few plain cases, and three purposes come only from them: `penalty` ("a civil penalty of $75,000", while a contract's own penalties stay `damages`), `grant` ("a grant of $5,000,000") and `contribution` ("3% of salary into the pension fund"). The 95% probability given for those three is a guess that has not been measured. Loans, rent, royalties, commission, tax, insurance, audits, deposits and interest are named only when the document has a word for them.
+- `purpose`: liability, rent, royalty and so on, or `other`. A small word model decides, except as described under caps below. `purpose_words` on the found term shows what decided it, and `purpose_probability` how sure the model is. Since version 1.14.0 the words beside the amount decide first in a few plain cases, and three purposes come only from them: `penalty` ("a civil penalty of $75,000", while a contract's own penalties stay `damages`), `grant` ("a grant of $5,000,000") and `contribution` ("3% of salary into the pension fund"). Version 1.16.0 adds two more: `refund` ("shall refund 80% of the Tuition Fee") and `security` ("a bank guarantee for 10% of the Contract Price"). The 95% probability given for those five is a guess that has not been measured. Loans, rent, royalties, commission, tax, insurance, audits, deposits and interest are named only when the document has a word for them.
 - `defined_as`: the name the document gives the amount. `found.evaluate(term)` uses these to fill inputs.
 - `issues`: what to check by hand.
 
@@ -43,6 +44,7 @@ Spaces between digit groups can belong to one amount, as in `1 234,50 €` or `$
 | `point_read_as_thousands` | "€1.500" was read as 1,500 |
 | `minus_sign_before` | A sign or the word "negative" was read. The value already includes the sign |
 | `accounting_parentheses` | The figure in a table is enclosed in parentheses. Its value has been read as negative |
+| `letter_read_as_digit` | A scan has a letter in place of a digit, such as "$3O0". The figure was read as 300 |
 | `scale_from_heading` | "In thousands" or "£m" stands over the table, not beside the figure |
 | `irregular_digit_grouping` | Commas or points in odd places, such as "$80.000.00" |
 | `part_not_read`, `too_deeply_nested` | The formula leaves something out |
@@ -201,8 +203,9 @@ Values are `Decimal`. Unlike things are refused rather than guessed: two currenc
 
 - English only.
 - Calculations that run over several sentences, or are set out in tables, are not joined into one.
+- A percentage is a `measure.term` when it is a share of people, a target, a score, a tolerance or a quantity, and a `payment.term` when the text says that it is paid. Wordings that the rules do not know can still land on the wrong side.
 - Outside a liability cap, formulas with no figure or share in them are not read: "twelve months' base salary", "the average of the high and low prices".
-- The purpose is right about three times in four on US company filings, and only about 56% of the time on more varied contracts (147 of 264 amounts from 57 contracts in six countries, where two AI readers agreed). Check it before relying on it. The probability given with it was measured on the filings, so it is too sure elsewhere.
+- The purpose is right about three times in four on US company filings, and only about 55% of the time on more varied contracts (145 of 264 amounts from 57 contracts in six countries, where two AI readers agreed). Check it before relying on it. The probability given with it was measured on the filings, so it is too sure elsewhere.
 
 ## How well it works
 

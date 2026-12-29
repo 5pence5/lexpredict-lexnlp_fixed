@@ -50,11 +50,12 @@ _NOUGHTS = r"['\u2019]?000s?\b"  # "£'000"
 _SHORT_SCALE = rf"(?:{_NOUGHTS}|(?:thousand|million|billion)s?\b|mm?\b|k\b)"
 SCALE_WORDS = re.compile(
     rf"\bin[ \t]+(?:(?:{UNIT}|US|U\.S\.)[ \t]*)?(?P<scale>thousand|million|billion)s?\b"
-    rf"|(?:{UNIT})[ \t]*(?P<short>{_SHORT_SCALE})",
+    rf"|(?:{UNIT})[ \t]*(?P<short>{_SHORT_SCALE})|(?P<noughts>['\u2019]000)s?[ \t]*(?:{UNIT})",
     re.IGNORECASE,
 )
 HEADING_UNIT = re.compile(
-    rf"\((?:(?:in|all figures in|amounts in)[ \t]+)?(?P<inside>{UNIT})[ \t]*(?:{_SHORT_SCALE})?\)"
+    rf"\((?:(?:in|all figures in|amounts in)[ \t]+)?(?:['\u2019]000s?[ \t]*)?"
+    rf"(?P<inside>{UNIT})[ \t]*(?:{_SHORT_SCALE})?\)"
     rf"|(?P<short>{UNIT})[ \t]*{_SHORT_SCALE}"
     rf"|(?P<open>{UNIT})(?=[\s:)]|$)(?![ \t]*[\d(.])"
     r"|\bin[ \t]+(?:(?:thousands|millions|billions)[ \t]+of[ \t]+)?(?:U\.?S\.?[ \t]+)?"
@@ -164,7 +165,7 @@ def scale_of(caption: str) -> int:
     found = SCALE_WORDS.search(caption)
     if not found:
         return 0
-    word = (found["scale"] or found["short"]).lower().rstrip("s")
+    word = (found["scale"] or found["short"] or found["noughts"]).lower().rstrip("s")
     return _SCALE.get(word) or (6 if word in {"m", "mm"} else 3)
 
 

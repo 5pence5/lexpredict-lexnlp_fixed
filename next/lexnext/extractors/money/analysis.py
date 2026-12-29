@@ -25,6 +25,7 @@ from .expr import (
 from .formulas import Formula, FormulaReader
 from .meaning import Cue, MeaningReader
 from .named import LiabilityReader, note_places, statutory_interest
+from .noise import is_printed_matter
 from .phrases import ADVERBS, MONEY_WORDS
 from .purpose import Amount
 from .read import Mention, Reader
@@ -103,6 +104,8 @@ class FoundTerm:
     """Where the text says whose liability a cap limits: "the Supplier's"."""
     scope: tuple[int, int] | None = None
     """What a cap covers, when a list gives a cap for each kind of loss."""
+    is_paid: bool = False
+    """The text says that a percentage is paid, although not what it is for."""
     is_note: bool = False
     """The amount stands in a note to the drafter or an example, not in the terms themselves."""
 
@@ -209,6 +212,12 @@ _TIME_AND_PEOPLE = word_set(
 )
 
 
+def _base_words(expr: Expr) -> list[str]:
+    """Return the words of what a percentage is taken of."""
+    base = expr.items[1] if isinstance(expr, Mul) and len(expr.items) == 2 else None
+    return normal_name(base.text or base.name).split() if isinstance(base, Var) else []
+
+
 def _of_time(expr: Expr) -> bool:
     """Tell "25% of the fixed term" from a share of money."""
     base = expr.items[1] if isinstance(expr, Mul) and len(expr.items) == 2 else None
@@ -223,7 +232,7 @@ def _of_time(expr: Expr) -> bool:
 
 
 _BY_WORDS = 0.8  # a guess: payments given only in words are too few to measure this well
-_BY_WORDING = frozenset({"penalty", "grant", "contribution"})
+_BY_WORDING = frozenset({"penalty", "grant", "contribution", "refund", "security"})
 _BY_RULE = 0.95  # how sure a purpose is when the wording of a liability cap decides it
 
 
@@ -244,6 +253,7 @@ def _analyse(reader: Reader, purposes: PurposeReader | None) -> MoneyAnalysis:
     for m in mentions:
         if m.first not in used:
             terms.append(_term(reader, meaning, _plain(reader, grammar, m), (m,)))
+    terms = [t for t in terms if not is_printed_matter(text, t.start, t.end)]
     if purposes:
         _ask(text, purposes, terms)
     _add_caps(reader, LiabilityReader(reader, mentions, grammar, formulas), terms)
@@ -362,8 +372,31 @@ def _term(
     is_rate = form in {"percent", "bps"} and any(v.hint == "rate" for v in variables(formula.expr))
     if purpose.label == "price" and is_rate:
         purpose = replace(purpose, label="interest")  # "4% a month or the highest lawful rate"
-    if form == "percent" and purpose.label not in _UNPAID and _of_time(formula.expr):
-        purpose = Cue("other", probability=_BY_RULE)  # "if 25% of the term has passed"
+    is_measure = False
+    if form == "percent":
+        is_measure = _of_time(formula.expr) or meaning.around.is_measure(
+            first, last, _base_words(formula.expr)
+        )
+        kept = {"performance", "financial_test", "other"}
+        if "class" in _base_words(formula.expr):
+            kept.add("ownership")  # "more than five percent of the class"
+        if is_measure and purpose.label not in kept:
+            purpose = Cue("other", probability=_BY_RULE)  # "if 25% of the term has passed"
+    is_band = bound.label != "exact" and meaning.around.is_band(first, last)
+    is_trigger = is_band or meaning.is_trigger(first) or meaning.around.qualifies(first, last)
+    priced = {"value", "price", "fee", "fees"} & set(_base_words(formula.expr)[-1:])
+    is_paid = (
+        form == "percent"
+        and not is_measure
+        and purpose.label != "ownership"
+        and (bool(priced) or meaning.around.is_paid(first, formula.last))
+    )
+    if is_paid and purpose.label == "performance":
+        purpose = Cue("other", probability=_BY_RULE)
+    if is_band:
+        purpose = Cue("other", probability=_BY_RULE)  # the row says what is due, not its label
+    elif is_trigger and bound.label != "exact":
+        purpose = meaning.purpose_of_condition(first, purpose)
     name = _defined_after(reader, formula.last) or _defined_before(reader, formula.first)
     tokens = reader.tokens
 
@@ -380,8 +413,9 @@ def _term(
         place(bound.first, bound.last),
         place(purpose.first, purpose.last),
         place(*name) if name else None,
-        meaning.is_trigger(first),
+        is_trigger,
         purpose.probability,
+        is_paid=is_paid,
     )
 
 

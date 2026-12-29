@@ -87,6 +87,22 @@ class _Row:
 
 def table_cells(text: str) -> Iterator[Cell]:
     """Yield the figures that a table shows to be money, in order."""
+    for cell in _table_cells(text):
+        if cell.value is None or not _over_years(text, cell):
+            yield cell
+
+
+def _over_years(text: str, cell: Cell) -> bool:
+    """Tell whether a figure is a year in a heading row such as "2031 | 2032 | Total"."""
+    if not _YEAR.match(text[cell.start : cell.end]):
+        return False
+    begin = text.rfind("\n", max(0, cell.start - LONGEST_LINE), cell.start) + 1
+    end = text.find("\n", cell.end)
+    figures = re.findall(r"\d[\d.,]*", text[begin : end if end >= 0 else len(text)])
+    return len(figures) > 1 and all(_YEAR.match(f) for f in figures)
+
+
+def _table_cells(text: str) -> Iterator[Cell]:
     only = _only_currency(text)
     tables = list(column_tables(text, only)) if "|" in text or "\t" in text else []
     if len(tables) == 1 and tables[0][:2] == (0, len(text)):
