@@ -7,7 +7,7 @@ import re
 from dataclasses import dataclass
 from typing import Final
 
-from .events import choice_end
+from .events import OR_IF, choice_end
 
 _AFTER_CHARS: Final = 700
 _BRACKET_CHARS: Final = 200
@@ -84,6 +84,22 @@ _STOPS: Final = frozenset(
 )
 _MODALS: Final = frozenset(
     ["shall", "will", "may", "must", "agrees", "agree", "should", "would", "can", "cannot"]
+)
+_STARTS_SUBJECT: Final = frozenset(["the", "each", "either", "both", "such", "this"])
+_NEW_SUBJECT: Final = re.compile(
+    r"\w+\s+(?:(?!(?:the|each|either|both|such|this|an?|that|which|who|shall|will|must|may)\b)"
+    r"[\w'’&-]+\s+){1,4}?(?:shall|will|must|may)\b(?!\s+(?:not\s+)?have\b)",
+    re.IGNORECASE,
+)
+# After these a noun is still part of the same event: "by the Bank", "the day the Bank".
+_LEADS_TO_NOUN: Final = frozenset(
+    [
+        *("of", "to", "by", "from", "in", "on", "at", "for", "with", "under", "between", "into"),
+        *("against", "over", "upon", "after", "before", "until", "within", "during", "through"),
+        *("and", "or", "that", "which", "whom", "when", "where", "whether", "if", "as", "than"),
+        *("date", "day", "time", "moment", "because", "about", "regarding", "concerning"),
+        *("both", "either", "neither", "nor", "all", "unless", "while", "period", "amount"),
+    ]
 )
 _CLAUSE_MARKERS: Final = frozenset(
     [
@@ -407,6 +423,12 @@ class _Reader:
             return False
         text, last = self.text, self.words[-1]
         previous = last.lower()
+        if (
+            word in _STARTS_SUBJECT
+            and previous not in _LEADS_TO_NOUN
+            and _NEW_SUBJECT.match(text, position)
+        ):
+            return True  # "receiving the notice | the Bank shall reply"
         if word in _STOPS and not self._harmless(word, previous, after):
             return True
         if text[position:after] in ("May", "MAY") and (
@@ -498,6 +520,8 @@ def event_end(text: str, start: int, *, subject: bool = False) -> int:
     stop = min(len(text), start + _AFTER_CHARS)
     choice = _CHOICE.match(text, start) is not None
     end = _Reader(text, start, stop, subject, choice, start, []).read()
+    if end > start and (other := OR_IF.match(text, end, stop)):
+        end = _Reader(text, other.end(), stop, subject, False, other.end(), []).read()
     return choice_end(text, start, end, stop)
 
 

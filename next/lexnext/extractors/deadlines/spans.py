@@ -7,9 +7,10 @@ from collections.abc import Iterable
 from dataclasses import dataclass
 from typing import Final, Literal
 
+from .quantities import QUANTITY
 from .trigger import event_at
 
-type SpanRelation = Literal["during", "until", "from", "after", "upon"]
+type SpanRelation = Literal["during", "until", "from", "after", "upon", "during_and_after"]
 
 
 @dataclass(frozen=True, slots=True)
@@ -43,6 +44,7 @@ _ON_THIS: Final = (
 _SPAN: Final = re.compile(
     r"(?<![\w-])(?:"
     rf"(?P<whole>throughout)\s+(?={_LASTING}|(?:the\s+)?(?:[\w-]+\s+)?(?:year|month|week|day|process)\b)"
+    r"|(?P<both>during)\s+(?:and|or)\s+(?:after|following)\s+"
     r"|(?P<during>during)\s+(?!which\b|that\s+time\b|such\s+time\b)"
     rf"|(?P<lasting>for)\s+(?={_LASTING})"
     r"|(?P<until>until|till)\s+(?!now\b|then\b|recently\b)(?:such\s+(?:time|date)\s+(?:as|that)\s+)?"
@@ -55,6 +57,7 @@ _SPAN: Final = re.compile(
 )
 _RELATION: Final[dict[str, SpanRelation]] = {
     "during": "during",
+    "both": "during_and_after",
     "whole": "during",
     "lasting": "during",
     "until": "until",
@@ -90,6 +93,11 @@ _MORE_OF_IT: Final = re.compile(
 )
 
 
+_PLUS: Final = re.compile(
+    r"\s*,?\s+plus\s+(?:(?:an?\s+)?(?:further|additional|period\s+of)\s+)?", re.IGNORECASE
+)
+
+
 def find_spans(text: str, taken: Iterable[tuple[int, int]]) -> list[EventSpan]:
     """Return times tied to an event alone. ``taken`` holds the deadlines already found."""
     found: list[EventSpan] = []
@@ -118,6 +126,10 @@ def find_spans(text: str, taken: Iterable[tuple[int, int]]) -> list[EventSpan]:
             continue
         if cursor < len(blocked) and blocked[cursor][0] < event[1]:
             continue  # "during the 30 days after X" is a deadline or a lookback
+        # "until the end of the grant plus 2 years"
+        more = _PLUS.match(text, event[1]) if name != "during" else None
+        if more and (extra := QUANTITY.match(text, more.end())):
+            event = (event[0], extra.end())
         relation: SpanRelation = _RELATION[name]
         found.append(EventSpan(begin, event[1], relation, event))
         reach = max(reach, event[1])

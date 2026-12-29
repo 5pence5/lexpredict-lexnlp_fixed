@@ -20,7 +20,7 @@ text[trigger.start : trigger.end]  # "receipt of notice"
 |---|---|
 | `deadline` | "within 10 days after receipt", "on 30 days' notice", "no later than the Closing", "promptly after a breach" |
 | `period.lookback` | "fees paid in the 12 months before the claim": it measures something and is not a deadline |
-| `period.event` | "during the Term", "until the Closing", "upon completion of the works": a time tied to an event with no amount. It is no deadline and `timeline` leaves it out. The value is an `EventPeriod` with `relation` `during`, `until`, `from`, `after` or `upon` |
+| `period.event` | "during the Term", "until the Closing", "upon completion of the works": a time tied to an event with no amount. It is no deadline and `timeline` leaves it out. The value is an `EventPeriod` with `relation` `during`, `until`, `from`, `after`, `upon` or `during_and_after` |
 | `duration` | "thirty (30) days", "six to nine months", "1 year and 6 months" |
 | `recurrence` | "each calendar quarter", "the first day of each month", "twice a year". In "the annual funding agreement" the word only describes something and the attribute `role` is `name` |
 | `date`, `date.effective` | "5th day of March, 2020", "15-Mar-2021", and "14^(th) day of October, 2014", as raised letters come out of a web page. The start of the contract is `date.effective` when it is not the day the contract is made: "shall come into force on 1 May 2020", "the term shall commence on ..." |
@@ -31,7 +31,9 @@ text[trigger.start : trigger.end]  # "receipt of notice"
 
 A deadline has a link of kind `anchored_to` to the date in the contract that it starts from, when there is exactly one: in its own words, or through a defined term such as "Effective Date".
 
-Dates in the page footers of filings ("ACME INC, 10-K, 3/30/2020") are left out on purpose: they are not part of the contract.
+Dates in the page footers of filings ("ACME INC, 10-K, 3/30/2020") are left out on purpose: they are not part of the contract. Lines that a printer or a web page added ("Printed from www.example.org on 4 Feb 2031 Page 12", "Page last updated 3 March 2030", "Page 3 of 9") are skipped too. A deadline that goes on over such a line keeps its event, but its position in the text spans the line.
+
+Times in drafting notes, in sample forms under the heading "Example" and in quotations of what somebody wrote in the past are no deadlines. A date in a sample form has the attribute `example`. A date in another calendar has no value, and the attribute `calendar` names it. "4% per annum" is a rate, "annual leave" a kind of leave and "hourly paid staff" a kind of staff, so none of them is a `recurrence`. The labels count them, which costs 1.4 to 1.5 points on repeated times (92.5 in the tuning half, 95.5 in the test half) with version 1.18.0; all other figures stay the same. Where words and figures differ ("sixty (6) days"), both the duration and the deadline have the attribute `words_say`.
 
 A blank in a template still gives a deadline, without an `offset`: "within [XX days] of becoming aware", "for [insert number] years from the date of this Agreement". "At 60, 90 and 120 days after X" gives three deadlines.
 

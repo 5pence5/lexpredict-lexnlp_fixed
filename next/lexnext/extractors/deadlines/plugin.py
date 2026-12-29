@@ -21,6 +21,7 @@ from lexnext import (
 )
 from lexnext import Link as ResultLink
 
+from .asides import Aside, aside_at, find_asides
 from .contract import ContractTime, DefinedDate, names_this_date, read_contract_time
 from .events import EventType, Role, event_type, is_payment_time, role_of
 from .gaps import ShortText, shorten
@@ -106,7 +107,8 @@ class EventPeriod:
     """A time tied to an event and to no amount of time: "until the Closing"."""
 
     relation: SpanRelation
-    """``during`` a period, ``until`` or ``from`` an event, ``after`` or ``upon`` it."""
+    """``during`` a period, ``until`` or ``from`` an event, ``after`` or ``upon`` it.
+    ``during_and_after`` runs on when the period is over."""
     event: EventType
     """What kind of event or period it is."""
 
@@ -181,7 +183,7 @@ class TimeExtractor:
 
     spec = ExtractorSpec(
         id="deadlines.time",
-        version="1.16.0",
+        version="1.18.0",
         kinds=frozenset(
             {
                 "date",
@@ -213,7 +215,8 @@ class TimeExtractor:
         limits = not context.wanted.isdisjoint(_LIMITS)
         found = scan(text, day_first=_day_first(context.locale), cues=limits)
         contract = read_contract_time(text, found.dates, found.periods)
-        yield from self._facts(text, contract, found)
+        asides = find_asides(text)
+        yield from self._facts(text, contract, found, asides)
         defined = Definitions(contract.defined_dates)
         for item in found.periods:
             if contract.in_roll(item.quantity.start):
@@ -251,7 +254,7 @@ class TimeExtractor:
                 rule_id="quantity",
                 attributes=attributes,
             )
-            if limits and item.link is not None:
+            if limits and item.link is not None and not aside_at(asides, quantity.start):
                 complete = quantity.unresolved_from is None
                 yield deadline(
                     text,
@@ -264,9 +267,13 @@ class TimeExtractor:
         if not limits:
             return
         for cue in found.cues:
+            if aside_at(asides, cue.start):
+                continue  # what a drafting note, a sample or an old letter says binds nobody
             anchors = _anchors(text, cue.link, contract, found, defined)
             yield deadline(text, (cue.start, cue.end), cue.link, (None, None), anchors)
         for span in find_spans(text, _reaches(found)):
+            if aside_at(asides, span.start):
+                continue
             yield Candidate(
                 kind="period.event",
                 start=span.start,
@@ -279,7 +286,9 @@ class TimeExtractor:
                 attributes=_payment(text, span.start, span.end) if span.relation == "upon" else {},
             )
 
-    def _facts(self, text: str, contract: ContractTime, found: TimeScan) -> Iterator[Candidate]:
+    def _facts(
+        self, text: str, contract: ContractTime, found: TimeScan, asides: list[Aside]
+    ) -> Iterator[Candidate]:
         effective = {
             d.date_start for d in contract.defined_dates if d.term.lower() == "effective date"
         }
@@ -296,6 +305,10 @@ class TimeExtractor:
             notes: dict[str, str | int | bool | None] = {"effective": True} if both else {}
             if own is not None and own.signed and mention.start == made:
                 notes["signed"] = True  # the last date beside a signature
+            if mention.calendar:
+                notes["calendar"] = mention.calendar
+            if (aside := aside_at(asides, mention.start)) and aside.why == "example":
+                notes["example"] = True  # a sample value in a form
             signed = mention.start in signing
             kind = (
                 "date.agreement"
@@ -504,6 +517,8 @@ def deadline(
         attributes["upper_open"] = True
     if quantity and quantity.clear:
         attributes["clear_days"] = True
+    if quantity and quantity.conflict is not None:
+        attributes["words_say"] = str(quantity.conflict)
     return Candidate(
         kind="period.lookback" if role == "lookback" else "deadline",
         start=outer[0],

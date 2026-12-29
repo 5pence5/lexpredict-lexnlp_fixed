@@ -220,11 +220,42 @@ def _runs(text: str, stop: int) -> Iterator[tuple[int, int]]:
     yield from _close(text, run, caps=caps)
 
 
+def _own_lines(text: str, run: list[re.Match[str]]) -> list[re.Match[str]]:
+    """Leave out the number of the paper above its title, and the word that opens the text below.
+
+    "LOAN NUMBER 41 LM", "LOAN AGREEMENT" and "AGREEMENT, dated May 3" are three lines.
+    """
+    lines: list[list[re.Match[str]]] = []
+    for token in run:
+        if not lines or "\n" in text[lines[-1][-1].end() : token.start()]:
+            lines.append([])
+        lines[-1].append(token)
+    words = [[token[0].strip(_EDGE).lower() for token in line] for line in lines]
+    if (
+        len(lines) > 1
+        and len(words[-1]) == 1
+        and words[-1][0] in _STRONG
+        and words[-2][-1] in _STRONG
+        and len(words[-2]) > 1
+    ):
+        del lines[-1], words[-1]
+    if (
+        len(lines) > 1
+        and not _BEFORE_NUMBER.isdisjoint(words[0][1:2])
+        and _STRONG.isdisjoint(words[0])
+        and _BEFORE_NUMBER.isdisjoint(words[0][:1])
+        and words[1][0] not in _LINKS
+    ):
+        del lines[0]
+    return [token for line in lines for token in line]
+
+
 def _line_start(text: str, at: int) -> bool:
     return _LABEL.fullmatch(text, text.rfind("\n", 0, at) + 1, at) is not None
 
 
 def _close(text: str, run: list[re.Match[str]], *, caps: bool) -> Iterator[tuple[int, int]]:
+    run = _own_lines(text, run)
     words = [token[0].strip(_EDGE).lower() for token in run]
     ends = [i for i, word in enumerate(words) if word in _STRONG]
     if not ends and words and words[-1] in _WEAK:

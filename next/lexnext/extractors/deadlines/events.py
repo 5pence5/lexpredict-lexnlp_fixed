@@ -50,6 +50,12 @@ def choice_name(words: str) -> tuple[str, str]:
     return words[: match.start()].rstrip(" ,("), order
 
 
+# "receipt of the answer, or, if there was no answer, the date of the meeting"
+OR_IF: Final = re.compile(
+    r"\s*,?\s+or\s*,?\s+(?:if|where|when)\s+[^,;.\n]{1,80},\s+(?:(?:of|from|after)\s+)?"
+    r"(?=(?:the\s+)?(?:date|day|receipt|delivery|end|expiry|expiration)\b)",
+    re.IGNORECASE,
+)
 _REFERENCE: Final = re.compile(
     r"(?:thereafter|hereafter|afterwards?|thereof|thereto|there\s+after|(?:such|that|said)\s+\w+)$",
     re.IGNORECASE,
@@ -59,8 +65,26 @@ _PERIOD_END: Final = re.compile(
     r"(?:(?:calendar|fiscal|contract)\s+)?(?:day|week|month|quarter|year|period)\b",
     re.IGNORECASE,
 )
+_BEFORE_NOUN: Final = r"(?:(?!under\b|for\b|in\b|by\b|and\b|or\b)[\w'\u2019-]+\s+){0,4}?"
+_DEAL: Final = (
+    r"sales?|purchases?|transactions?|mergers?|acquisitions?|transfers?|deal|offering|ipo|"
+    r"agreement|deed|amalgamation|arrangement|conveyance|assignment|subscription|financing|"
+    r"disposals?|takeover|contribution|separation|spin-off|reorgani[sz]ation|combination"
+)
+_WORK: Final = (
+    r"works?|repairs?|projects?|services?|tasks?|programmes?|programs?|plans?|activit(?:y|ies)|"
+    r"construction|duties|functions|operations?|measures?|assignments?|campaigns?|judge?ments?|"
+    r"instructions?|trades?|budgets?"
+)
 # The word that comes first in the text decides: "receipt of notice of breach" is a receipt.
 _WORDS: Final[tuple[tuple[EventType, str], ...]] = (
+    # "completion of the works" is no closing, and "execution of the repairs" no signature
+    (
+        "other",
+        rf"(?:practical|substantial|mechanical|physical|sectional|satisfactory)\s+completion|"
+        rf"complet(?:ion|ing)\s+of\s+(?!{_BEFORE_NOUN}(?:{_DEAL})\b)|"
+        rf"execut(?:ion|ing)\s+of\s+(?={_BEFORE_NOUN}(?:{_WORK})\b)",
+    ),
     ("receipt", r"receipt|receiv\w+"),
     (
         "effective_date",
@@ -90,8 +114,10 @@ _MONTH_DATE: Final = re.compile(
 
 def event_type(text: str) -> EventType:
     """Return what kind of event the words describe."""
-    if _CHOICE.match(text) or (
-        _OPTIONS.search(text) and (_FINAL_ORDER.search(text) or _LAST.match(text))
+    if (
+        _CHOICE.match(text)
+        or OR_IF.search(text)
+        or (_OPTIONS.search(text) and (_FINAL_ORDER.search(text) or _LAST.match(text)))
     ):
         return "choice"
     if _MONTH_DATE.match(text):

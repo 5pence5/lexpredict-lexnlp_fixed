@@ -79,9 +79,7 @@ _THIRD = (
     r"(?!Great\s|America\b|England|Scotland|Northern\s{1,3}Ireland)[A-Z][a-z]{2,20}"
     rf"|Victoria|{_spaced('|'.join(_PLACES.values()))}|{_spaced(_COUNTRIES)})"
 )
-_SIGNS_OF_THIRD = Scanner(
-    rf"(?=[ABCDEFGHIJKLMNOPQRSTUVYZ])\b(?:{_NAMED}|(?P<own>{_spaced(_COUNTRIES)}))\b"
-)
+_SIGNS_OF_THIRD = Scanner(rf"(?=[A-Z])\b(?:{_NAMED}|(?P<own>{_spaced(_COUNTRIES)}))\b")
 _ACT_ABROAD = re.compile(
     r"\bAct\s{1,3}(?:\(?No\.?\s?)?[0-9]{1,3}\s{1,3}of\s{1,3}(?:19|20)[0-9]{2}\b"
 )

@@ -183,6 +183,7 @@ _FOLLOWING: Final = re.compile(
     r"\b(?:the|for|over)\s+(?:immediately\s+)?(?:following|next|ensuing|succeeding)\s*$",
     re.IGNORECASE,
 )
+_WITHIN_NEXT: Final = re.compile(r"\bwithin\s+(?:the\s+)?[\w\s]{0,30}$", re.IGNORECASE)
 _AFTER_ONLY: Final = re.compile(
     r"(?:^|[\s,;(])after\s+(?:a\s+(?:further\s+)?period\s+of\s+|the\s+expiration\s+of\s+|)$",
     re.IGNORECASE,
@@ -334,8 +335,25 @@ def _or_more(text: str, end: int) -> Limit | None:
 _NOTED: Final = re.compile(r"[^\[\]\n]{0,90}\]")
 
 
+# "paid rent within 5 days of each due date during the past year" tells what happened.
+_PAST_HABIT: Final = re.compile(
+    r"[^.;\n]{0,80}\b(?:during|in|over|throughout)\s+the\s+(?:past|last|previous|preceding)\s+"
+    r"(?:[\w()-]+\s+){0,3}(?:years?|months?|quarters?|weeks?)\b",
+    re.IGNORECASE,
+)
+
+
+def _is_past_habit(text: str, quantity: Quantity) -> bool:
+    if not _PAST_HABIT.match(text, quantity.end):
+        return False
+    begin = max(_sentence_start(text, quantity.start), quantity.start - 300)
+    return _MUST.search(text, begin, quantity.start) is None
+
+
 def link_period(text: str, quantity: Quantity) -> Link | None:
     """Return what the period is measured from, or ``None`` when it stands alone."""
+    if _is_past_habit(text, quantity):
+        return None
     limit, cue = _limit_before(text, quantity.start)
     if quantity.low is not None and limit is None:
         limit = "range"
@@ -417,6 +435,8 @@ def _link_after(
             return Link("after", "max", event, "within-of") if event else None
         if limit != "max" or _UP_TO.search(head) or _NOT_A_CLOCK.search(head):
             return None
+        if _EXPERIENCE.match(text, connect.end("of")) and not _WITHIN.search(head):
+            return None  # "less than 12 months of service"
         event = event_at(text, connect.end("of"))
         return Link("after", "max", event, "within-of") if event else None
     begin = connect.end("after")
@@ -434,6 +454,13 @@ def _link_after(
     return Link("after", limit or usual, event, "after-event", inclusive)
 
 
+_EXPERIENCE: Final = re.compile(
+    r"(?:(?:continuous|unbroken|completed|qualifying|relevant|active|full-time|paid|unpaid|prior|"
+    r"total|work|working|professional|practical|actual|cumulative)\s+){0,3}"
+    r"(?:service|employment|experience|work|residence|age|membership|study|training|seniority|"
+    r"leave|absence|occupation|use|operation|practice)\b",
+    re.IGNORECASE,
+)
 # "within the first 6 months of your employment"
 _WITHIN_FIRST: Final = re.compile(
     r"\bwithin\s+(?:the|your|his|her|its|their)\s+(?:first\s+)?$", re.IGNORECASE
@@ -461,6 +488,14 @@ def _link_by_context(text: str, quantity: Quantity, limit: Limit | None, head: s
     if _PRECEDING.search(head):
         return Link("before", "exact", None, "preceding")
     if _FOLLOWING.search(head):
+        if _WITHIN_NEXT.search(head):
+            return Link("after", "max", None, "following")
+        # "The plan sets out the actions for the next 5 years" tells nobody to do anything.
+        begin = max(_sentence_start(text, quantity.start), quantity.start - 300)
+        if not _MUST.search(text, begin, quantity.start) and not _MUST.search(
+            _LAST_WORDS.split(text[quantity.end : quantity.end + 160])[0]
+        ):
+            return None
         return Link("after", "exact", None, "following")
     if _AFTER_ONLY.search(head):
         return Link("after", "min", _lead_in(text, quantity), "after-period")
@@ -476,6 +511,9 @@ def _link_by_context(text: str, quantity: Quantity, limit: Limit | None, head: s
         event = _lead_in(text, quantity)
         return Link("after", limit or "max", event, "lead-in" if event else "time-to-act")
     return None
+
+
+_LAST_WORDS: Final = re.compile(r"[.;]\s|\n\s*\n")
 
 
 def _rate_follows(text: str, position: int) -> bool:
@@ -503,6 +541,8 @@ _AFTERWARDS: Final = re.compile(
     r"\s*,\s*(?!(?:[^,.;]{0,80}\s)?(?:shall|will|must|agrees?|to)\b)[^,.;]{3,80}?\s(?:has|have|had|is|are|was|were|owns?|owned|holds?|held)\b",
     re.IGNORECASE,
 )
+_BY_NUMBER: Final = re.compile(r"\d{1,3}(?:,\d{3})+(?![\d/])|\d{1,3}\s*(?:[.;]\s|\n|\Z)")
+_SUM_BEFORE: Final = re.compile(r"\b(?:divided|multiplied)\s+$", re.IGNORECASE)
 _BY_AGENT: Final = re.compile(
     r"(?:the\s+)?(?:first|last|later|earlier|\d+)\s+(?:party|parties|person|class|named|paragraph|sentence|clause|and\s+second)|\d+(?:\.\d+)?\s*(?:%|percent)|first-class|\d+/\d+(?!/)|\d+\s+(?!a\.?m|p\.?m|noon|(?:jan|feb|mar|apr|may|june?|july?|aug|sept?|oct|nov|dec)[a-z.]*\b)[a-z]|(?:the\s+)?(?:date|time)\s+of\s+manufacture|\d[\d,]*\s*(?:dollars|shares)",
     re.IGNORECASE,
@@ -641,8 +681,12 @@ def find_cues(text: str, quantities: list[Quantity]) -> list[CueItem]:
                 or not _MUST.search(text, max(_sentence_start(text, begin), begin - 160), begin)
             ):
                 continue  # "costs incurred before January 1, 2020"
-            if match["by"] and _BY_AGENT.match(text, match.end()):
-                continue
+            if match["by"] and (
+                _BY_AGENT.match(text, match.end())
+                or _BY_NUMBER.match(text, match.end())
+                or _SUM_BEFORE.search(text, max(0, begin - 20), begin)
+            ):
+                continue  # "divided by 1,950"
         while text[end - 1].isspace():
             end -= 1
         event = event_at(text, match.end())
