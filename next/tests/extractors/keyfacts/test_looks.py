@@ -128,3 +128,18 @@ def test_titles(top: str, title: str) -> None:
 def test_a_clause_heading_is_no_title() -> None:
     text = "SECTION 2.04 SUSPENSION OF THE AGREEMENT\nAlder may stop the works.\n"
     assert not list(extract(text, locale="en", kinds={"contract.title"}))
+
+
+@pytest.mark.parametrize(
+    ("top", "title"),
+    [
+        ("1. The Agreement 1.1 This Agency Agreement (hereafter referred to as 'this Agreement') sets out how Alder and Birch work together.", "Agency Agreement"),
+        ("IN RESPECT OF THE NORTHERN FERRY CONTRACT ENTERED INTO DATED 3 MAY 2020\n\nREMEDIAL AGREEMENT PURSUANT TO PARAGRAPH 5 OF CHAPTER 9.4\n\nBETWEEN\n(1) ALDER\n(2) BIRCH", "REMEDIAL AGREEMENT"),
+        ("Memorandum of Agreement Among the Harbour Services\nAdministration, the Department of Boats and the City of Alder\n\nThe pier is old.", "Memorandum of Agreement"),
+        ("Agreement Between Alder and Birch Regarding a Fishing Fund\nThe Parties wish to fish.", "Agreement Between Alder and Birch Regarding a Fishing Fund"),
+        ("NORTHERN SAFETY CONSORTIUM TITLE COOPERATIVE RESEARCH AND DEVELOPMENT AGREEMENT\n\nArticle 1. Introduction", "COOPERATIVE RESEARCH AND DEVELOPMENT AGREEMENT"),
+    ],
+)  # fmt: skip
+def test_a_title_is_whole_and_about_this_paper(top: str, title: str) -> None:
+    found = extract(f"{top}\n", locale="en", kinds={"contract.title"})
+    assert [x.text for x in found] == [title]

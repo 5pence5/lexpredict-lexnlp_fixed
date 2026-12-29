@@ -190,6 +190,15 @@ _VERBS: Final = re.compile(
 )
 
 
+_RUNS_ON: Final = re.compile(
+    r"[ \t]*\n[ \t]*(?!(?:The|This|Whereas|Between|Dated|Preamble|Recitals|Article|Section)\b"
+    r"|[A-Z]{2,}\b)[^\W\d_]"
+)
+_SIDES: Final = re.compile(r"\s+(?:among|between)\b", re.IGNORECASE)
+# "IN RESPECT OF THE RAIL CONTRACT" is about another paper
+_ABOUT: Final = frozenset(["respect", "relation", "accordance", "connection", "pursuant"])
+
+
 def _blank(match: re.Match[str]) -> str:
     return re.sub(r"[^\n]", " ", match[0])
 
@@ -201,8 +210,15 @@ def find_title(text: str) -> tuple[int, int, str] | None:
         top = _CLAUSE.sub(_blank, top)
     line = _WHOLE_LINE.search(top, 0, _FIRST_LINES)
     if line and _VERBS.search(line["name"]) is None and _strong_before(top, line.start()) is None:
-        return (*line.span("name"), "heading")
-    opening = _OPENING.search(top)
+        first, last = line.span("name")
+        if not line["name"].isupper() and _RUNS_ON.match(top, line.end()):
+            # "Memorandum of Agreement Among the Harbour", with more names on the next line
+            sides = _SIDES.search(line["name"])
+            last = first + sides.start() if sides else first
+        if last > first:
+            return first, last, "heading"
+    # "1.1 This Agency Agreement (the "Agreement")" names the paper from inside a clause
+    opening = _OPENING.search(text[:_TOP])
     said = _squash(opening["name"]) if opening else ""
     if " " not in said:
         said = ""  # "This Agreement" names nothing
@@ -349,6 +365,11 @@ def _close(text: str, run: list[re.Match[str]], *, caps: bool) -> Iterator[tuple
     first = 0
     while words[first] in _LINKS or not words[first]:
         first += 1
+    # "NATIONAL CENTRE CONSORTIUM TITLE RESEARCH AND DEVELOPMENT AGREEMENT", from a form
+    if "title" in words[first : last - 1] and words.index("title") + 2 < last:
+        first = words.index("title") + 1
+    if words[first] in _ABOUT:
+        return
     start = run[first].start()
     while text[start] in _EDGE:
         start += 1
