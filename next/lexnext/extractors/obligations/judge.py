@@ -87,6 +87,24 @@ class JudgeReader(TextReader):
                 return False
         return False
 
+    def _by_choice(self, t: Trigger, b: int) -> bool:
+        """Return whether taking on a liability is the act that is banned.
+
+        "Shall not assume any liability" spares somebody. With "voluntarily", "without
+        consent", "on behalf of" or another banned act after it, it stops them from doing so.
+        """
+        if self._low(t.verb) in ("bear", "have") or self._low(t.verb + 1) == "no":
+            return False
+        for k in range(t.a, min(b, t.verb + 30)):
+            word, after = self._low(k), self._low(k + 1)
+            if (
+                word in ("voluntarily", "without", "behalf")
+                or (word in ("except", "save") and after in ("at", "with"))
+                or (k > t.verb and word in (",", "or") and after in lx.ACTION_VERBS)
+            ):
+                return True
+        return False
+
     def _product(self, s: Subject) -> bool:
         """Keep the standard in a denied or reported warranty out of the duty list."""
         if s.negative or s.relative or (s.promisor and self._neg(s.promisor[0])):
@@ -154,7 +172,7 @@ class JudgeReader(TextReader):
             return None
         spared = (
             (verb == "incur" and near & {"liability", "liabilities"})
-            or (verb in _TAKE_ON and self._blame(t.verb + 1, b))
+            or (verb in _TAKE_ON and self._blame(t.verb + 1, b) and not self._by_choice(t, b))
             or verb in ("penalized", "penalised")
             or (verb == "held" and near & {"liable", "responsible"})
             or (t.rule == "be-under-duty" and s.negative)

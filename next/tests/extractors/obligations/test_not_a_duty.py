@@ -51,6 +51,22 @@ def test_a_ban_that_mentions_responsibility_later_stays_a_ban():
     assert rules(text) == [("prohibition", "The Bank", "assume")]
 
 
+@pytest.mark.parametrize(
+    "act",
+    [
+        "voluntarily assume any liability",
+        "assume any liability without the consent of the Owner",
+        "assume any liability on behalf of the Owner",
+        "assume any liability, make any payment or sign any lease",
+        ", except at its own cost, assume any liability",
+    ],
+)
+def test_taking_on_a_liability_by_choice_can_be_banned(act):
+    [first, *rest] = rules(f"The Agent shall not {act}.".replace(" ,", ","))
+    assert first == ("prohibition", "The Agent", "assume")
+    assert {kind for kind, _, _ in rest} <= {"prohibition"}
+
+
 def test_the_verb_before_a_list_is_the_verb():
     text = (
         "The Borrower may at any time request:\n(a) a change of the loan currency; or\n"
