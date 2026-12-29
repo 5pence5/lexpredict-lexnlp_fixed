@@ -237,6 +237,13 @@ def test_the_last_signature_date_is_also_the_date_of_the_contract() -> None:
     assert [i.kind for i in result] == ["date.agreement", "date.signature"]
 
 
+def test_a_date_away_from_any_signature_is_no_signature() -> None:
+    text = "Staff handbook\nLast modified: 5 May 2030\nThey agree to share the hall.\n"
+    at = text.index("5 May")
+    result = run(text, Facts(dates=(DateFind(at, at + 10, "signature", 0.9),)))
+    assert not result.of_kind("date.signature")
+
+
 def test_the_last_signature_still_anchors_a_deadline_as_the_agreement_date() -> None:
     text = (
         "They agree to deliver within 7 days of the date of this Agreement.\n\n"
