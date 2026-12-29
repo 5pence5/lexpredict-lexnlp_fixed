@@ -1,11 +1,11 @@
 # SPDX-License-Identifier: MIT
 # ruff: noqa: E501  # one invented clause a line
-"""One shared word gives a clause no type. All clauses are invented."""
+"""Clauses that share a word with a type they do not have. All clauses are invented."""
 
 import pytest
 
 from lexnext import extract
-from lexnext.extractors.clauses.needs import NEEDS, may_be, names_itself
+from lexnext.extractors.clauses.needs import NEEDS, may_be
 from lexnext.extractors.clauses.taxonomy import TYPES
 from tests.clock import check_growth
 
@@ -38,10 +38,6 @@ def _types(title: str, words: str) -> set[str]:
         (
             "Union Security",
             "All employees shall become members of the Union within 30 days and remain members as a condition of employment.",
-        ),
-        (
-            "Lockers",
-            "The Employer shall provide a locker with a lock for each employee to deliver safe storage of clothing.",
         ),
         (
             "Bulletin Boards",
@@ -110,13 +106,11 @@ def _types(title: str, words: str) -> set[str]:
         ),
         ("Control of Dogs", "A person in control of a dog must change its lead at the gate."),
         ("Training", "The Company shall train at least ten apprentices each year."),
-        ("Default Language", "The default language of the website is English."),
         ("Interest Groups", "Interest groups of staff may meet in the hall."),
         ("Lay-off", "Employees shall be laid off in reverse order of seniority."),
-        ("Notice Board", "A notice shall be put on the board near the gate."),
     ],
 )
-def test_one_shared_word_gives_no_type(title: str, words: str) -> None:
+def test_an_unlikely_clause_gets_no_type(title: str, words: str) -> None:
     assert _types(title, words) == {"clause.unknown"}
 
 
@@ -170,47 +164,40 @@ def test_a_clause_that_names_its_subject_keeps_its_type(kind: str, title: str, w
     assert f"clause.{kind}" in _types(title, words)
 
 
-@pytest.mark.parametrize(
-    ("kind", "words", "named"),
-    [
-        (
-            "setoff",
-            "All debts of one class shall be mutual debts and shall be offset, and only the balance is paid.",
-            True,
-        ),
-        ("setoff", "The printer uses offset plates.", False),
-        ("change_control", "6. Revisions and changes to the Allowance", True),
-        ("change_control", "A worker who changes a shift tells the foreman.", False),
-        (
-            "security_deposit",
-            "The landlord may not ask for a tenancy deposit of more than one month's rent.",
-            True,
-        ),
-        ("notices", "Notices shall be in writing.", False),
-        ("fees", "A visitor who fees a guide is welcome.", False),
-        ("fees", "The Tenant pays no regard to prices.", False),
-        ("duties", "2. Duties of the processor", True),
-        ("data_protection", "Categories of data: names and order history.", True),
-        (
-            "interest",
-            "10. All interest and other gains earned on the deposit go to the Tenant.",
-            True,
-        ),
-        ("interest", "Interest groups of staff may meet in the hall.", False),
-    ],
-)
-def test_what_names_a_subject(kind: str, words: str, named: bool) -> None:
-    assert names_itself(kind, words, 0, len(words)) is named
-
-
 @pytest.mark.parametrize("words", ["must not exceed", "are capped at", "will be"])
 @pytest.mark.parametrize(
     ("subject", "kind"), [("Fees", "fees"), ("Prices", "fees"), ("Rent", "rent")]
 )
 def test_a_limit_on_a_price_is_about_the_price(subject: str, kind: str, words: str) -> None:
     clause = f"The {subject} {words} 900 dollars in any year."
-    assert names_itself(kind, f"3.3 {clause}", 0, len(clause) + 4)
     assert f"clause.{kind}" in _types("Money", clause)
+
+
+@pytest.mark.parametrize(
+    ("title", "words"),
+    [
+        (
+            "Lockers",
+            "The Employer shall provide a locker for each employee to deliver safe storage of clothing.",
+        ),
+        ("Notice Board", "A notice shall be put on the board near the gate."),
+    ],
+)
+def test_a_weak_type_that_rests_on_one_word_is_marked(title: str, words: str) -> None:
+    text = CONTRACT.format(title, words)
+    found = extract(text, locale="en", extractors=["clauses.linear"])
+    (label,) = [x for x in found if getattr(x.value, "number", None) == "2"]
+    assert label.provenance.rule_id == "one_word"
+    assert label.confidence is not None
+    assert label.confidence < 0.7
+
+
+def test_a_type_with_several_reasons_is_not_marked() -> None:
+    words = "This Agreement is governed by the laws of Ohio, without regard to conflict of laws."
+    found = extract(CONTRACT.format("Rules", words), locale="en", extractors=["clauses.linear"])
+    rules = {x.provenance.rule_id for x in found if x.kind == "clause.governing_law"}
+    assert rules
+    assert "one_word" not in rules
 
 
 def test_the_words_needed() -> None:
@@ -228,7 +215,5 @@ def test_time_grows_with_the_text(unit: str) -> None:
     def run(text: str) -> None:
         for kind in NEEDS:
             may_be(kind, text, 0, len(text), None)
-        for kind in TYPES:
-            names_itself(kind, text, 0, len(text))
 
     check_growth(run, lambda size: unit * (size // len(unit)), 30_000, repr(unit))

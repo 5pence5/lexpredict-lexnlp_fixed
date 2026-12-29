@@ -25,6 +25,17 @@ def _kinds(sentence: str) -> set[str]:
 @pytest.mark.parametrize(
     "sentence",
     [
+        "The Company shall have an annual audit performed by its accountants.",
+        "The internal audit staff shall have access to any records that they need.",
+        "Bidders may inspect the site at their own expense before they submit bids.",
+        "The Buyer shall allow time to inspect the property and prepare bids.",
+        "The regulations state that officials may have access to records in connection with an audit.",
+        '"Member Rights" means the right to vote and the right to inspect the Company\'s books and records.',
+        "The examinations shall be made by a physician and their records shall be available for inspection.",
+        "A grower may request a review of the decision at the offices of the Director.",
+        "If the assignee does not allow the Buyer access to the records, the Buyer need not pay.",
+        "The Agency shall appoint a contact for security and audit related issues.",
+        "The City may erect, install, inspect, repair and replace water pipes on the property.",
         "The Bank Guarantee shall be valid until the 28th day after the date of completion.",
         "Employees hired on a temporary basis shall have a term not exceeding six months.",
         "The recall rights of a laid-off employee shall expire after 24 months.",

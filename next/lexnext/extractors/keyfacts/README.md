@@ -126,6 +126,7 @@ Found means that a result lies in a passage that people marked. Whether the valu
 - The gap between the two columns is the usual one for rules: expect the test figures on new contracts, and look at the sentence.
 
 - Version 1.11.0 gives fewer facts that a passing word set off, such as an audit right from "employees may inspect their time sheets", and does not read footers, website menus, contents lists or specimen forms. On CUAD's 227 development contracts no contract with a marked right lost it, and one or two false finds went for audits, insurance, warranties and new owners. The test half was not scored again. CUAD holds few contracts of the kinds that this is about, such as collective agreements, loans and mining.
+- Version 1.12.0 gives fewer false audit rights: a company's own audit, a look at a site before a bid, a definition, or what a law says. On 703 public contracts 216 are given instead of 240, and nearly all of those that went were wrong. On CUAD's 227 development contracts the same contracts have one, and three passages fewer are given, two of which people had marked. The rule is still weak: on 30 contracts that nobody had read, AI readers found 18 of 32 audit rights of version 1.11.0 wrong, and 1.12.0 was not scored there.
 
 The wording was learned from CUAD: see [SOURCES.md](SOURCES.md).
 - Version 1.7.0 prefers any other end to one told in a recital ("WHEREAS, the term is to expire on 30 June"), which is often that of an earlier agreement.
