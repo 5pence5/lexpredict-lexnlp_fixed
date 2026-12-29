@@ -216,7 +216,7 @@ class ClauseExtractor:
 
     spec = ExtractorSpec(
         id="clauses.linear",
-        version="1.5.0",
+        version="1.5.1",
         kinds=frozenset({f"clause.{kind}" for kind in (*TYPES, UNKNOWN)}),
         locales=frozenset({"en"}),
         nested=True,

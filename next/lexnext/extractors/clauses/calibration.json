@@ -2,7 +2,7 @@
  "shared": {
   "schema": "calibration/1",
   "extractor_id": "clauses.linear",
-  "extractor_version": "1.5.0",
+  "extractor_version": "1.5.1",
   "locale": "en",
   "fitted_on": {
    "dataset": "1,273 clauses from the CUAD development half and 542 from 67 UK public contracts, labelled by AI readers and scored by models that had not seen the contract",
@@ -194,6 +194,9 @@
   },
   "line": {
    "constant": 0.7
+  },
+  "one_word": {
+   "constant": 0.34
   }
  },
  "unknown": {
