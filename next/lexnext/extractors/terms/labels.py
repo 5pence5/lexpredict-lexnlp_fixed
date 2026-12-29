@@ -89,6 +89,10 @@ def number(text: str) -> tuple[int, ...] | None:
         )  # "7.0" heads clause 7, but "7.00" comes before 7.01
     if text.lower() in NUMBER_WORDS:
         return (NUMBER_WORDS[text.lower()],)
+    if text.lower() in ORDINALS:
+        return (ORDINALS[text.lower()],)  # "Article Third"
+    if m := re.fullmatch(r"(\d{1,2})(?:st|nd|d|rd|th)", text):
+        return (int(m[1]),)  # "Article 3d"
     if text.isupper() and (value := roman(text)) is not None:
         return (value,)
     if (m := re.fullmatch(r"([IVXL]+)((?:\.\d{1,3})+)", text)) and (
