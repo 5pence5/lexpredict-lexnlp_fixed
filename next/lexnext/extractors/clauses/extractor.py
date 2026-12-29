@@ -21,7 +21,7 @@ from lexnext.structure.furniture import without_furniture
 
 from .captions import form_lines, types_of
 from .model import ClauseModel, Reading, Scored
-from .needs import may_be, names_itself
+from .needs import may_be
 from .segment import Clause, find_caption, plain, split_clauses, split_unnumbered
 from .taxonomy import TYPES
 
@@ -81,18 +81,13 @@ class Limits:
     sentence: float = SENTENCE_THRESHOLD
     heading: float = HEADING_BONUS
     """Added when the heading names the type."""
-    lone: tuple[tuple[float, float], ...] = ((0.7, 0.1), (0.5, -0.2))
-    """The least score when one word gives this share of the reasons, highest share first.
-
-    Below it such labels were right less than half the time. A heading that names the
-    type makes up for it.
-    """
-
-    def asks(self, share: float) -> float:
-        """Return the least score for a type whose reasons lean this much on one word."""
-        return next((least for most, least in self.lone if share >= most), self.whole)
+    needs: bool = True
+    """Ask for the words that some types cannot do without."""
+    lone: float = 0.5
+    """From this share of the reasons on, a type rests on one word."""
 
 
+_WEAK: Final = -0.1  # below this score, less than half of the types that rest on one word are right
 LIMITS: Final = Limits()
 """Those of the word model in the package."""
 
@@ -221,7 +216,7 @@ class ClauseExtractor:
 
     spec = ExtractorSpec(
         id="clauses.linear",
-        version="1.4.0",
+        version="1.5.0",
         kinds=frozenset({f"clause.{kind}" for kind in (*TYPES, UNKNOWN)}),
         locales=frozenset({"en"}),
         nested=True,
@@ -266,7 +261,7 @@ class ClauseExtractor:
         if short and clause.label is None and not lines and not types_of(clause.caption or ""):
             return  # a page number, a stray word or a line of a form
         scores = dict(zip(model.types, scored.scores, strict=True))
-        result = self._sift(text, clause, scored, judge(scores, clause.caption, self.limits))
+        result = self._sift(text, clause, judge(scores, clause.caption, self.limits))
 
         def value(kind: str) -> ClauseValue:
             title = TYPES[kind][0] if kind in TYPES else "Unknown"
@@ -301,7 +296,7 @@ class ClauseExtractor:
                 value=value(kind),
                 alternatives=nearest,
                 raw_score=score,
-                rule_id="text+heading" if kind in result.from_heading else "text",
+                rule_id=self._rule(scored, kind, score, from_heading=kind in result.from_heading),
                 evidence=tuple(Span(start, end) for start, end in reasons),
             )
         inside = {} if short else self._inside(found, {kind for kind, _ in result.chosen}, text)
@@ -330,29 +325,29 @@ class ClauseExtractor:
                 rule_id="text",
             )
 
-    def _sift(self, text: str, clause: Clause, scored: Scored, result: Judgement) -> Judgement:
-        """Drop the types that rest on one word, or that lack a word they cannot do without."""
-        if not self.limits.lone:
+    def _sift(self, text: str, clause: Clause, result: Judgement) -> Judgement:
+        """Drop the types that lack a word they cannot do without."""
+        if not self.limits.needs:
             return result
-        model = self._model.get()
-        most = max(least for _, least in self.limits.lone)
-        kept: list[tuple[str, float]] = []
-        dropped: list[tuple[str, float]] = []
-        for kind, score in result.chosen:
-            fits = may_be(kind, text, clause.body, clause.end, clause.caption)
-            if (
-                fits
-                and kind not in result.from_heading
-                and score < most
-                and not names_itself(kind, text, clause.start, clause.end)
-            ):
-                share = model.leaning(scored, model.types.index(kind))
-                fits = score >= self.limits.asks(share)
-            (kept if fits else dropped).append((kind, score))
-        if not dropped:
+        fits = {
+            k: may_be(k, text, clause.body, clause.end, clause.caption) for k, _ in result.chosen
+        }
+        if all(fits.values()):
             return result
+        kept = tuple((kind, score) for kind, score in result.chosen if fits[kind])
+        dropped = ((kind, score) for kind, score in result.chosen if not fits[kind])
         others = sorted((*dropped, *result.runners_up), key=lambda item: (-item[1], item[0]))
-        return Judgement(tuple(kept), tuple(others[:3]), result.from_heading)
+        return Judgement(kept, tuple(others[:3]), result.from_heading)
+
+    def _rule(self, scored: Scored, kind: str, score: float, *, from_heading: bool) -> str:
+        """Say how a type was found: a low score that one word made is marked."""
+        if from_heading:
+            return "text+heading"
+        model = self._model.get()
+        weak = self.limits.needs and score < _WEAK
+        if weak and model.leaning(scored, model.types.index(kind)) >= self.limits.lone:
+            return "one_word"
+        return "text"
 
     @staticmethod
     def _from_line(clause: Clause, value: ClauseValue, line: tuple[int, int]) -> Candidate:
@@ -375,7 +370,7 @@ class ClauseExtractor:
                     score >= self.limits.sentence
                     and kind not in known
                     and (
-                        not self.limits.lone
+                        not self.limits.needs
                         or may_be(kind, text, sentence.start, sentence.end, None)
                     )
                     and (kind not in found or score > found[kind][0])

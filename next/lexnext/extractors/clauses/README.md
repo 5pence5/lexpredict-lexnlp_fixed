@@ -15,10 +15,10 @@ for item in lexnext.extract(text, extractors=["clauses.linear"], locale="en", mi
 - A clause can have several types. `evidence` points to the words behind each one.
 - `clause.unknown` means that no type is likely enough. Its `alternatives` are the nearest types.
 - Clauses come from the structure a reader found, or from a simple splitter for plain text. Contents pages are left out, and so are headings with nothing but sub-clauses under them.
-- Since version 1.4.0 a type that rests on one shared word is dropped, because "a change in duties" is no change of control. `needs.py` lists the words that six types cannot do without, and the words with which a clause names its subject and keeps its type. Footers and website menus are not read as part of a clause.
+- `needs.py` lists the words that six types cannot do without, because "a change in duties" is no change of control. Footers and website menus are not read as part of a clause.
 - The model is 1.0 MB, needs no other library, and reads about 0.4 million characters a second on one core.
 
-`provenance.rule_id` says how a type was found: `text` from the words of the clause, `text+heading` when the heading agrees, `sentence` when only one sentence is about it, `heading` when the clause has fewer than five words, `line` when a line of a form gives it, such as "Notice period: 3 months".
+`provenance.rule_id` says how a type was found: `text` from the words of the clause, `text+heading` when the heading agrees, `one_word` when the score is low and at least half of what speaks for the type comes from one word, `sentence` when only one sentence is about it, `heading` when the clause has fewer than five words, `line` when a line of a form gives it, such as "Notice period: 3 months".
 
 ## How well it works
 
@@ -32,7 +32,9 @@ for item in lexnext.extract(text, extractors=["clauses.linear"], locale="en", mi
 
 So this version finds more, and slightly less of it is right. Confidence is off by 3 to 6 points on average (expected calibration error 0.031 against the first reader, 0.059 against the second). Earlier versions were scored on other clauses of the same contracts. None of these contracts was used for training or tuning.
 
-**Version 1.4.0** uses the same model with stricter rules for weak finds. The table above and the confidence figures come from 1.3.0, and the confidence table is used unchanged for 1.4.0. On 800 other clauses that had been scored before, so this is a check and no fresh test, 75.8% of the labels are right instead of 73.2%, and 66.2% of the main types are found instead of 67.3%. With a confidence of 0.7 or more, 87.8% are right instead of 87.4%, and about 55% of the main types are found with both.
+**Weak labels.** Version 1.4.0 dropped a type with a low score that rested on one word. That was a mistake. On 30 contracts that nobody had read, AI readers found that the version lost about 159 right labels and 138 wrong ones. Version 1.5.0 gives these labels again and marks them `one_word` in `provenance.rule_id`. On 3,500 clauses labelled by AI readers, all scored before for earlier versions, 122 labels carry the mark and about 34% of them are right. That is stricter than asking a reader whether a given label fits: on the 30 contracts just over half of the dropped labels did. The stated confidence is about 52%. Leave them out if a wrong label costs you more than a missing one.
+
+**Confidence.** The table was measured on 1.3.0. On 47 fresh contracts, version 1.4.0 stated 77% on average for 802 labels, and two AI readers working apart found 83% and 81% right. With 0.9 or more it stated 97% for 271 labels, and 99% and 97% were right. The readers said yes or no to a given label, which is more lenient than labelling from the text alone. `clause.unknown` was left out, and missed types were not measured. The labels that 1.5.0 gives again were not part of this check.
 
 **UK contracts.** 224 clauses from 47 public contracts that were never used for training or tuning. AI readers labelled them from the text alone. They were scored once, with version 1.2. This version read 400 other clauses from 34 unseen UK contracts: 67.8% of 292 labels are right and 61.1% of the main types are found. With a confidence of 0.7 or more, 87.9% are right and 48.3% are found.
 

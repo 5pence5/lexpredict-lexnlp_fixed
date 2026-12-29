@@ -136,6 +136,41 @@ _SHOWN: Final = re.compile(
     r"awards?|rules|permit|copy\s+of\s+(?:this|the))\b[^.;]{0,120}?\b(?:open|available|accessible)\b",
     re.IGNORECASE,
 )
+# A check of oneself, a look before the contract, what a law or a list says, and a doctor's look
+_NO_RIGHT: Final = re.compile(
+    r"\baudits?\s+(?:will|shall)\s+consist\b"
+    r"|\b(?:perform|conduct|undertake|carry\s+out|satisfy)\s+(?:\w+\s+){0,2}?internal\s+audits?\b"
+    r"(?!\s+of\s+(?:the|an?|each|any)\s+[^.;]{0,40}?['’])"
+    r"|\bcontrols?,?\s+and\s+(?:internal\s+)?audit\s+functions?\b"
+    r"|\bcontact\s+for\s+(?:\w+\s+){0,3}?audit[\s-]+related\b"
+    r"|\bretain\b(?:(?!\b(?:access|audit\s+by|inspect|examin|available))[^.;]){0,250}?\baudit\s+findings\b"
+    r"|\bshall\s+have\s+(?:an?|its|their)\s+(?:\w+\s+){0,3}?audits?\s+(?:performed|made|conducted|carried\s+out|prepared)\b"
+    r"|\b(?:prepar\w+|submit\w*|solicit\w*|mak\w+)\s+(?:\w+\s+){0,2}?(?:bids?|tenders?|quotes?|quotations?|proposals?)\b"
+    r"|\b(?:quoters?|bidders?|tenderers?|offerors?)\s+(?:may|shall|must|should|will|can|is|are)\b"
+    r"|\b(?:regulations?|statutes?|law|act|code)\s+(?:states?|provides?|says?|requires?)\s+that\b"
+    r"|\bby\s+(?:an?|the|his|her|their)\s+(?:\w+\s+)?(?:physician|doctor)\b|\bmedical\s+examinations?\b|\bavailable\s+for\s+inspection\s+by\s+customers\b"
+    r"|\b(?:not|never)\s+be\s+(?:considered|deemed|treated\s+as|regarded\s+as)\s+(?:to\s+be\s+)?an?\s+(?:\w+\s+){0,2}?(?:inspection|audit|examination)\b"
+    r"|\brequest\s+an?\s+(?:\w+\s+)?review\s+of\s+(?:the|a|its|any)\s+(?:decision|award|ruling|finding|determination)\b"
+    r"|\b(?:erect|construct|install|lay)\b[^.;]{0,120}?\binspect\b[^.;]{0,60}?\b(?:repair|replace|remove)\b"
+    r"|\b(?:employment|personnel|application)\s+(?:materials|files?|records?)\s+of\s+(?:any|an|each|the)\s+(?:\w+\s+){0,2}?(?:employee|applicant|candidate|deputy|officer|worker|teacher)\b",
+    re.IGNORECASE,
+)
+# Its own auditors at work, named with no owner. "The Funder's audit staff may inspect" is a right.
+_OWN_AUDITORS: Final = re.compile(
+    r"(?:^\W*(?:\d[\d.]*\s+)?|,\s+)(?:the|an?|its)\s+internal\s+audit(?:ors?|or\(s\))?"
+    r"(?:\s+(?:staff|department|team|functions?|unit))?\s+(?:shall|may|will|must|should|has|have)\b",
+    re.IGNORECASE,
+)
+# A definition, as in "Rights" means the right to inspect the books
+_MEANS: Final = re.compile(
+    r"^[^.;\w]{0,4}(?:\([a-z\d]{1,3}\)\s*)?(?:an?\s+)?[\"“][^\"”]{1,60}[\"”]\s+(?:means?|is|are|shall\s+mean|includes?)\b",
+    re.IGNORECASE,
+)
+_IF_REFUSED: Final = re.compile(
+    r"^\W*(?:\w{1,3}[.)]\s+)?(?:if|where|in\s+case)\b[^,;.]{0,200}?\b(?:does\s+not|fails?\s+to|refuses?\s+to)\s+"
+    r"(?:allow|give|grant|provide|permit)\b",
+    re.IGNORECASE,
+)
 _ONLY_REVIEWS: Final = re.compile(
     r"\breview(?:s|ed|ing)?\b[^.;]{0,120}?\b(?:documentation|documents|sites?|locations?|offices?|facilit(?:y|ies)|properties|property|plants?)$",
     re.IGNORECASE,
@@ -166,7 +201,12 @@ _PER_YEAR: Final = re.compile(
 
 def _elsewhere(text: str, start: int, end: int, grant: tuple[int, int]) -> bool:
     """Tell whether the look is by the public or a buyer, at goods, or at papers sent in."""
-    if _LOOKS_ELSEWHERE.search(text, start, min(end, grant[1] + 120)):
+    near = min(end, grant[1] + 120)
+    if _LOOKS_ELSEWHERE.search(text, start, near) or _NO_RIGHT.search(text, start, near):
+        return True
+    if _OWN_AUDITORS.search(text[start : grant[1]]):
+        return True
+    if _MEANS.match(text[start : start + 100]) or _IF_REFUSED.match(text[start : start + 260]):
         return True
     if _SHOWN.search(text, start, grant[1]) and _TRUE_RECORDS.search(text, start, end) is None:
         return True
