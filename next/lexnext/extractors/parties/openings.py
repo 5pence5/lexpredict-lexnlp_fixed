@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# ruff: noqa: RUF001 - long patterns, and dashes and quotes as contracts print them
+# ruff: noqa: E501, RUF001 - long patterns, and dashes and quotes as contracts print them
 """Reading parties from documents that never say "between": letters, notes, awards and policies.
 
 These name each party where they give it a label ('Acme, Inc. (the "Company")'), in the
@@ -200,10 +200,41 @@ def _addressee(text: str, dear: re.Match[str]) -> tuple[int, int] | None:
 def first_company(text: str) -> list[Draft]:
     """Name the company of a policy or plan, which has no second party."""
     for form in FORM_RE.finditer(text, 0, min(len(text), 1500)):
-        span = _name_before(text, max(0, form.start() - 90), form.end())
+        more = re.compile(r"[ ,]{1,2}").match(text, form.end())
+        second = FORM_RE.match(text, more.end()) if more else None  # "Pty Ltd"
+        if second and not re.fullmatch(r"(?i)(?:ltd|limited|inc|llc)\.?", second[0]):
+            second = None  # "INC., AS AGENT", where "AS" is also a kind of company
+        end = second.end() if second else form.end()
+        span = _whole_line(text, form) or _name_before(text, max(0, form.start() - 90), end)
         if span and has_form(name := clean(text[slice(*span)])):
+            if _ONLY_MENTIONED.search(text[max(0, span[0] - 90) : span[0]]):
+                continue
             return [Draft(name, *span, score=1.0)]
     return []
+
+
+# A firm that the text talks about: "cleared through X", '"Auditor" means X', "paint made by X"
+_ONLY_MENTIONED = re.compile(
+    r"(?i)(?:\b(?:through|made\s+by|sent\s+by(?:\s+\w\))?|goes\s+to|go\s+to|listed\s+on|approved\s+by|insured\s+(?:by|with)|audited\s+by)"
+    r"|[\"“](?:[\w ]*(?:auditor|valuer|surveyor|registrar|rating\s+agency|exchange|bank|counsel|expert|insurer|arbitrator)s?)[\"”]\s*(?:means|shall\s+mean)\s*:?)\s*(?:the\s+|an?\s+)?$"
+)
+_LINE = re.compile(
+    r"(?P<name>[A-Z][A-Z.&'’\-]*(?:[ ](?:\([A-Z]+\)|[A-Z&][A-Z.&'’\-]*)){1,7})[.,]?[ \t]*(?=\n|\Z)"
+)
+
+
+def _whole_line(text: str, form: re.Match[str]) -> tuple[int, int] | None:
+    """Read "TARN SAND AND GRAVEL LIMITED", in capitals on a line of its own."""
+    start = text.rfind("\n", 0, form.start()) + 1
+    match = _LINE.match(text, start)
+    if (
+        match is None
+        or not re.search(r"\sAND\s", match["name"])
+        or match.end("name") < form.end() - 1
+    ):
+        return None
+    left = match["name"].split(" AND ")[0]
+    return None if has_form(left) or GOVERNMENT_RE.match(left) else match.span("name")
 
 
 def _sender(text: str, start: int) -> tuple[int, int] | None:

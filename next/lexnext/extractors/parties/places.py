@@ -39,6 +39,7 @@ def _load() -> dict[str, str]:
 
 
 PLACE_CODES = _load()
+COUNTRIES = frozenset(i.split(" ", 1)[1].lower() for i in re.split(r"[;\n]", _COUNTRIES))
 PLACE = (
     "(?:"
     + "|".join(

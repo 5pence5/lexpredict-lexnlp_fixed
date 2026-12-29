@@ -13,6 +13,7 @@ _WORD = re.compile(r"[^\s,;:()\[\]\"“”]+")
 _JOINERS = frozenset(
     [
         "of",
+        "ofthe",
         "the",
         "for",
         "de",
@@ -134,7 +135,8 @@ PERSON_RE = re.compile(
     r"(?:,?\s+(?:Jr|Sr|II|III|IV|Ph\.?\s?D|M\.?\s?D|Esq|CPA|D\.O)\b\.?(?:,?\s+(?:Ph\.?\s?D|M\.?\s?D)\.?)?)?"
 )
 BLANK_RE = re.compile(
-    r"<<[^<>\n]{1,40}>>(?:\s<<[^<>\n]{1,40}>>)?|«[^«»\n]{1,40}»(?:\s«[^«»\n]{1,40}»)?|\[[\s*●•_.\-–—X]*\]|\[\*+\]|\*{3,}|_{3,}|…{2,}|\[(?:name|insert|company|party|customer|supplier)[^\]]{0,40}\]",
+    r"<<[^<>\n]{1,40}>>(?:\s<<[^<>\n]{1,40}>>)?|«[^«»\n]{1,40}»(?:\s«[^«»\n]{1,40}»)?|\[[\s*●•_.\-–—X]*\]|\[\*+\]|\*{3,}|_{3,}|…{2,}|X{3,}(?![\w-])|\[(?:name|insert|company|party|customer|supplier)[^\]]{0,40}\]"
+    r"|\[(?:[a-z]+\s){1,3}name\]",
     re.I,
 )
 
@@ -146,6 +148,11 @@ _CITY_BANK = re.compile(r",\s[A-Z][A-Za-z.]+(?:\s[A-Z][a-z]+)?,\s+(?=N\.?\s?A\b)
 _NICKNAME = re.compile(r"[\"“][A-Z][a-z]+[\"”]\s+(?=[A-Z][a-z]+)")
 
 
+_COMPANY_OF = re.compile(
+    r"(?i:of)\s(?:(?i:the)\s)?[A-Z][\w'’\-]+(?:\s[A-Z][\w'’\-]+)?(?=\s*,\s*(?i:an?)\s+(?i:\w+\s+)?(?i:corporation|company|partnership)\b)"
+)
+
+
 def _starts_name(token: str) -> bool:
     if token[0].isupper():
         return True
@@ -154,7 +161,7 @@ def _starts_name(token: str) -> bool:
     # Brands such as "iVillage", "e-centives", "theglobe.com" and "eFashion".
     return bool(
         re.match(
-            r"[a-z]{1,2}-?[A-Z]|[a-z]-[a-z]|[a-z]+\.(?:com|net|org|io)\b|(?:[a-z]\.){2,}|[a-z]+[A-Z]",
+            r"[a-z]{1,2}-?[A-Z]|d['’][A-Z]|[a-z]-[a-z]|[a-z]+\.(?:com|net|org|io)\b|(?:[a-z]\.){2,}|[a-z]+[A-Z]",
             token,
         )
     )
@@ -266,7 +273,14 @@ _NAMED_BODY = re.compile(
 )
 # "The Corporation of the Town of Eastmere"
 _TOWN_CORPORATION = re.compile(
-    rf"(?i:the\s+)?(?i:(?:municipal\s+)?corporation{_GAP}of{_GAP}the{_GAP}(?:united{_GAP})?(?:city|town|townships?|village|count(?:y|ies)|(?:regional{_GAP}|district{_GAP})?municipality|district|borough){_GAP}of){_GAP}{_CAP}(?:[ ]{_CAP}){{0,3}}"
+    rf"(?i:the\s+)?(?i:(?:municipal\s+)?corporation{_GAP}of{_GAP}the{_GAP}(?:united{_GAP})?(?:city|town|townships?|village|count(?:y|ies)|(?:regional{_GAP}|district{_GAP})?municipality|district|borough){_GAP}of){_GAP}{_CAP}(?:[ ]{_CAP}){{0,3}}(?:/{_CAP})?"
+    rf"|(?i:the\s+)?(?i:(?:municipal\s+)?corporation{_GAP}of{_GAP}the{_GAP}(?:united{_GAP})?(?:cities|towns|townships|villages|counties|districts|boroughs){_GAP}of){_GAP}{_CAP}(?:[ ]{_CAP}){{0,2}}{_GAP}(?i:and){_GAP}{_CAP}(?:[ ]{_CAP}){{0,2}}"
+)
+# "Guild of Stage Painters, Riggers and Allied Trades of the Northern Region ("
+_TRADES = re.compile(
+    rf"(?i:the\s+)?(?:{_CAP}{_GAP}){{0,3}}(?i:guild|institute|council|union|association|society|federation|alliance|department|ministry|corporation|academy|college|brotherhood|league|board|chamber|order){_GAP}"
+    rf"(?:(?i:of|for|to){_GAP}(?:(?i:the){_GAP})?)(?:{_CAP}{_GAP}(?i:of|for){_GAP}(?:(?i:the){_GAP})?)?(?P<first>{_LIST}(?P<more>(?:,{_GAP}{_LIST}){{1,5}})?),?{_GAP}(?i:and|&){_GAP}(?P<last>{_LIST})"
+    rf"(?P<region>{_GAP}(?i:of|in){_GAP}(?:(?i:the){_GAP})?{_LIST})?(?=\s*(?:\(|,\s*(?:an?\s|\d)|[,.]?\s*\n|\Z))"
 )
 # "International Bank for Roads and Bridges", "Marlow Fund for Roads, Lakes and Bridges"
 _BODY_FOR = re.compile(
@@ -307,6 +321,8 @@ def _public_body(text: str, pos: int, limit: int) -> int | None:
 def _joined_body(text: str, start: int, limit: int) -> int | None:
     if land := _LAND_AND.match(text, start, limit):
         return land.end()
+    if text.startswith("THE ", start):
+        start += 4
     if text[max(0, start - 4) : start].lower().strip() != "the":
         return None  # "Alder and Harbor Agency" can be two parties
     match = _JOINED_BODY.match(text, start, min(limit, start + 160))
@@ -327,6 +343,24 @@ _SIGNED = re.compile(r"(?i)(?:signed|agreed|accepted|executed)(?:[ \t]+by)?[ \t]
 _SIGNER = re.compile(
     r"[A-Z][\w'’.\-]*(?:[ ][A-Z][\w'’.\-]*){1,3}[ \t]*\n[ \t]*(?:[A-Z][a-z]+[ ]){0,2}(?:Manager|Director|President|Secretary|Chairman|Chair|Officer|Mayor|Minister|Treasurer)[ \t]*\n"
 )
+
+
+# "Farriers, Saddlers and Coachbuilders Union, Local 88"
+_TRADES_FIRST = re.compile(
+    rf"(?i:the\s+)?(?:[A-Z][A-Za-z\-]+[Ss],{_GAP}){{1,5}}[A-Z][A-Za-z\-]+[Ss],?{_GAP}(?i:and|&){_GAP}(?:{_CAP}{_GAP}){{0,2}}[A-Z][A-Za-z\-]+[Ss][’']?{_GAP}(?:{_CAP}{_GAP}){{0,2}}(?i:union|association|federation|guild|brotherhood)\b(?:,?{_GAP}(?i:local)(?:{_GAP}(?i:union))?(?:{_GAP}(?i:no\.?))?{_GAP}\d+)?"
+)
+
+
+def _trades(text: str, start: int, limit: int) -> int | None:
+    """Read a body named after several trades: "Institute of Bakers, Millers and Grocers"."""
+    if first := _TRADES_FIRST.match(text, start, min(limit, start + 200)):
+        return first.end()
+    match = _TRADES.match(text, start, min(limit, start + 260))
+    if match is None or looks_organisational(match["last"]):
+        return None
+    if match["more"] is None and not match["last"].lower().endswith("s"):
+        return None  # "the Institute of Bakers and Ann Alder"
+    return match.end()
 
 
 def _body_for(text: str, start: int, limit: int) -> int | None:
@@ -353,7 +387,11 @@ def read_name(text: str, pos: int, limit: int) -> tuple[int, int] | None:
     if end is None and (town := _TOWN_CORPORATION.match(text, start, limit)):
         end = town.end()
     if end is None:
-        end = _joined_body(text, start, limit) or _body_for(text, start, limit)
+        end = (
+            _trades(text, start, limit)
+            or _joined_body(text, start, limit)
+            or _body_for(text, start, limit)
+        )
     span = (start, end) if end else _read_name(text, pos, limit)
     if (
         span
@@ -371,15 +409,22 @@ def read_name(text: str, pos: int, limit: int) -> tuple[int, int] | None:
     if (
         span
         and text[span[0] : span[1]].endswith(" AS")
-        and re.match(r"\s+(?:REGARDS|FOLLOWS|TO|THE|AN?)\b", text[span[1] : span[1] + 12])
+        and re.match(
+            r"\s+(?:REGARDS|FOLLOWS|TO|THE|AN?|REPRESENTED)\b", text[span[1] : span[1] + 14]
+        )
     ):
         kept = text[span[0] : span[1] - 2].rstrip(" \t\r\n\v\f\u00a0,")
         return span[0], span[0] + len(kept)  # "... IN IRELAND AS REGARDS THE GATEWAY"
-    if span and (topic := re.search(r"\s+(?:CONCERNING|REGARDING|RELATING)\b", text[slice(*span)])):
+    if span and (
+        topic := re.search(
+            r"(?<!\band)(?<!\bAND)\s+(?:CONCERNING|REGARDING|RELATING|(?:SIGNED|DONE|DATED)(?=\s*$|\s+(?:AT|ON|IN)\b))",
+            text[slice(*span)],
+        )
+    ):
         return span[0], span[0] + topic.start()
     if span and not end and has_form(text[slice(*span)]):
         office = re.compile(
-            r"(?i)(?:\w+\s){0,3}?(?:department|ministry|commonwealth|state|republic|kingdom|government|city|county)\sof\s.*?(?=\sand\s)"
+            r"(?i)(?:\w+\s){0,3}?(?:department|ministry|commonwealth|state|republic|kingdom|government|city|county|town|village|borough|township|parish)\sof\s.*?(?=\sand\s)"
         )
         if two := office.match(text, *span):
             return span[0], two.end()  # "Department of Energy and Trade Winds, Inc."
@@ -432,6 +477,13 @@ def _read_name(text: str, pos: int, limit: int) -> tuple[int, int] | None:
             break
         if words and len(gap) >= 4 and not re.fullmatch(r"\s*\n\s*", gap):
             break  # a second column
+        if (
+            words
+            and "\n" in gap
+            and not formed
+            and re.match(r"\d{1,5}\s+[A-Z][a-z]", text[pos : pos + 9])
+        ):
+            break  # the address, on the next line
         char = text[pos : pos + 1]
         if words and char in '"“' and (nick := _NICKNAME.match(text, pos, limit)):
             pos = nick.end()  # Timothy "Tim" Reed
@@ -490,7 +542,9 @@ def _read_name(text: str, pos: int, limit: int) -> tuple[int, int] | None:
             if GOVERNMENT_RE.match(text[start:end]) and not (
                 re.match(r"(?i)united\s+states\s+of\s+america$", text[start:end])
             ):
-                place = re.compile(r",\s*[A-Z][A-Za-z]+(?:\s[A-Z][a-z]+)?").match(text, pos, limit)
+                place = re.compile(r",\s*[A-Z][A-Za-z]+\b(?:\s[A-Z][a-z]+\b)?(?!\s*\d)").match(
+                    text, pos, limit
+                )
                 if place:
                     end = place.end()
             break
@@ -548,6 +602,9 @@ def _read_name(text: str, pos: int, limit: int) -> tuple[int, int] | None:
                 pos = end = word.end()  # "Deutsche Bank Trust Company Americas"
                 break
             # "Trust Company of America", "Savings Company FSB": go on only when it clearly is one name.
+            if low == "of" and (seat := _COMPANY_OF.match(text, pos, limit)):
+                end = seat.end()  # "Granite Quarry Company of Millhaven, a corporation"
+                break
             if low == "of" and re.match(r"(?i:of)\s+(?:(?i:the)\s+)?[A-Z]", text[pos : pos + 12]):
                 pos = word.end()
                 continue
@@ -568,6 +625,8 @@ def _read_name(text: str, pos: int, limit: int) -> tuple[int, int] | None:
             following = _WORD.match(text, after, limit)
             if not following or not _starts_name(following[0]):
                 break
+            if words > 2 and re.match(r"The\s[A-Z][a-z]", text[after : after + 6]):
+                break  # "The Tarn School Board and The Corporation of the Town of Eddle"
             if low == "and" and text[pos:limit].startswith(("and New Jersey", "AND NEW JERSEY")):
                 pos = end = pos + len("and New Jersey")
                 words += 2

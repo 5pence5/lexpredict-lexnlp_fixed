@@ -93,6 +93,16 @@ ORG_WORDS = frozenset(
         "associates",
         "advisors",
         "ventures",
+        "consortium",
+        "alliance",
+        "federation",
+        "guild",
+        "league",
+        "chamber",
+        "academy",
+        "orchards",
+        "farms",
+        "mills",
     ]
 )
 # Endings after which a name can go on ("Trust Company of America", "Fund I LP").
