@@ -117,6 +117,11 @@ _ORDERS = re.compile(
     rf"\b(?:insert|substitute|omit){_O}(?:[-—–:]|[“\"])|\b(?:is|are){_G}amended{_G}as{_G}follows\b",
     re.IGNORECASE,
 )
+# "Clause 25 is amended by inserting after", "(b) by deleting subclause (6)"
+_EDITS = re.compile(
+    rf"\bamended{_G}by{_G}\w+ing\b|[\n;—–-][ \t\xa0]*+(?:\(\w{{1,3}}\)[ \t\xa0]*+)?"
+    r"[Bb]y[ \t\xa0]+(?:deleting|inserting|substituting|omitting|adding|replacing)\b"
+)
 _CHANGED = re.compile(
     rf"[^.;\n]{{0,60}}?\b(?:is|are|shall{_G}be){_G}(?:hereby{_G})?(?:further{_G})?"
     r"(?:amended|deleted|replaced|restated|modified)\b",
@@ -313,7 +318,12 @@ class Resolver:
         """
         head, marks = split_label(label)
         if not head:
-            return self.bracketed(marks, at, box if only else None)
+            result = self.bracketed(marks, at, box if only else None)
+            if keyword == "recital" and not result.clauses:  # "recital (D)", cited from a clause
+                first = next((c for c in self.outline.clauses if c.marks[-1:] == marks[:1]), None)
+                if first is not None:
+                    return Resolution("resolved", [first], 0.8)
+            return result
         if re.fullmatch(r"[\d.]*\d[A-Z][\d.]*", head) and (
             added := self.added.get((box.id if box and (only or not main) else None, head))
             or (None if only else self.added.get((None, head)))
@@ -321,6 +331,10 @@ class Resolver:
             return self._descend([added], marks)
         if head in self.lettered and keyword == "section":
             return self._descend([self.lettered[head]], marks)
+        if (low := re.fullmatch(r"(\d{1,3}(?:\.\d{1,3})*)([a-z])", head)) and (
+            not marks and keyword != "article"  # "Article 3d" is the third
+        ):
+            head, marks = low[1], (low[2],)  # "Clause 4a"
         num = number(head)
         suffix = ""
         if num is None and (m := re.fullmatch(r"([\d.]+)([A-Z])", head)):
@@ -345,8 +359,11 @@ class Resolver:
                 for c in self.boxes.get(name, {}).get(num, [])
                 if not suffix or c.label.endswith(suffix)
             ]
-            if head.isalpha() and marks:  # "paragraph II.B" is part B of heading II
-                found = [c for c in found if c.kind == "article"] or found
+            if head.isalpha() and (marks or (keyword == "section" and head.isupper())):
+                # "paragraph II.B" is part B of heading II, and "Section II" is that heading
+                found = [
+                    c for c in found if c.kind == "article" and not c.label[-1:].isdigit()
+                ] or found
             if box is not None and box.kind == "part" and only:
                 found = [c for c in found if box in self.outline.chain(c)]
             if found:
@@ -545,6 +562,11 @@ class Resolver:
         found = [c for c in self.parts if _key(c.full) == _key(f"part {label}")]
         near = [c for c in found if box is not None and box in self.outline.chain(c)]
         found = near or ([] if box is not None and box.kind == "attachment" and only else found)
+        if not self.parts and not only and (value := number(label)):
+            # "Part II" of a document whose headings are "I.", "II." and "III."
+            heads = [c for c in self.boxes.get(None, {}).get(value, []) if c.kind == "article"]
+            if len(heads) == 1:
+                return Resolution("resolved", heads, 0.8)
         return (
             Resolution("resolved", [found[0]], 1.0 if len(found) == 1 else 0.6)
             if found
@@ -615,11 +637,12 @@ def _outer(resolver: Resolver, mention: Mention, at: int) -> Resolution:
     """Find the provision a citation sits in: "Schedule 2" or "this Section"."""
     if mention.items:
         return _resolve(resolver, mention, mention.items[0], at)
-    target = (
-        _enclosing(resolver.outline, resolver.outline.at(at), mention.keyword)
-        if mention.bare
-        else None
-    )
+    target = None
+    here = resolver.outline.at(at)
+    if mention.step:
+        target = _neighbour(resolver.outline, here, mention)
+    elif mention.bare and not mention.back:
+        target = _enclosing(resolver.outline, here, mention.keyword, sub=mention.sub)
     return Resolution("resolved", [target], 0.9) if target else Resolution("missing", [])
 
 
@@ -846,7 +869,7 @@ def resolve_mentions(
     resolver = Resolver(outline)
     if m := AGREED.search(text, 0, 20_000):
         resolver.agreed = m.start()
-    titles = {start for start, _ in outline.titles}
+    titles = {pos for start, end in outline.titles for pos in range(start, end)}
     mentions = [
         m
         for m in mentions
@@ -878,11 +901,24 @@ def resolve_mentions(
             out.append(blank)
         elif mention.bare and scopes[id(mention)][0] == "external":
             out.append(replace(blank, status="external", scope="external"))
+        elif mention.every:
+            targets = [
+                c.id
+                for c in outline.clauses
+                if c.kind == "attachment"
+                and c.parent is None
+                and c.full.lower().startswith(mention.keyword)
+            ]
+            if targets and scopes[id(mention)][0] != "external":
+                found = replace(blank, status="resolved", targets=tuple(targets), confidence=0.7)
+                out.append(found)
         elif mention.bare:
             if target := (
-                _neighbour(outline, here, mention.step)
+                _neighbour(outline, here, mention)
                 if mention.step
-                else _enclosing(outline, here, mention.keyword)
+                else _cited_before(outline, out, mention)
+                if mention.back
+                else _enclosing(outline, here, mention.keyword, sub=mention.sub)
             ):
                 found = replace(blank, status="resolved", targets=(target.id,), confidence=0.9)
                 out.append(found)
@@ -891,6 +927,11 @@ def resolve_mentions(
             previous: tuple[str, ...] = ()
             for item in mention.items:
                 filled = _fill(resolver, mention, item, blank, scope, highest)
+                if mention.ordinal and (
+                    filled.status != "resolved"
+                    or (mention.keyword == "paragraph" and mention.container is not None)
+                ):
+                    continue
                 if scope == "unknown" and instrument:  # "Section 3 of the Lender"
                     filled.confidence = round(filled.confidence * 0.7, 3)
                 # A partial match for 5(a) only points at its parent. Using 5 as
@@ -912,6 +953,8 @@ def _scopes(
     """Decide for each mention, by ``id``, whether it cites this contract or another text."""
     scopes: dict[int, tuple[ReferenceScope, str]] = {}
     amends = _amends(text)
+    if not amends:  # "clause 6 of the Licence", in a text that calls itself "this Licence"
+        own |= {m["name"].lower() for m in _THIS_ONE.finditer(text)} - foreign
     # New wording that an amendment quotes speaks for the contract it goes into.
     quoted = [m.span() for m in _NEW_WORDING.finditer(text)] if amends else []
     for mention in reversed(mentions):
@@ -1053,6 +1096,8 @@ def _relation(text: str, pos: int) -> ReferenceRelation:
     return "refers_to"
 
 
+_THIS_ONE = re.compile(rf"\bthis{_G}(?P<name>deed|lease|licen[cs]e)\b", re.IGNORECASE)
+_NEAR = 400  # characters back to what "that clause" means
 _NEW_WORDING = re.compile(r"“[^”]{40,6000}”")
 
 
@@ -1061,15 +1106,22 @@ def _amends(text: str) -> bool:
     return (
         _AMENDING.search(text, 0, 1500) is not None
         or len(_ORDERS.findall(text)) > 4
+        or len(_EDITS.findall(text)) > 4
         or _VARIES.search(text, 0, 8000) is not None
     )
 
 
-def _neighbour(outline: Outline, here: Clause | None, step: int) -> Clause | None:
+def _neighbour(outline: Outline, here: Clause | None, mention: Mention) -> Clause | None:
     """Find "the foregoing paragraph": the clause beside the one it is written in."""
+    step = mention.step
     for clause in outline.chain(here):
-        if clause.kind != "clause":
+        if mention.keyword == "article":
+            if clause.kind != "article":
+                continue
+        elif clause.kind != "clause":
             return None
+        elif clause.marks if mention.keyword != "paragraph" and not mention.sub else False:
+            continue  # "the preceding clause" of 6(1) is clause 5
         beside = outline.children[clause.parent]
         at = bisect_left(beside, clause.start, key=attrgetter("start"))
         # Labels supplied by a reader can share their start.
@@ -1079,15 +1131,36 @@ def _neighbour(outline: Outline, here: Clause | None, step: int) -> Clause | Non
             continue
         at += step
         while 0 <= at < len(beside):
-            if beside[at].kind == "clause":
+            if beside[at].kind == clause.kind:
                 return beside[at]
             at += step
     return None
 
 
-def _enclosing(outline: Outline, here: Clause | None, keyword: str) -> Clause | None:
+def _cited_before(outline: Outline, found: Sequence[Resolved], mention: Mention) -> Clause | None:
+    """Find "that clause": what the last citation in the same sentence or two pointed at."""
+    for r in reversed(found):
+        if mention.start - r.end > _NEAR:
+            return None
+        if r.keyword == mention.keyword and r.status == "resolved" and len(r.targets) == 1:
+            return outline.by_id[r.targets[0]]
+        if r.keyword == mention.keyword:
+            return None
+    return None
+
+
+def _enclosing(
+    outline: Outline, here: Clause | None, keyword: str, *, sub: bool = False
+) -> Clause | None:
     """Find what "this Section" means where it is written."""
     chain = outline.chain(here)
+    if keyword == "provision":
+        return next((c for c in chain if c.kind == "clause"), None)
+    if sub and keyword in {"section", "clause"}:
+        level = next((c for c in chain if len(c.marks) == 1), None)
+        if level is None:  # "2.1" is the sub-clause of clause 2
+            level = next((c for c in chain if len(c.number) == 2 and not c.marks), None)
+        return level
     if keyword in ATTACHMENTS or keyword == "part":
         return next(
             (
@@ -1108,11 +1181,17 @@ def _enclosing(outline: Outline, here: Clause | None, keyword: str) -> Clause | 
         return lettered
     if keyword in {"section", "clause"}:
         numbered = [c for c in chain if c.number and not c.marks and c.kind == "clause"]
-        return numbered[0] if numbered else None
+        article = next((c for c in chain if c.kind == "article"), None)
+        # In 2.12 "this clause" is clause 2, not one of its paragraphs.
+        return numbered[-1] if numbered else article
     if keyword == "paragraph" and here is not None and len(here.marks) == 1:
         above = outline.by_id.get(here.parent or "")
         if here.marks[0].isdigit() and above is not None and above.number and not above.marks:
             return above  # in UK drafting "(2)" is a sub-paragraph
     if keyword == "paragraph":
-        return next((c for c in chain if c.kind == "clause"), None)
+        # An item in the middle of a line, "(ii) the costs", is part of a paragraph.
+        whole = [c for c in chain if c.kind in {"clause", "article"}]
+        return next(
+            (c for c in whole if _opens_line(outline.text, c.start)), next(iter(whole), None)
+        )
     return None

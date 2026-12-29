@@ -45,10 +45,21 @@ _PART = re.compile(
     r"|[IVX]{1,5})(?!\w)(?![.,;] ?[a-z])"
 )
 _NAMED = Scanner(
-    r"(?<![\w-])(?P<word>ARTICLE|Article|SECTION|Section|SEC\.|Sec\.|CLAUSE|Clause)[ \t\xa0]+"
-    r"(?P<id>\d{1,4}(?:\.\d{1,4})*|[IVXL]{1,7}(?!\w)|(?i:one|two|three|four|five|six|seven"
+    r"(?<![\w-])(?P<word>ARTICLE|Article|SECTION|Section|SEC\.|Sec\.|CLAUSE|Clause"
+    r"|ART\.|Art\.)[ \t\xa0]+"
+    r"(?P<id>\d{1,4}(?:\.\d{1,4})*(?:st|nd|d|rd|th)?|[IVXL]{1,7}(?:\.\d{1,2})?(?!\w|\.\d)|(?i:one|two|three|four|five|six|seven"
     r"|eight|nine|ten|eleven|twelve|thirteen"
-    r"|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty(?:-\w+)?)(?!\w))[.:]?(?![\w(])"
+    r"|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty(?:-\w+)?"
+    rf"|{'|'.join(ORDINALS)})(?!\w))[.:]?(?![\w(])"
+)
+# "FOURTH: The total number of shares", "Fourth.—Each party shall account"
+_ORDINAL_HEAD = re.compile(
+    rf"(?:^|(?<=\n))[ \t\xa0]*(?P<id>{'|'.join(f'{w.capitalize()}|{w.upper()}' for w in ORDINALS)})"
+    r"(?=[.:][ \t\xa0]*[-–—]|:|\.[ \t\xa0]+[A-Z])"
+)
+# A numeral that is alone on its line, with empty lines around it
+_ROMAN_ALONE = re.compile(
+    r"(?:^|(?<=\n\n))[ \t\xa0]*(?P<id>[IVX]{1,6})\.?[ \t\xa0\r]*\n(?=[ \t\r]*\n)"
 )
 # "Section A - Obligations of the Secretary", as in forms of the US government
 _LETTERED_SECTION = re.compile(
@@ -61,11 +72,12 @@ _ROMAN_TITLE = Scanner(
     r"(?P<next>\d{1,2})\.\d{1,2}\b)"
 )
 _BRACKET = Scanner(
-    r"(?<![\w)(])\((?P<id>[a-z]{1,2}|[ivxl]{3,6}|[A-Z]{1,2}|[IVXL]{3,6}|\d{1,2}"
-    r"|([a-z])\2\2)\)(?!\()"
+    r"(?<![\w)(])\([ ]?(?P<id>[a-z]{1,2}|[ivxl]{3,6}|[A-Z]{1,2}|[IVXL]{3,6}|\d{1,2}"
+    r"|([a-z])\2\2)\.?[ ]?\)(?!\()"
 )
 _LETTERED = re.compile(
-    r"(?:^|(?<=\n))[ \t\xa0]*(?P<id>[A-Za-z]|[IVXL]{1,6}|[ivxl]{1,6})(?P<close>[.)])(?=[ \t\xa0])"
+    r"(?:^|(?<=\n))[ \t\xa0]*(?P<id>[A-Za-z]|[IVXL]{1,6}|[ivxl]{1,6})(?P<close>[.)])"
+    r"(?=[ \t\xa0]|\r?\n[ \t\r]*\n)"
 )
 # "...; and   C. In press releases": lettered items in the middle of a long line.
 _INLINE_LETTER = re.compile(
@@ -95,6 +107,7 @@ _SENTENCE_GOES_ON = re.compile(
     r"\b(?:set out|specified|described|contained|listed|included|recorded)"
     r"\s+(?:at|in|under|on)\s+\Z"
 )
+_STAMP = re.compile(r"\s*\n\s*Source: [A-Z]")  # what a filing service prints under each page
 _STOPS = frozenset('.;:!?)]"”’*_|')
 _FILING = re.compile(r"\s*(?:\d+\s+)?(?:EX(?:HIBIT)?[-. ]*)", re.IGNORECASE)
 _FAR = 40_000  # how far ahead a list may keep its next item
@@ -122,6 +135,7 @@ class _Mark:
     readings: list[tuple[str, int]] = field(default_factory=list)
     line: bool = False  # first thing on its line
     loud: bool = False  # followed by a title in capitals
+    titled: bool = False  # followed by a short title and nothing else on the line
     word: str = ""
     own: bool = False  # starts a line after a finished sentence
     weak: bool = False  # nothing before it ends a sentence, as in "2. GRANT OF RIGHTS 2.1 The"
@@ -279,7 +293,7 @@ class _Collector:
                 or m["id"] in NOT_IDS
             ):
                 continue
-            if m.start() in footers:
+            if m.start() in footers or _STAMP.match(text, m.end()):
                 continue
             boxed = text[max(0, m.start() - 1) : m.start()] == "[" and _line_start(
                 text, m.start() - 1
@@ -365,7 +379,7 @@ class _Collector:
             label = f"{word.capitalize()} {ident}".strip()
             self.marks.append(
                 _Mark(
-                    m.start("id" if ident else "word"),
+                    m.start() + len(m[0]) - len(m[0].lstrip()),
                     m.end(),
                     "attachment",
                     label,
@@ -417,7 +431,9 @@ class _Collector:
                 continue
             if not line and _CITED.search(text[max(0, m.start() - 16) : m.start()]):
                 continue
-            kind = "article" if word.lower() == "article" and len(value) == 1 else "decimal"
+            kind = (
+                "article" if word.lower() in {"article", "art."} and len(value) == 1 else "decimal"
+            )
             self.marks.append(
                 _Mark(
                     m.start(),
@@ -448,7 +464,20 @@ class _Collector:
                         word="article",
                     )
                 )
-        self.marks += found if len(found) >= 3 else self._roman_heads()
+        self.marks += found if len(found) >= 3 else self._roman_heads() or self._heads_in_words()
+
+    def _heads_in_words(self) -> list[_Mark]:
+        """Find "First:", "Second:" and "Third:", or "I", "II" and "III" alone on their lines."""
+        for pattern in (_ORDINAL_HEAD, _ROMAN_ALONE):
+            heads: list[_Mark] = []
+            for m in pattern.finditer(self.text):
+                value = number(m["id"])
+                if value == (len(heads) + 1,):
+                    span = m.span("id")
+                    heads.append(_Mark(*span, "article", m["id"], value, line=True, word="article"))
+            if len(heads) >= 3:
+                return heads
+        return []
 
     def _lettered_sections(self) -> list[_Mark]:
         found: list[_Mark] = []
@@ -543,6 +572,7 @@ class _Collector:
         for mark in self.marks:
             if mark.kind == "decimal":
                 mark.loud = _is_loud(text, mark.end)
+                mark.titled = mark.line and _TITLE_ALONE.match(text, mark.end) is not None
 
     def _brackets(self) -> None:
         text = self.text
@@ -638,6 +668,9 @@ def _is_title_like(text: str, pos: int) -> bool:
     )
 
 
+_TITLE_ALONE = re.compile(r"[ \t\xa0]+[A-Z][^\n.;:,]{2,70}[ \t\r]*\n[ \t\r]*\n")
+
+
 def _is_loud(text: str, pos: int) -> bool:
     """Whether a title in capitals starts here."""
     title = re.sub(
@@ -653,8 +686,12 @@ def _titles_page(text: str, m: re.Match[str]) -> bool:
     rest = text[m.end() : m.end() + 120].split("\n", 1)[0].strip(" \t\r\xa0")
     return (
         m["word"][0].isupper()
-        and _blank_line(text, m.start())
-        and (not rest or re.match(r"(?:[-–—:(\[]|[A-Z]|to the [A-Z])", rest) is not None)
+        and (_blank_line(text, m.start()) or (m["word"].isupper() and not rest))
+        and (
+            not rest
+            or re.match(r"(?:[-–—:(\[]|[A-Z]|to the [A-Z]|(?:above|before) referred)", rest)
+            is not None
+        )
         and not rest.endswith((".", ";", ","))
     )
 
@@ -790,7 +827,13 @@ class _Builder:
         # A title in capitals carries on the count whose titles are in capitals.
         nearest = runs[::-1]
         if len(n) == 1:
-            nearest.sort(key=lambda x: mark.loud and not x.mark.loud)
+            # So does a title alone on its line, when a list of sentences stands in between.
+            nearest.sort(
+                key=lambda x: (
+                    mark.loud and not x.mark.loud,
+                    mark.titled and not x.mark.titled,
+                )
+            )
         for fits in (_succeeds, lambda old, new: self._skips(i, mark, old, new)):
             for node in nearest:
                 if fits(node.number, n):
@@ -962,6 +1005,7 @@ class _Builder:
                     break
             if value == 1 and (
                 self._starts_list(i, style)
+                or self._after_number(i)
                 or (mark.line and (mark.kind == "bracket" or _is_loud(self.text, mark.end)))
             ):
                 fits.append((10 if not self._starts_list(i, style) else 5, None, style, value))
@@ -1004,6 +1048,17 @@ class _Builder:
             and mark.line
             and mark.kind == "bracket"
             and _before(self.text, mark.start) == "."
+        )
+
+    def _after_number(self, i: int) -> bool:
+        """Whether only a dash stands between a clause number and this: "4.—(1.) The"."""
+        mark, before = self.marks[i], self.marks[i - 1] if i else None
+        return (
+            before is not None
+            and before.kind == "decimal"
+            and mark.kind == "bracket"
+            and re.fullmatch(r"[ \t\xa0.]*[-–—]?[ \t\xa0]*", self.text[before.end : mark.start])
+            is not None
         )
 
     def _next_at(self, i: int, style: str, value: int) -> int:
@@ -1207,6 +1262,12 @@ def _drop_contents(text: str, marks: list[_Mark]) -> tuple[list[_Mark], list[_Ma
                     )
                 ):
                     continue  # a short one before a long one is no list
+                if (
+                    names[k] not in later
+                    and here.start > len(text) // 2
+                    and _blank_line(text, here.start)
+                ):
+                    continue  # a short one near the end, such as a form still to be filled in
                 if names[k] not in later and _SHORT_TEXT.search(
                     text[here.end : here.start + gap[where[k]]]
                 ):
