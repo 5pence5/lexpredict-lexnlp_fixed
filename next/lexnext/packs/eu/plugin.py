@@ -9,11 +9,13 @@ from typing import Final
 from lexnext import Candidate, Context, ExtractorSpec, Link, Registry, TextView
 
 from .entities import companies, identifiers
+from .lookalikes import is_other_court, without_lookalikes
 from .references import references
 from .rules import Words, languages, rules
 from .values import values
 
 VERSION: Final = "1.0.0"
+_REFERENCES_VERSION: Final = "1.1.0"
 _CITATIONS: Final = ("case", "legislation", "treaty", "rule", "court", "other")
 _IDENTIFIERS: Final = ("company", "tax", "bank", "security", "person", "other")
 _EVERYDAY: Final = "everyday"
@@ -40,7 +42,7 @@ class References:
         self._language = language
         self.spec = ExtractorSpec(
             id=f"eu.references.{language}",
-            version=VERSION,
+            version=_REFERENCES_VERSION,
             kinds=frozenset(f"citation.{kind}" for kind in _CITATIONS),
             locales=frozenset({language}),
             relations=frozenset({"citation.antecedent"}),
@@ -59,7 +61,8 @@ class References:
         laws = context.wanted != {"citation.court"} and (
             context.wanted != {"citation.case"} or reader.cites_cases(view.text)
         )
-        for number, mention in enumerate(reader.find(view.text, words) if laws else ()):
+        found = reader.find(view.text, words) if laws else ()
+        for number, mention in without_lookalikes(view.text, found):
             if shared and mention.value.form == "relative" and mention.value.work_id is None:
                 continue
             links: tuple[Link, ...] = ()
@@ -76,6 +79,8 @@ class References:
                 links=links,
             )
         for court in reader.courts(view.text, words) if "citation.court" in context.wanted else ():
+            if is_other_court(view.text, court.start, court.end):
+                continue
             yield Candidate(
                 kind="citation.court",
                 start=court.start,

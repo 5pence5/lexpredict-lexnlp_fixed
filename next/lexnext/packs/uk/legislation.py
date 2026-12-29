@@ -21,7 +21,7 @@ from lexnext import (
 )
 from lexnext.scanning import Scanner
 
-from ..homeland import Home, home
+from ..homeland import Land, land
 from .layout import closed_up, latest_date
 from .pinpoints import (
     BEFORE_WORK,
@@ -691,7 +691,7 @@ def _editions(text: str) -> list[str]:
 
 
 def _nicknames(
-    text: str, table: TitleTable, defined: set[str], country: Home | None
+    text: str, table: TitleTable, defined: set[str], country: Land | None
 ) -> Iterator[_Mention]:
     """Find well-known short names, except those that the document defines itself."""
     names = _NICKNAMES.get()
@@ -705,6 +705,8 @@ def _nicknames(
         name = match["free"]
         written = " ".join(match[0].split())
         if written in defined or name in defined:
+            continue
+        if name and country == "other" and name not in names.fixed and name not in _NO_RIVAL:
             continue
         doubtful = name and name.isupper() and name not in _NO_RIVAL
         if name in _NEEDS_RULE or (doubtful and not (match["year"] or british)):
@@ -789,7 +791,7 @@ class _Scottish:
 
 
 def _claim_shared(
-    text: str, kept: list[_Mention], table: TitleTable, defined: set[str], country: Home | None
+    text: str, kept: list[_Mention], table: TitleTable, defined: set[str], country: Land | None
 ) -> list[_Mention]:
     """Add "FOIA" where the document is British. The United States has an Act of the same name."""
     if country != "gb":
@@ -812,18 +814,99 @@ def _claim_shared(
     return sorted((*kept, *(m for m in added if not _overlaps(spans, m))), key=lambda m: m.start)
 
 
+_BRITISH_TITLES = re.compile(
+    r"\b(?:Bribery|Modern Slavery|Unfair Contract Terms|Financial Services and Markets|Insolvency|Employment Rights"
+    r"|Law of Property|Misrepresentation|Senior Courts|Contracts \(Rights of Third Parties\))\b"
+    r"|\b(?:Companies Act 2006|Arbitration Act 1996|Interpretation Act 1978)\b"
+    r"|\((?:England|Scotland|Wales|Northern Ireland|United Kingdom)\b|\bEtc\b"
+)
+"""Titles with their year that point to the United Kingdom, wherever the document is from."""
+_BRITISH_BEFORE = re.compile(
+    r"\b(?:UK|U\.K\.|English|British|United\s{1,3}Kingdom|England|Scottish)(?:['\u2019]s)?\s{1,3}(?:the\s{1,3})?$"
+)
+_BRITISH_AFTER = re.compile(
+    r"\s{0,3}(?:\((?:the\s{1,3})?(?:UK|U\.K\.|GB|United\s{1,3}Kingdom|England)\b"
+    r"|,?\s{0,3}(?:of|in)\s{1,3}(?:the\s{1,3})?(?:UK|U\.K\.|United\s{1,3}Kingdom|England|Great\s{1,3}Britain)\b)"
+)
+_NOT_NAMING = frozenset(
+    [
+        "act",
+        "acts",
+        "measure",
+        "regulation",
+        "regulations",
+        "order",
+        "orders",
+        "rules",
+        "code",
+        "with",
+        "compliance",
+        "applicable",
+        "current",
+        "british",
+        "english",
+        "scottish",
+        "uk",
+        "also",
+        "both",
+        "comply",
+        "amended",
+        "new",
+        "northern",
+        "kingdom",
+        "ireland",
+        "britain",
+        "england",
+    ]
+)
+_WORD_BEFORE = re.compile(
+    r"(?P<word>[A-Z][A-Za-z\u2019'-]*)\s{1,3}(?:(?:and|of|&)\s{1,3}(?:the\s{1,3})?)?$"
+)
+
+
+def _unsettled(text: str, mentions: list[_Mention]) -> frozenset[str]:
+    """Return the laws that a document of a third country may not mean.
+
+    Ireland has a Data Protection Act 2018 too. Only the number, a title that no other country has,
+    or the words around the name show that the British law is meant.
+    """
+    named: set[str] = set()
+    settled: set[str] = set()
+    for mention in mentions:
+        if not mention.works or mention.rule == "foreign" or mention.form != "full":
+            continue
+        named.update(mention.works)
+        if (
+            mention.rule in {"number", "title-and-number"}
+            or _BRITISH_TITLES.search(mention.title or "")
+            or _BRITISH_BEFORE.search(text, max(0, mention.start - 40), mention.start)
+            or _BRITISH_AFTER.match(text, mention.end)
+        ):
+            settled.update(mention.works)
+    return frozenset(named - settled)
+
+
+def _goes_on_before(text: str, start: int) -> bool:
+    """Say whether a name is the end of a longer one: "Minimum Wages Act" is no Wages Act."""
+    before = _WORD_BEFORE.search(text, max(0, start - 40), start)
+    if before is None:
+        return False
+    word = before["word"]
+    return not (word.isupper() or word.lower() in _NOT_NAMING or word.lower() in _NOT_FIRST)
+
+
 _BRITISH_ALONE = re.compile(
     r"\b(?:Bribery|Employment\s{1,2}Rights|Unfair\s{1,2}Contract\s{1,2}Terms|Misrepresentation"
     r"|Contracts\s{1,2}\(Rights\s{1,2}of\s{1,2}Third\s{1,2}Parties\))\s{1,2}Act\b"
 )
 
 
-def _country(text: str) -> Home | None:
+def _country(text: str, locale: str) -> Land | None:
     """Return the country of a document. Some Acts exist in the United Kingdom alone."""
-    return home(text) or ("gb" if _BRITISH_ALONE.search(text) else None)
+    return land(text, locale) or ("gb" if _BRITISH_ALONE.search(text) else None)
 
 
-def _full_mentions(text: str, table: TitleTable, country: Home | None) -> list[_Mention]:
+def _full_mentions(text: str, table: TitleTable, country: Land | None) -> list[_Mention]:
     """Return the mentions that stand on their own, in order and without overlaps."""
     known = [*_titles(text, table), *_numbers(text, table)]
     defined = {" ".join(m["name"].split()) for m in _ANY_QUOTED.finditer(text)}
@@ -1056,6 +1139,7 @@ def _without_year(
             norm in foreign
             or name in defined
             or _DEFINED_HERE.match(text, match.end())
+            or (norm not in dated and _goes_on_before(text, start))
             or _is_foreign_name(text, start, match.end())
         ):
             continue
@@ -1206,7 +1290,7 @@ def _undefined_act(text: str, mentions: list[_Mention]) -> list[_Mention]:
     return found
 
 
-def _all_mentions(text: str, table: TitleTable, country: Home | None) -> list[_Mention]:
+def _all_mentions(text: str, table: TitleTable, country: Land | None) -> list[_Mention]:
     """Return every mention in order, without overlaps. Full references win."""
     mentions = _full_mentions(text, table, country)
 
@@ -1239,7 +1323,9 @@ def _link(work: str, path: Pairs) -> str:
     return f"{SITE}{work}/{url_path(path)}".rstrip("/")
 
 
-def _value(mention: _Mention, item: Item | None, table: TitleTable) -> ReferenceValue:
+def _value(
+    mention: _Mention, item: Item | None, table: TitleTable, unsettled: frozenset[str]
+) -> ReferenceValue:
     path = item.path if item else ()
     works = mention.works
     tail = url_path(path)
@@ -1247,6 +1333,17 @@ def _value(mention: _Mention, item: Item | None, table: TitleTable) -> Reference
     fields: dict[str, str] = {}
     if item and item.range_with:
         fields["range_with"] = item.range_with
+    if works and unsettled.issuperset(works):
+        return ReferenceValue(
+            jurisdiction="",
+            form=mention.form,  # type: ignore[arg-type]
+            status="ambiguous",
+            pinpoint=path,
+            candidates=ids,
+            title=mention.title,
+            date=mention.year,
+            fields=tuple(fields.items()),
+        )
     if len(works) == 1:
         work = table.get(works[0])
         if work and work.ended:
@@ -1328,7 +1425,7 @@ class UKLegislation:
 
     spec = ExtractorSpec(
         id="uk.legislation",
-        version="1.0.0",
+        version="1.1.0",
         kinds=frozenset({"citation.legislation", "citation.rule"}),
         locales=frozenset({"en"}),
         relations=frozenset({"citation.antecedent"}),
@@ -1339,14 +1436,16 @@ class UKLegislation:
         TITLES.get()
         _NICKNAMES.get()
 
-    def extract(self, view: TextView, context: Context) -> Iterable[Candidate]:  # noqa: ARG002
+    def extract(self, view: TextView, context: Context) -> Iterable[Candidate]:
         """Yield one candidate for each provision, or for each law named without one."""
         closed = closed_up(view.text)
-        return closed.restore(self._find(closed.text))
+        return closed.restore(self._find(closed.text, context.locale))
 
-    def _find(self, text: str) -> Iterator[Candidate]:
+    def _find(self, text: str, locale: str) -> Iterator[Candidate]:
         table = TITLES.get()
-        mentions = _all_mentions(text, table, _country(text))
+        country = _country(text, locale)
+        mentions = _all_mentions(text, table, country)
+        unsettled = _unsettled(text, mentions) if country == "other" else frozenset[str]()
         provisions = _outside(find_provisions(text), mentions)
         starts = [p.start for p in provisions]
         ends = [p.end for p in provisions]
@@ -1372,8 +1471,8 @@ class UKLegislation:
             spans.append((start, end))
             last.append(items[-1].path if items else ())
             if mention.rule != "foreign":
-                yield from self._emit(mention, items, start, end, table)
-        yield from self._relative(text, provisions, mentions, spans, last, table)
+                yield from self._emit(mention, items, start, end, table, unsettled)
+        yield from self._relative(text, provisions, mentions, spans, last, table, unsettled)
 
     @staticmethod
     def _attached(
@@ -1388,7 +1487,12 @@ class UKLegislation:
 
     @staticmethod
     def _emit(
-        mention: _Mention, items: list[Item], start: int, end: int, table: TitleTable
+        mention: _Mention,
+        items: list[Item],
+        start: int,
+        end: int,
+        table: TitleTable,
+        unsettled: frozenset[str],
     ) -> Iterator[Candidate]:
         links: tuple[Link, ...] = ()
         if mention.antecedent and mention.antecedent.key and mention.antecedent is not mention:
@@ -1402,8 +1506,10 @@ class UKLegislation:
                 kind=kind,
                 start=item.start,
                 end=item.end,
-                value=_value(mention, item, table),
-                raw_score=score if len(mention.works) == 1 else min(score, 0.4),
+                value=_value(mention, item, table, unsettled),
+                raw_score=score
+                if len(mention.works) == 1 and mention.works[0] not in unsettled
+                else min(score, 0.4),
                 rule_id=mention.rule,
                 key=mention.key or None if index == 0 else None,
                 links=links,
@@ -1417,6 +1523,7 @@ class UKLegislation:
         spans: list[tuple[int, int]],
         last: list[Pairs],
         table: TitleTable,
+        unsettled: frozenset[str],
     ) -> Iterator[Candidate]:
         """Attach "section 175" on its own to the law named shortly before it."""
         # A contract has sections of its own, but hardly ever regulations.
@@ -1475,7 +1582,7 @@ class UKLegislation:
                 begin = before.start
                 items[0] = replace(items[0], start=begin)
             last[near[0]] = items[0].path
-            yield from self._emit(target, items, begin, provision.end, table)
+            yield from self._emit(target, items, begin, provision.end, table, unsettled)
 
 
 def _joined(text: str, provisions: list[Provision], index: int) -> bool:

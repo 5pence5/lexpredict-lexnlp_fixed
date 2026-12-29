@@ -1,19 +1,23 @@
-"""Decides whether a document is American or British, for names that both countries use.
+# ruff: noqa: E501
+"""Decides whether a document is American, British or of a third country.
 
-"Freedom of Information Act", "FOIA" and "Copyright Act" are laws of both countries. The law that
-governs the contract decides. Without such a clause, the words of the whole document are weighed.
+"Freedom of Information Act", "FOIA" and "Copyright Act" are laws of both the United States and the
+United Kingdom, and "Companies Act" and "Privacy Act" are laws of many more countries. The law that
+governs the contract decides. Without such a clause, the country in the locale and the words of the
+whole document are weighed.
 """
 
 from __future__ import annotations
 
 import re
+from collections import Counter
 from functools import lru_cache
 from typing import Literal
 
 from lexnext.scanning import Scanner
 
 type Home = Literal["us", "gb"]
-type _Country = Literal["us", "gb", "other"]
+type Land = Literal["us", "gb", "other"]
 
 _STATES = (
     r"Alabama|Alaska|Arizona|Arkansas|California|Colorado|Connecticut|Delaware|Florida|Georgia|Hawaii|Idaho|Illinois|"
@@ -23,13 +27,65 @@ _STATES = (
     r"Tennessee|Texas|Utah|Vermont|Virginia|Washington|West\s{1,3}Virginia|Wisconsin|Wyoming|"
     r"District\s{1,3}of\s{1,3}Columbia|Puerto\s{1,3}Rico"
 )
-_THIRD = (
-    r"(?:Northern\s{1,3}Territory|New\s{1,3}South\s{1,3}Wales|Victoria|Queensland|(?:South|Western)\s{1,3}Australia|Australia|"
-    r"Tasmania|New\s{1,3}Zealand|Canada|Ontario|Alberta|British\s{1,3}Columbia|Quebec|(?:the\s{1,3})?(?:Republic\s{1,3}of\s{1,3})?"
-    r"(?:Ireland|India|South\s{1,3}Africa|Singapore|Kenya|Ghana|Liberia|Uganda|Zambia|Cyprus|Malta|Philippines)|Hong\s{1,3}Kong|Malaysia|"
-    r"Nigeria|Pakistan|Jersey|Guernsey|Isle\s{1,3}of\s{1,3}Man|Bermuda|Gibraltar|Cayman\s{1,3}Islands|British\s{1,3}Virgin\s{1,3}Islands|"
-    r"France|Germany|Netherlands|Switzerland|Luxembourg|Belgium|Spain|Italy|Sweden|Israel|Japan|China|Brazil|Mexico)"
+_PLACES = {
+    "au": "Australia|New South Wales|Queensland|Tasmania|Northern Territory|South Australia|Western Australia",
+    "ca": "Canada|Ontario|Alberta|British Columbia|Quebec|Qu\u00e9bec|Manitoba|Saskatchewan|Nova Scotia|New Brunswick",
+    "nz": "New Zealand|Aotearoa",
+    "ie": "Republic of Ireland|(?<!Northern )(?<!Britain and )Ireland",
+    "cd": "Democratic Republic of (?:the )?Congo",
+    "cg": "(?<!Democratic )Republic of (?:the )?Congo",
+    "ss": "South Sudan",
+    "sd": "(?<!South )Sudan",
+    "gq": "Equatorial Guinea",
+    "gw": "Guinea-Bissau",
+    "pg": "Papua New Guinea",
+    "gn": "(?<!Equatorial )(?<!New )Guinea(?!-)",
+    "je": "(?<!New )Jersey",
+    "mx": "(?<!New )Mexico",
+}
+"""How the places of a country are written, where one name is not enough."""
+_COUNTRIES = (
+    "India|South Africa|Singapore|Kenya|Ghana|Liberia|Uganda|Zambia|Cyprus|Malta|Philippines|Hong Kong|Malaysia|Nigeria|"
+    "Pakistan|Guernsey|Isle of Man|Bermuda|Gibraltar|Cayman Islands|British Virgin Islands|France|Germany|Netherlands|"
+    "Switzerland|Luxembourg|Belgium|Spain|Italy|Sweden|Israel|Japan|China|Brazil|Namibia|Botswana|Zimbabwe|Malawi|Tanzania|"
+    "Rwanda|Burundi|Ethiopia|Eritrea|Somalia|Sierra Leone|Gambia|Mozambique|Angola|Lesotho|Eswatini|Swaziland|Madagascar|"
+    "Mauritius|Seychelles|Cameroon|Senegal|Mauritania|Burkina Faso|Benin|Togo|Gabon|Egypt|Morocco|Tunisia|Algeria|Libya|"
+    "Bangladesh|Sri Lanka|Nepal|Bhutan|Maldives|Myanmar|Afghanistan|Iraq|Iran|Kuwait|Qatar|Bahrain|Oman|Yemen|Lebanon|"
+    "Saudi Arabia|United Arab Emirates|Kazakhstan|Uzbekistan|Tajikistan|Kyrgyzstan|Turkmenistan|Azerbaijan|Armenia|Mongolia|"
+    "Vietnam|Viet Nam|Laos|Cambodia|Thailand|Indonesia|Timor-Leste|Brunei|South Korea|Korea|Taiwan|Fiji|Samoa|Tonga|Vanuatu|"
+    "Solomon Islands|Kiribati|Tuvalu|Nauru|Jamaica|Barbados|Trinidad and Tobago|Bahamas|Belize|Guyana|Suriname|Grenada|"
+    "Saint Lucia|St\\.? Lucia|Antigua and Barbuda|Haiti|Dominican Republic|Cuba|Honduras|Guatemala|Nicaragua|El Salvador|"
+    "Costa Rica|Panama|Colombia|Venezuela|Ecuador|Peru|Bolivia|Paraguay|Uruguay|Argentina|Chile|Portugal|Austria|Denmark|"
+    "Norway|Finland|Iceland|Poland|Czech Republic|Slovakia|Slovenia|Hungary|Romania|Bulgaria|Croatia|Serbia|Montenegro|"
+    "Bosnia and Herzegovina|Albania|Kosovo|North Macedonia|Moldova|Ukraine|Belarus|Russia|Russian Federation|Estonia|Latvia|"
+    "Lithuania|Greece|Turkey|T\u00fcrkiye"
 )
+"""Names that are also a person's or a state's, such as Jordan, Chad and Georgia, are left out."""
+
+
+def _spaced(names: str) -> str:
+    """Let any blank stand between two words. A look back takes one blank only."""
+    parts = re.split(r"(\(\?<![^()]*\))", names)
+    return "".join(
+        part.replace(" ", r"\s") if part.startswith("(?<!") else part.replace(" ", r"\s{1,3}")
+        for part in parts
+    )
+
+
+_NAMED = "|".join(f"(?P<{code}>{_spaced(names)})" for code, names in _PLACES.items())
+_THIRD = (
+    r"(?:the\s{1,3})?(?:(?:(?:Federal|Democratic|Islamic|Co-?operative|Socialist|People['\u2019]?s|United|Oriental|Arab)\s{1,3}){0,4}"
+    r"(?:Republic|Kingdom|Government|Province|Federation|Union)\s{1,3}of\s{1,3}(?:the\s{1,3})?"
+    r"(?!Great\s|America\b|England|Scotland|Northern\s{1,3}Ireland)[A-Z][a-z]{2,20}"
+    rf"|Victoria|{_spaced('|'.join(_PLACES.values()))}|{_spaced(_COUNTRIES)})"
+)
+_SIGNS_OF_THIRD = Scanner(
+    rf"(?=[ABCDEFGHIJKLMNOPQRSTUVYZ])\b(?:{_NAMED}|(?P<own>{_spaced(_COUNTRIES)}))\b"
+)
+_ACT_ABROAD = re.compile(
+    r"\bAct\s{1,3}(?:\(?No\.?\s?)?[0-9]{1,3}\s{1,3}of\s{1,3}(?:19|20)[0-9]{2}\b"
+)
+"""South African and Namibian laws carry a number: "Act 85 of 1993"."""
 _CLAUSE = Scanner(
     r"(?=[cgisCGIS\u0130\u0131\u017f])(?i:govern(?:ed|s|ing)|constru(?:ed|ction)|interpreted|subject\sto)\b"
 )
@@ -50,18 +106,25 @@ _SIGNS = re.compile(
     r"|\b(?:Delaware|New\s{1,3}York|California|Texas|Illinois|Massachusetts|Pennsylvania|Florida|Nevada)\b"
     r"|\bSEC\b|\bSecurities\s{1,3}and\s{1,3}Exchange\s{1,3}Commission\b|\bForm\s{1,3}(?:10-?[KQ]|8-?K|S-[1-8]|20-F)\b"
     r"|\bInternal\s{1,3}Revenue\b|\bIRS\b|\bAct\s{1,3}of\s{1,3}(?:18|19|20)[0-9]{2}\b|\bUniform\s{1,3}Commercial\s{1,3}Code\b)"
-    r"|(?P<gb>\b(?:England|Wales|Scotland|Northern\s{1,3}Ireland|United\s{1,3}Kingdom|UK|English|Scots|Scottish)\b"
+    r"|(?P<gb>\b(?:England|(?<!South\s)Wales|Scotland|Northern\s{1,3}Ireland|United\s{1,3}Kingdom|UK|English|Scots|Scottish)\b"
     r"|\b(?:EWHC|EWCA|UKSC|UKHL|UKUT|CSOH|CSIH|HMRC|HM\s{1,3}Revenue)\b|\bAct,?\s{1,3}(?:18|19|20)[0-9]{2}\b"
     r"|\b(?:Regulations|Order|Rules)\s{1,3}(?:19|20)[0-9]{2}\b|\u00a3\s?[0-9]))"
 )
+_WEAK = re.compile(
+    r"\s{0,3}(?:\$|(?i:dollars?|currency|\bGAAP))|(?=.{0,30}\blanguage\b)", re.DOTALL
+)
+"""After "US" and "English": money and language, which are used the world over."""
+_DATED = re.compile(r"(?:Act|Regulations|Order|Rules)\b")
+"""An act with its year is a sign of every country with English law."""
+_HAD_POUNDS = frozenset({"au", "nz"})
 _CLEAR = 3
 """One country needs this many times the signs of the other."""
 _LONG = 5000
 """A single sign does not settle a document longer than this. It is often a scanning error."""
 
 
-def _governing_law(text: str) -> set[_Country]:
-    found: set[_Country] = set()
+def _governing_law(text: str) -> set[Land]:
+    found: set[Land] = set()
     done = 0
     for anchor in _CLAUSE.finditer(text):
         # Clauses that overlap are read once, so that repeated words cost no more.
@@ -75,15 +138,62 @@ def _governing_law(text: str) -> set[_Country]:
     return found
 
 
-@lru_cache(maxsize=2)
-def home(text: str) -> Home | None:
-    """Return ``"us"``, ``"gb"``, or ``None`` when the document does not settle it."""
+def _third(text: str) -> bool:
+    """Say whether the words of a document are mostly about one third country."""
+    counts: Counter[str] = Counter()
+    for match in _SIGNS_OF_THIRD.finditer(text):
+        counts[match.lastgroup if match.lastgroup != "own" else " ".join(match[0].split())] += 1  # type: ignore[index]
+    if not counts:
+        return False
+    country, most = max(counts.items(), key=lambda c: (c[1], c[0]))
+    if most * 2 < counts.total():
+        return False
+    others = dated = 0
+    for match in _SIGNS.finditer(text):
+        if _DATED.match(match[0]):
+            dated += 1
+        elif (match[0][0] != "\u00a3" or country not in _HAD_POUNDS) and not _WEAK.match(
+            text, match.end()
+        ):
+            others += 1
+    if most < _CLEAR and len(text) > _LONG and (others or dated < 2):
+        return False
+    return most > others * 2
+
+
+@lru_cache(maxsize=4)
+def land(text: str, locale: str = "") -> Land | None:
+    """Return the country of a document, ``"other"`` for a third one, or ``None``.
+
+    Args:
+        text: The whole document.
+        locale: The locale of the run. Its country counts for more than the words, and for less
+            than the clause on the governing law.
+    """
     governing = _governing_law(text)
-    if governing == {"other"}:
-        return None  # a third country
+    parts = locale.replace("_", "-").split("-")[1:]
+    region = next((p.lower() for p in parts if len(p) == 2), "")
+    abroad = region not in {"", "us", "gb", "uk"}
+    if governing == {"other"} or (abroad and (not governing or "other" in governing)):
+        return "other"
     governing.discard("other")
     if len(governing) == 1:
         return "us" if "us" in governing else "gb"
+    if not governing and (_ACT_ABROAD.search(text) or _third(text)):
+        return "other"
+    weighed = _weigh(text)
+    if weighed is None and region:
+        return "us" if region == "us" else "gb"
+    return weighed
+
+
+def home(text: str, locale: str = "") -> Home | None:
+    """Return ``"us"``, ``"gb"``, or ``None`` when the document is of neither or does not say."""
+    found = land(text, locale)
+    return None if found == "other" else found
+
+
+def _weigh(text: str) -> Home | None:
     american = british = 0
     for match in _SIGNS.finditer(text):
         if match["us"]:

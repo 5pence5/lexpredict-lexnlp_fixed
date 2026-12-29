@@ -20,7 +20,7 @@ class UsLawExtractor:
 
     spec = ExtractorSpec(
         id="us.law",
-        version="1.0.0",
+        version="1.1.0",
         kinds=KINDS,
         locales=frozenset({"en"}),
         relations=frozenset({"citation.antecedent"}),
@@ -32,7 +32,9 @@ class UsLawExtractor:
 
     def extract(self, view: TextView, context: Context) -> Iterator[Candidate]:
         """Yield every reference, linked to the earlier mention it depends on."""
-        refs = find(view.text, only_cases=context.wanted == {"citation.case"})
+        refs = find(
+            view.text, only_cases=context.wanted == {"citation.case"}, locale=context.locale
+        )
         known = {id(ref) for ref in refs}
         for ref in refs:
             links: tuple[Link, ...] = ()
