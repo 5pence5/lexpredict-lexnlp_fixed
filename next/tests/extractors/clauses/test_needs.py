@@ -5,7 +5,7 @@
 import pytest
 
 from lexnext import extract
-from lexnext.extractors.clauses.needs import NEEDS, may_be
+from lexnext.extractors.clauses.needs import NEEDS, may_be, names_itself
 from lexnext.extractors.clauses.taxonomy import TYPES
 from tests.clock import check_growth
 
@@ -150,6 +150,54 @@ def test_the_real_clause_keeps_its_type(kind: str, title: str, words: str) -> No
     assert may_be(kind, words, 0, len(words), None)
 
 
+@pytest.mark.parametrize(
+    ("kind", "title", "words"),
+    [
+        ("interest", "Interest", "Where a sum must be paid back, interest will apply."),
+        (
+            "interest",
+            "Account",
+            "All interest and other gains earned on the amounts placed in the Account shall be credited to the Account.",
+        ),
+        (
+            "publicity",
+            "Grant rules",
+            "Any publicity given to the works must make reference to the part that the Ministry played in funding them.",
+        ),
+        (
+            "effectiveness",
+            "Duration",
+            "This Agreement shall be effective from 1 May 2026 (the Commencement Date).",
+        ),
+    ],
+)
+def test_a_clause_that_names_its_subject_keeps_its_type(kind: str, title: str, words: str) -> None:
+    assert f"clause.{kind}" in _types(title, words)
+
+
+@pytest.mark.parametrize(
+    ("kind", "words", "named"),
+    [
+        (
+            "setoff",
+            "All debts of one class shall be mutual debts and shall be offset, and only the balance is paid.",
+            True,
+        ),
+        ("setoff", "The printer uses offset plates.", False),
+        ("change_control", "6. Revisions and changes to the Allowance", True),
+        ("change_control", "A worker who changes a shift tells the foreman.", False),
+        (
+            "security_deposit",
+            "The landlord may not ask for a tenancy deposit of more than one month's rent.",
+            True,
+        ),
+        ("notices", "Notices shall be in writing.", False),
+    ],
+)
+def test_what_names_a_subject(kind: str, words: str, named: bool) -> None:
+    assert names_itself(kind, words, 0, len(words)) is named
+
+
 def test_the_words_needed() -> None:
     assert set(NEEDS) <= set(TYPES)
     text = "The default language of the website is English."
@@ -165,5 +213,7 @@ def test_time_grows_with_the_text(unit: str) -> None:
     def run(text: str) -> None:
         for kind in NEEDS:
             may_be(kind, text, 0, len(text), None)
+        for kind in TYPES:
+            names_itself(kind, text, 0, len(text))
 
     check_growth(run, lambda size: unit * (size // len(unit)), 30_000, repr(unit))

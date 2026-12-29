@@ -65,7 +65,7 @@ _NOT_THIS: Final = re.compile(
 )
 # What a price includes, a payment to an insurer, or the insurer's own promise
 _IN_PASSING: Final = re.compile(
-    r"\b(?:prices?|fees?|rates?|charges?|rent|salar(?:y|ies)|tariffs?)\b[^.;]{0,60}?\b(?:includ\w+|cover(?:s|ed|ing)?|exclud\w+)\b"
+    r"\b(?:prices?|fees?|rates?|charges?|rent|salar(?:y|ies)|tariffs?)\b[^.;]{0,60}?\b(?:includ\w+|cover(?:s|ed|ing)?|exclud\w+)\b[^.;]{0,200}?\binsur"
     r"|\binsurance\s+(?:contributions?|deductions?)\b|\b(?:national|employment|dental|sickness|pension|travel)\s+insurance\b"
     r"|\bpolicy-?\s?holders?\s+(?:shall|must|will|may)\b|\bpremiums?\s+(?:for|of|on)\s+(?:this|the|your)\s+(?:insurance|policy)\b"
     r"|\binsurers?\s+(?:shall|will|may|must)\s+(?:not\s+)?(?:pay|cover|indemnify|insure|provide|give|compensate|reimburse)\b"

@@ -105,10 +105,18 @@ _INSURES: Final = re.compile(
     re.IGNORECASE,
 )
 _ENOUGH: Final = 4
+# Those who sell policies or look after them are not insured by their contract
+_FOR_AN_INSURER: Final = re.compile(
+    r"\b(?:agen(?:cy|ts?)|producers?|brokers?|brokerage|marketing|administrat(?:ion|ive|or)|services?|reinsurance)"
+    r"(?:['\u2019]s)?\s+(?:\w+\s+)?(?:agreement|contract)\b",
+    re.IGNORECASE,
+)
 
 
 def is_insurance(text: str) -> bool:
     """Tell whether the contract is itself an insurance policy."""
+    if _FOR_AN_INSURER.search(text, 0, _TOP):
+        return False
     if len(list(islice(_POLICY_WORDS.finditer(text), _ENOUGH))) == _ENOUGH:
         return len(text) <= _ENOUGH * 6000 or _INSURES.search(text) is not None
     return False

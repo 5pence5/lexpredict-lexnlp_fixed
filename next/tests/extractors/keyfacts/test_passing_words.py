@@ -117,6 +117,7 @@ def test_passing_words_set_nothing_off(sentence: str) -> None:
 @pytest.mark.parametrize(
     ("kind", "sentence"),
     [
+        ("contract.insurance", "The Adviser warrants that it maintains, and shall continue to maintain for 6 years, professional indemnity insurance with sound insurers at reasonable rates and terms with a limit of indemnity and basis of cover of not less than $1,000,000."),
         (
             "contract.audit",
             "The Bank may inspect the Borrower's books and records at any reasonable time.",
@@ -215,3 +216,16 @@ def test_passing_words_set_nothing_off(sentence: str) -> None:
 )
 def test_what_the_contract_says_is_still_found(kind: str, sentence: str) -> None:
     assert kind in _kinds(sentence)
+
+
+def test_an_agent_of_an_insurer_must_hold_insurance_too() -> None:
+    text = (
+        "AGENCY AGREEMENT\n"
+        "This Agreement is made on 4 May 2026 between Alder Mutual Insurance and Birch Agency.\n"
+        "1. The Agent shall call on each policyholder. A policyholder may ask for a visit.\n"
+        "2. The Agent keeps a list of policyholders and sends it to each new policyholder.\n"
+        "3. The Agent will maintain valid errors and omissions insurance, with minimum limits of "
+        "$1,000,000 per incident.\n"
+    )
+    found = extract(text, locale="en", kinds={"contract.insurance"})
+    assert ["errors and omissions" in x.text for x in found] == [True]

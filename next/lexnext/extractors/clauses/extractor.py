@@ -21,7 +21,7 @@ from lexnext.structure.furniture import without_furniture
 
 from .captions import form_lines, types_of
 from .model import ClauseModel, Reading, Scored
-from .needs import may_be
+from .needs import may_be, names_itself
 from .segment import Clause, find_caption, plain, split_clauses, split_unnumbered
 from .taxonomy import TYPES
 
@@ -340,7 +340,12 @@ class ClauseExtractor:
         dropped: list[tuple[str, float]] = []
         for kind, score in result.chosen:
             fits = may_be(kind, text, clause.body, clause.end, clause.caption)
-            if fits and kind not in result.from_heading and score < most:
+            if (
+                fits
+                and kind not in result.from_heading
+                and score < most
+                and not names_itself(kind, text, clause.start, clause.end)
+            ):
                 share = model.leaning(scored, model.types.index(kind))
                 fits = score >= self.limits.asks(share)
             (kept if fits else dropped).append((kind, score))
