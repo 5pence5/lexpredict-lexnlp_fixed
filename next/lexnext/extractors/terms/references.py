@@ -244,7 +244,9 @@ class Resolver:
         self.attachments: dict[str, list[Clause]] = {}
         self.parts: list[Clause] = []
         self.lettered: dict[str, Clause] = {}  # "Section B"
-        self.added: dict[tuple[str | None, str], Clause] = {}  # "2A", by attachment and number
+        self.added: dict[
+            tuple[str | None, str], Clause
+        ] = {}  # "2A" and "17b", by attachment and number
         self.box_of: dict[str, str | None] = {}
         for clause in outline.clauses:
             box = outline.container(clause)
@@ -255,7 +257,7 @@ class Resolver:
                 self.parts.append(clause)
             elif clause.kind == "article" and clause.full.startswith("Section "):
                 self.lettered[clause.full[-1]] = clause
-            elif clause.number and not clause.marks and re.search(r"\d[A-Z]", clause.full):
+            elif clause.number and not clause.marks and re.search(r"\d[A-Za-z]", clause.full):
                 self.added.setdefault((self.box_of[clause.id], clause.full), clause)
             elif clause.number and not clause.marks:
                 self.boxes.setdefault(self.box_of[clause.id], {}).setdefault(
@@ -324,7 +326,7 @@ class Resolver:
                 if first is not None:
                     return Resolution("resolved", [first], 0.8)
             return result
-        if re.fullmatch(r"[\d.]*\d[A-Z][\d.]*", head) and (
+        if re.fullmatch(r"[\d.]*\d[A-Za-z][\d.]*", head) and (
             added := self.added.get((box.id if box and (only or not main) else None, head))
             or (None if only else self.added.get((None, head)))
         ):
@@ -334,7 +336,13 @@ class Resolver:
         if (low := re.fullmatch(r"(\d{1,3}(?:\.\d{1,3})*)([a-z])", head)) and (
             not marks and keyword != "article"  # "Article 3d" is the third
         ):
-            head, marks = low[1], (low[2],)  # "Clause 4a"
+            # "Clause 4a" is the (a) directly under 4, and no (a) further down.
+            result = self.numbered(
+                keyword, f"{low[1]}({low[2]})", at, box, only=only, main=main, title=title
+            )
+            if all(len(c.marks) == 1 for c in result.clauses):
+                return result
+            return Resolution("missing", [], result.confidence)
         num = number(head)
         suffix = ""
         if num is None and (m := re.fullmatch(r"([\d.]+)([A-Z])", head)):

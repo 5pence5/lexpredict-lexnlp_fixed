@@ -506,7 +506,12 @@ def find_mentions(text: str) -> list[Mention]:
                 done = blank.end()
             elif word[1:2] == "o" and word[0] in "cC":
                 continue
-            elif this and keyword not in {"part", "item", "rule"} and not _is_plural(word):
+            elif (
+                this
+                and keyword not in {"part", "item", "rule"}
+                and not _is_plural(word)
+                and word.lower() != "point"  # "at this point"
+            ):
                 out.append(
                     Mention(
                         *m.span(),

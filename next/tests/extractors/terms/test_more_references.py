@@ -133,3 +133,25 @@ def test_an_amendment_cites_the_contract_it_changes() -> None:
     edits = "".join(f"({m}) by deleting “{w}”;\n" for m, w in zip("abcde", "vwxyz", strict=True))
     text = f"1. The parties agree the changes below.\n\n2. Clause 1 is amended —\n{edits}"
     assert ("1", "external", []) in cited(text)
+
+
+def test_paragraphs_numbered_17a_and_17b() -> None:
+    text = (
+        "17. Ending the post\n\n17a. You may leave under paragraph 17b, unless (i) you agree, or "
+        "(ii) paragraph 18a applies.\n\n17b. Your post ends when:\n\ni. the term ends; or\n\n"
+        "ii. the Mayor leaves:\n\na. in May; or\n\nb. in June.\n\n"
+        "18. Pay\n\n18a. You are paid each month under paragraph 17c.\n"
+    )
+    found = cited(text)
+    assert ("17b", "resolved", ["17b"]) in found
+    assert ("18a", "resolved", ["18a"]) in found
+    assert not any(targets for words, _, targets in found if words == "17c")
+
+
+def test_clause_4b_is_no_item_further_down() -> None:
+    text = "4. Work\n\n(i) The Mason:\n\n(a) cuts; and\n\n(b) lays.\n\n5. Clause 4b applies.\n"
+    assert not any(targets for words, _, targets in cited(text) if words == "4b")
+
+
+def test_at_this_point() -> None:
+    assert cited("1. Data. If the data are not in use at this point, we delete them.\n") == []

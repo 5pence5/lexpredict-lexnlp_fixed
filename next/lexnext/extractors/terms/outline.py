@@ -84,9 +84,10 @@ _INLINE_LETTER = re.compile(
     r"(?:(?<=[.:;]\s)|(?<=[ \xa0]{2})|(?<=; and )"
     r"|(?<=; or ))(?P<id>[A-Z])\.(?=[ \xa0]{1,4}[A-Z\"“][\w’']*[ ,.])"
 )
-# "2A." or "5.1A" or "2A.1" at the start of a line, for a clause added later.
+# "2A." or "17b." or "5.1A" or "2A.1" at the start of a line, for a clause added later.
 _INSERTED = re.compile(
-    r"(?:^|(?<=\n))[ \t\xa0]*(?P<id>\d{1,3}(?:\.\d{1,3})*[A-Z](?:\.\d{1,3})*)[.)]?"
+    r"(?:^|(?<=\n))[ \t\xa0]*(?:(?P<id>\d{1,3}(?:\.\d{1,3})*[A-Z](?:\.\d{1,3})*)[.)]?"
+    r"|(?P<small>\d{1,3}[a-z])\.)"
     r"(?=[ \t\xa0]+[A-Z\"“(\[])"
 )
 # Where the recitals end
@@ -602,10 +603,13 @@ class _Collector:
     def _inserted(self) -> None:
         """Find "2A." and "5.1A", clauses that were added between two others."""
         for m in _INSERTED.finditer(self.text):
-            if self._cited(m.start("id")):
+            group = "id" if m["id"] else "small"
+            if self._cited(m.start(group)):
                 continue
-            digits = tuple(int(x) for x in re.findall(r"\d+", m["id"]))
-            self.marks.append(_Mark(m.start("id"), m.end(), "inserted", m["id"], digits, line=True))
+            digits = tuple(int(x) for x in re.findall(r"\d+", m[group]))
+            self.marks.append(
+                _Mark(m.start(group), m.end(), "inserted", m[group], digits, line=True)
+            )
 
     def _letters(self) -> None:
         text = self.text
@@ -891,7 +895,7 @@ class _Builder:
             )
 
     def _insert(self, mark: _Mark) -> None:
-        """Place "2A" after 2, "2B" after 2A, and "2A.1" inside 2A."""
+        """Place "2A" after 2, "2B" after 2A, "2A.1" inside 2A and "2a" inside 2."""
         depth = self.stack.index(self._container())
         runs = [x for x in reversed(self.stack[depth:]) if x.style == "decimal"]
         base, _, last = mark.text.rpartition(".")
@@ -902,11 +906,13 @@ class _Builder:
             parent: _Node | None = above
         else:
             letter = mark.text[-1]
-            before = mark.text[:-1] + ("" if letter == "A" else chr(ord(letter) - 1))
+            first = letter in "Aa"
+            before = mark.text[:-1] + ("" if first else chr(ord(letter) - 1))
             twin = next((x for x in runs if _printed(x.mark) == before), None)
             if twin is None:
                 return
-            parent = twin.parent
+            # "17a." belongs to 17, and "2A." stands beside 2.
+            parent = twin if letter == "a" else twin.parent
         self._push(_Node(mark, "clause", parent or self.root, number=mark.number, style="decimal"))
 
     def _last_decimal(self, box: _Node) -> _Node | None:
