@@ -918,7 +918,9 @@ def ask(
             m
             for m in wider.matches
             if _IS_OWED.search(question)
-            or any(e.target == query.party for e in graph.out(m.duty, "owed_to"))
+            or any(
+                e.target == query.party and e.rule == "named" for e in graph.out(m.duty, "owed_to")
+            )
         )
         name = graph.node(query.party).label
         if owed:

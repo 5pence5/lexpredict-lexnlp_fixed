@@ -28,6 +28,7 @@ from .fit import (
 )
 from .model import ContractGraph, Edge, Node, Span
 from .one_duty import read_named
+from .regular import listed_days
 from .who import UNKNOWN, Parties, Who
 from .words import (
     ACTS_ON_BREACH,
@@ -466,20 +467,37 @@ class _Builder:
             if previous and previous.clause == duty.clause:
                 before.append(previous.who)
             who = self.parties.resolve(norm.bearer, before)
+            if not who.parties and norm.falls_on:
+                who = Who(norm.falls_on, "model", 0.75)
             if not who.parties:
                 who = self.parties.doer(norm.action or norm.range)
             duty.who = who
             for party in who.parties:
                 self.bound(duty, party, who)
+            owed = False
             for place in norm.counterparties:
                 if is_used_against(self.text, norm, place):
+                    owed = True  # the words settle it: the other side only bears it
                     continue
                 for party in self.parties.resolve(place, [who, *before]).parties:
                     if party not in who.parties or len(who.parties) > 1:
                         self.link(norm.id, party, "owed_to", "named", [place], 0.8)
+                        owed = True
+            if not owed:
+                self.other_side(norm, who)
             if who.parties:
                 previous = duty
             duty.words = content(self.what_it_asks(norm), self.party_words)
+
+    def other_side(self, norm: Norm, who: Who) -> None:
+        """Link a duty to the other party of two, or to those a model found, if no words say it."""
+        ids = self.parties.ids
+        rule, others, sure = "model", norm.owed_to, 0.6
+        if not others and who.parties and len(ids) == 2 and set(who.parties) <= set(ids):
+            both = len(who.parties) == 2
+            rule, others = "other_side", tuple(i for i in ids if both or i not in who.parties)
+        for party in others:
+            self.link(norm.id, party, "owed_to", rule, [], sure * norm.confidence)
 
     def what_it_asks(self, norm: Norm) -> str:
         """Return the words of a duty without its time limits and conditions."""
@@ -570,6 +588,7 @@ class _Builder:
         self.link_opening_times(homes)
         self.link_list_times(homes)
         self.link_same_act(homes)
+        self.link_listed_days()
         self.link_survival(homes)
 
     def link_opening_times(self, homes: Mapping[str, _Duty | None]) -> None:
@@ -631,6 +650,23 @@ class _Builder:
         return any(
             d.id in ids and (d.value is not None or d.date is not None) for d in self.f.deadlines
         )
+
+    def link_listed_days(self) -> None:
+        """Give each day of the list after "on the following dates:" to the duty before it."""
+        dated = {d.range: d for d in self.f.deadlines if d.date or d.value is not None}
+        spots = sorted(dated)
+        if len(spots) < 3:
+            return
+        for duty in self.duties:
+            linked = {e.target for e in self.g.out(duty.norm.id, "due")}
+            for place in listed_days(self.text, duty.norm, spots):
+                deadline = dated[place]
+                if deadline.id not in linked:
+                    duty.timed = True
+                    self.link(
+                        duty.norm.id, deadline.id, "due", "listed", [place],
+                        0.8 * deadline.confidence,
+                    )  # fmt: skip
 
     def link_same_act(self, homes: Mapping[str, _Duty | None]) -> None:
         """Give "The works will be completed by 1 May" to the duty just before it too."""

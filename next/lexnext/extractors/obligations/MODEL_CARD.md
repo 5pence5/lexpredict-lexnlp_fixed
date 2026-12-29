@@ -49,4 +49,4 @@ Many tuning contracts of the linked dataset are in the training text, so scores 
 
 - English contracts only, mostly from the UK and the US.
 - It learned from AI labels, so it repeats their mistakes. Figures in the README are agreement with AI labels, not accuracy.
-- The second network cannot name a party that is missing from the list it is given, and it reads at most 16.
+- The second network cannot name a party that is missing from the list it is given (from version 3.19 the rules then give the words of the text, if they name a person), and it reads at most 16.
