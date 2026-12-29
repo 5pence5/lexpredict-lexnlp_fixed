@@ -187,6 +187,30 @@ class ClauseModel:
             for total, scale, bias in zip(totals, self._scales, self._bias, strict=True)
         )
 
+    def leaning(self, scored: Scored, kind: int) -> float:
+        """Return how much of what speaks for a type comes from its strongest word.
+
+        A phrase counts for each of its words. 1.0 means that nothing speaks for the
+        type without that word.
+        """
+        part = scored.part
+        total, words = 0.0, dict[str, float]()
+        seen: set[int] = set()
+        for at, feature in enumerate(part.features):
+            if feature is None or feature in seen:
+                continue
+            seen.add(feature)
+            place = self._which.find(kind, self._starts[feature], self._starts[feature + 1])
+            if place < 0 or self._weights[place] <= 0:
+                continue
+            value = (1.0 + math.log(part.counts[feature])) * self._rarity[feature]
+            gain = value * self._weights[place]
+            total += gain
+            first, last = place_of(at, len(part.words))
+            for word in {part.words[i][0] for i in range(first, last + 1)}:
+                words[word] = words.get(word, 0.0) + gain
+        return max(words.values()) / total if total else 0.0
+
     def reasons(self, scored: Scored, kind: int, limit: int = 3) -> list[tuple[int, int]]:
         """Return where the phrases are that speak most for a type, without overlaps."""
         gains: list[tuple[float, int, int]] = []

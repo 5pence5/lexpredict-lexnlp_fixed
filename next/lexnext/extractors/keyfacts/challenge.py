@@ -72,10 +72,16 @@ _NOT_THIS: Final = re.compile(
 _FEWEST: Final = 8
 
 
+# Steps in a complaint by staff, and promises not to strike
+_STAFF: Final = re.compile(r"\bgriev(?:ances?|ors?)\b|\bstrikes?\b|\block-?outs?\b", re.IGNORECASE)
+
+
 def find_no_challenge(text: str, start: int, end: int) -> ChallengeFind | None:
     """Return the promise not to contest or sue that a sentence makes."""
     end = min(end, start + _LONGEST)
-    if len(text[start:end].split()) < _FEWEST or _NOT_THIS.search(text, start, end):
+    if len(text[start:end].split()) < _FEWEST or _STAFF.search(text, start, end):
+        return None
+    if _NOT_THIS.search(text, start, end):
         return None
     if _PROMISE.search(text, start, end) and (run := find_chain(text, start, end, _CONTEST)):
         return _found("contest", text, start, end, run)

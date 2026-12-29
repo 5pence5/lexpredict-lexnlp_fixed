@@ -17,6 +17,7 @@ from typing import Final, Literal
 from lexnext import DateValue, DurationValue
 from lexnext.extractors.deadlines.quantities import COUNT, RESTATED, read_count
 
+from .scope import speaks_of_another
 from .values import EndValue, RenewalValue
 
 
@@ -170,7 +171,7 @@ _RENEWS: Final = re.compile(
 )
 _LATER: Final = re.compile(
     r"\b(?:renew\w*|prolong\w*|roll(?:s|ed)?\s+over|(?:be|is|automatically|may|and|or)\s+(?:\w+\s+)?extend(?:ed|s)?|extensions?|(?<!years\s)(?<!year\s)(?<!months\s)thereafter\s+(?!commenc|for\s+(?:an?|the)\s+(?:initial\s+)?(?:period|term)\b)|"
-    r"successive|additional|year[\s-]+to[\s-]+year|month[\s-]+to[\s-]+month|provided,?\s+(?:however|that)|unless)\b",
+    r"successive|additional|further\s+(?:periods?|terms?)|year[\s-]+to[\s-]+year|month[\s-]+to[\s-]+month|provided,?\s+(?:however|that)|unless)\b",
     re.IGNORECASE,
 )
 _UNTIL: Final = re.compile(
@@ -257,7 +258,7 @@ _NAMED_DATE: Final = re.compile(
     r"(?:the\s+)?[\"“]?(?P<name>(?:\d{4}\s+)?(?:[A-Z][\w-]*\s+){1,4}?Date)\b"
 )
 _AGAIN: Final = re.compile(
-    r"\b(?:successive|consecutive|subsequent|renewal\s+(?:terms|periods)|periods|terms|each|every|any\s+(?:renewal|subsequent|extension)|further\s+\w+\s+(?:terms|periods)|annual(?:ly)?|"
+    r"\b(?:successive|consecutive|subsequent|renewal\s+(?:terms|periods)|periods|(?<!\bon\s)(?<!similar\s)(?<!same\s)(?<!such\s)(?<!these\s)(?<!the\s)terms|each|every|any\s+(?:renewal|subsequent|extension)|further\s+\w+\s+(?:terms|periods)|annual(?:ly)?|"
     r"year[\s-]+to[\s-]+year|month[\s-]+to[\s-]+month|yearly|monthly)\b",
     re.IGNORECASE,
 )
@@ -433,6 +434,13 @@ _FORM_END: Final = re.compile(
     r"\s*(?::|(?:shall\s+)?(?:be|means?|is)\b|[-–]|(?<=[\"”])(?=\s))\s*(?:the\s+)?$",
     re.IGNORECASE,
 )
+# "The term of the letter of credit", "the term of office of a director"
+_OF_ANOTHER: Final = re.compile(
+    r"\s+of\s+(?:(?:the|each|any|every|such|an?|his|her|their|all)\s+)?(?:[\w-]+\s+){0,2}?"
+    r"(?:letters?\s+of\s+credit|bonds?|office|polic(?:y|ies)|permits?|visas?|leaves?|probation|membership|"
+    r"commissions?|directors?|members?|chair\w*|trustees?|arbitrators?|officers?|delegates?|stewards?|apprentic\w+|committees?|mandate|sub-?contractors?)\b",
+    re.IGNORECASE,
+)
 _ENDS: Final = re.compile(
     r"\b(?:until|expir\w+|end(?:s|ing)?|terminat\w+|conclud\w+|through)\b", re.IGNORECASE
 )
@@ -451,6 +459,8 @@ def _dates_in(times: Times, start: int, end: int) -> Sequence[Dated]:
 def read_end(text: str, start: int, end: int, times: Times) -> EndFind | None:
     """Return what a sentence says about when the contract ends."""
     end = min(end, start + 1500)
+    if speaks_of_another(text, start, end):
+        return None
     for d in _dates_in(times, start, end):
         if (
             _FORM_END.search(text, max(start, d.start - 60), d.start)
@@ -465,6 +475,8 @@ def read_end(text: str, start: int, end: int, times: Times) -> EndFind | None:
         if subject["other"] and subject.start() > _WEAK_REACH:
             continue
         if _VERB.match(words, subject.end()) is None:
+            continue
+        if subject["term"] and not times.loan and _OF_ANOTHER.match(words, subject.end()):
             continue
         strength = 4 if subject["first"] else 3 if subject["whole"] or subject["term"] else 1
         said = read_after(text, words, start, subject.span(), strength, times)
@@ -608,6 +620,21 @@ _ITS_TERM: Final = re.compile(
 )
 
 
+# "an extension of the 25 year term": the length it has now
+_PRESENT: Final = re.compile(
+    r"\b(?:extension|renewal)\s+of\s+(?:the|this)\s+(?:(?:initial|original|first)\s+)?$",
+    re.IGNORECASE,
+)
+_TERM_AFTER: Final = re.compile(r"\s+(?:initial\s+)?term\b", re.IGNORECASE)
+
+
+def _present_term(text: str, start: int, a: int, b: int) -> bool:
+    return (
+        _PRESENT.search(text, max(start, a - 60), a) is not None
+        and _TERM_AFTER.match(text, b) is not None
+    )
+
+
 def _loosely(text: str, words: str, start: int, times: Times) -> EndFind | None:
     """Read an end when the sentence has the right words, but not in an order known above."""
     about = _ABOUT.search(words, 0, _WEAK_REACH)
@@ -631,7 +658,9 @@ def _loosely(text: str, words: str, start: int, times: Times) -> EndFind | None:
         ) and said.value.outcome != "event":
             return said
     for item in lengths_in(times.lengths, start, start + len(words)):
-        if item.value and _ITS_TERM.match(text, item.end):
+        if item.value and (
+            _ITS_TERM.match(text, item.end) or _present_term(text, start, item.start, item.end)
+        ):
             return EndFind(EndValue("length", length=item.value), 0, part=(item.start, item.end))
     ends = _AUTOMATIC_END.search(words)
     if ends and _WHEN.search(words) and _MISHAP.search(words) is None:
@@ -927,6 +956,11 @@ def _is_an_event(text: str, name: str, times: Times) -> bool:
     return False
 
 
+# "may ask for an extension of the 25 year term for further periods of 5 years"
+_ASKED: Final = re.compile(
+    r"\b(?:may|can|entitled\s+to)\s+(?:\w+\s+){0,2}?(?:ask|apply|request)\w*\s+(?:for\s+)?(?:an?\s+|the\s+)?(?:\w+\s+)?(?:renewal|extension)\b",
+    re.IGNORECASE,
+)
 _RENEWING: Final = re.compile(
     r"\b(?:renew(?:ed|s|able|ing)?|renewal(?=\s+option\b)|prolong\w*|extend(?:ed|s)?(?!,?\s+(?:for\s+a\s+period|until|to|from|beyond|past|upon|limit|or\s+(?:limit|describe|interpret)))|"
     r"automatic(?:ally)?\s+(?:[\w()-]+\s+){0,5}?(?:renew\w*|exten\w+|continu\w+)|"
@@ -983,7 +1017,7 @@ def read_renewal(text: str, start: int, end: int, times: Times) -> RenewalFind |
     words = _NOT_TO.sub(lambda m: " " * len(m[0]), text[start:end])
     if _RENEWS.search(words) is None or _SPEAKS.search(words) is None:
         return None
-    if _BACKGROUND.search(words, 0, 200):
+    if _BACKGROUND.search(words, 0, 200) or speaks_of_another(text, start, end):
         return None
     for acts in _RENEWING.finditer(words):
         if _NOTIFY.search(words, max(0, acts.start() - 185), acts.start()):
@@ -1097,6 +1131,8 @@ def _renewal(words: str, start: int, acts: re.Match[str], times: Times) -> Renew
             continue
         if limit and a == limit.start("count"):
             continue  # own_lengths also supplies the total of all successive periods
+        if _present_term(words, 0, a, b):
+            continue
         before = a < acts.start()
         if before and not re.match(
             r"\W{0,3}(?:renewal|extension|successive|additional)", words[b:]
@@ -1140,7 +1176,7 @@ def _how(
     if _BOTH.search(main):
         return "agreed"
     automatic = _BY_ITSELF.search(main)
-    if not automatic and (_CHOICE.search(main) or _ONE_SIDE.search(main)):
+    if not automatic and (_CHOICE.search(main) or _ONE_SIDE.search(main) or _ASKED.search(main)):
         return "optional"
     if (automatic or _AUTOMATIC.search(words)) and (
         _ON_ITS_OWN.search(words) or _ITSELF.search(words, 0, acts.end())
@@ -1154,8 +1190,8 @@ def _elsewhere(words: str, acts: re.Match[str]) -> bool:
     before = words[max(0, acts.start() - 60) : acts.end() + 60]
     return (
         re.search(
-            r"\b(?:insurance|polic(?:y|ies)|patents?|registrations?|trademarks?|domain|credit|warrant(?:y|ies)|deadline|"
-            r"time\s+for|delivery|loan|letter\s+of\s+credit|lc|such\s+period|period\s+of\s+time|decision|indemnity|closing|offer(?:ing)?|benefits?|lien|certificates?|force\s+majeure|suspended|suspension|protections|duties|(?:this|the)\s+period|subsequent\s+parties)\b",
+            r"\b(?:insurance|polic(?:y|ies)|patents?|registrations?|trademarks?|domain|credit|warrant(?:y|ies)|deadline|holding\s+period|"
+            r"time\s+for|delivery|loan|letter\s+of\s+credit|lc|such\s+period|period\s+of\s+time|decision|indemnity|closing|offer(?:ing)?|benefits?|lien|certificates?|bonds?|permits?|visas?|probation\w*|leaves?(?:\s+of\s+absence)?|term\s+of\s+office|time\s+limits?|grievances?|membership|seniority|force\s+majeure|suspended|suspension|protections|duties|(?:this|the)\s+period|subsequent\s+parties)\b",
             before,
             re.IGNORECASE,
         )

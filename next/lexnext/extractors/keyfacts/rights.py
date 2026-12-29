@@ -57,7 +57,7 @@ _TRANSFERS: Final = re.compile(
 # Other things that are assigned, or words that only sound like it
 _NOT_THIS: Final = re.compile(
     r"\b(?:benefit\s+of\s+(?:its\s+|the\s+|any\s+)?creditors|meanings?|hereby\s+(?:\w+,?\s+){0,3}?(?:assign|transfer)|agrees?\s+to\s+(?:assign|transfer)|"
-    r"(?:attempted|purported|such|permitted)\s+(?:\w+\s+){0,2}?(?:assignment|transfer)|represents?\s+and\s+warrants?)\b",
+    r"(?:attempted|purported|such|permitted)\s+(?:\w+\s+){0,2}?(?:assignment|transfer)|represents?\s+and\s+warrants?|required\s+to\s+transfer|(?:vacation|leave|holidays?)\s+(?:\w+\s+){0,2}under)\b",
     re.IGNORECASE,
 )
 _CONSENT: Final = re.compile(
@@ -100,6 +100,18 @@ _BOTH: Final = re.compile(
     r"(?i:\b(?:neither|either|no|each|both|(?<!to\s)any|the)\s+(?:(?:of\s+)?the\s+)?part(?:y|ies)\b(?!['’])|\bby\s+either\b)|"
     r"(?i:\bnot\s+be\s+(?:assign|transfer)\w*)\b(?![^.;]{0,90}?\b[Bb]y\s+(?:the\s+)?[A-Z])",
 )
+# "assign the duties of the position", as a manager does
+_WORK: Final = re.compile(
+    r"\s+(?:of|to)\s+(?:each|the|an?|any|all|such|other)\s+(?:\w+\s+){0,2}?(?:position|employees?|jobs?|posts?|staff|workers?|classification|grade)\b",
+    re.IGNORECASE,
+)
+# "except that the Bank may assign it to an affiliate without consent"
+_FREE_EXCEPTION: Final = re.compile(
+    r"\b(?:except|provided|save|but|however)\b(?:(?!\b(?:not|neither|nor|no|cannot)\b)[^.;]){0,160}?"
+    r"\bmay\b(?:(?!\b(?:not|neither|nor|no|cannot)\b)[^.;]){0,120}?"
+    r"\bwithout\b[^.;]{0,60}?\b(?:consent|approval|permission)\b",
+    re.IGNORECASE,
+)
 _PAPERS: Final = re.compile(r"\bSecurities\s+Act\b", re.IGNORECASE)
 
 
@@ -110,6 +122,8 @@ def find_assignment(text: str, start: int, end: int) -> AssignmentFind | None:
     if verb is None or _PAPERS.search(text, start, end):
         return None
     if _NOT_THIS.search(text, max(start, verb.start() - 60), verb.end() + 30):
+        return None
+    if verb[0].lower().endswith("duties") and _WORK.match(text, verb.end()):
         return None
     words = text[start:end]
     at = verb.start() - start
@@ -122,7 +136,8 @@ def find_assignment(text: str, start: int, end: int) -> AssignmentFind | None:
     if free and (denied is None or free.start() < denied.start()):
         rule = "free" if not consent or _NO_CONSENT_NEEDED.search(near) else "consent"
     else:
-        rule = "consent" if consent else "barred"
+        needed = consent and _CONSENT.search(_FREE_EXCEPTION.sub("", near))
+        rule = "consent" if needed else "barred"
     control = _control(words, rule)
     scope: Literal["both", "one"] = "both" if _BOTH.search(near) else "one"
     return AssignmentFind(AssignmentValue(rule, scope, control), verb.start(), verb.end())
@@ -143,11 +158,19 @@ def _control(words: str, rule: str) -> Literal["allowed", "counts"] | None:
 # Somebody is given the power to end the contract
 _ENDS_IT: Final = re.compile(
     rf"\b(?:may|can|(?:the\s+)?(?:\w+\s+)?(?:right|option|power)(?:\s*,[^,;.]{{0,60}},|\s+(?:at|during|upon|in|by)\b[^.;:,]{{0,60}}?)?\s+to|entitled\s+to|elect\s+to|permitted\s+to|wish(?:es|ing)\s+to)(?!\s+not\b)\s*,?\s+"
-    rf"(?:[^.;:]{{0,140}}?[\s,])?(?:terminat(?:e|ing)|cancel|end)\s+(?:\w+[\s,]+){{0,6}}?(?:{_THE_CONTRACT}|(?:the\s+)?\w+['’]s\s+(?:employment|engagement))"
+    rf"(?:[^.;:]{{0,140}}?[\s,])?(?:terminat(?:e|ing)|cancel|end)\s+(?:(?!under\b)\w+[\s,]+){{0,6}}?(?:{_THE_CONTRACT}|(?:the\s+)?\w+['’]s\s+(?:employment|engagement))"
     rf"|{_THE_CONTRACT}\s+(?:\([^)]*\)\s+)?(?:\w+\s+){{0,2}}?(?:may|can)\s+(?:\w+\s+){{0,2}}?be\s+(?:\w+\s+){{0,2}}?(?:terminated|cancell?ed)"
     r"|\bterminable\b|\buntil\s+(?:\w+\s+){0,2}?(?:terminated|cancell?ed)\s+by\b",
     re.IGNORECASE,
 )
+# An appointment or an arrangement that the contract only deals with
+_OF_A_THIRD: Final = re.compile(
+    r"\s+of\s+(?:the|an?|any|such|its|their|each)\s+(?:[\w-]+\s+){0,2}?(?:auditors?|arbitrat\w+|experts?|adjudicat\w+|mediat\w+|umpires?|"
+    r"doctors?|parking|trustees?|sub-?contractors?|engineers?|architects?|chair\w*|directors?|members?|officers?|commissioners?|surveyors?|"
+    r"assessors?|accountants?|administrators?|sub-?processors?|representatives?|nominees?|managers?|monitors?)\b",
+    re.IGNORECASE,
+)
+_SOME_ARRANGEMENT: Final = re.compile(r"\bthe\s+(?:[\w-]+\s+){0,4}arrangement$", re.IGNORECASE)
 _NO_REASON: Final = re.compile(
     r"\bfor\s+(?:any|no)\s+(?:or\s+no\s+)?(?:reason|cause)|\b(?:with(?:out)?|with\s+or\s+without)\s+(?:any\s+)?(?:cause|reason)\b|\bfor\s+(?:its\s+|their\s+|the\s+|\w+['’]s\s+)?(?:\w+\s+)?convenience\b|\bat\s+will\b|"
     r"\bat\s+any\s+time\b|\b(?:sole|absolute)\s+(?:and\s+\w+\s+)?discretion\b",
@@ -185,13 +208,21 @@ _PER_ORDER: Final = re.compile(
 _SHORT: Final = frozenset(["hour", "minute", "second"])
 
 
+def _own_role(text: str, words: str) -> bool:
+    """Tell whether "of the Manager" names a party that the opening introduces."""
+    name = re.escape(words.rsplit(maxsplit=1)[-1])
+    return re.search(rf"[\"“][^\"”\n]{{0,30}}\b{name}[\"”]", text[:4000], re.IGNORECASE) is not None
+
+
 def find_termination(
     text: str, start: int, end: int, lengths: Sequence[Lasting]
 ) -> TerminationFind | None:
     """Return the right to end the contract with no reason that a sentence gives."""
     end = min(end, start + _LONGEST)
     ends = _ENDS_IT.search(text, start, end)
-    if ends is None:
+    if ends is None or _SOME_ARRANGEMENT.search(ends[0]):
+        return None
+    if (third := _OF_A_THIRD.match(text, ends.end())) and not _own_role(text, third[0]):
         return None
     low, high = max(start, ends.start() - 200), min(end, ends.end() + 300)
     words = _SOUND.sub(lambda m: " " * len(m[0]), text[low:high])

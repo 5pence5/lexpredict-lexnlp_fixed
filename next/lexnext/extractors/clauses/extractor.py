@@ -17,9 +17,11 @@ from lexnext import (
     Span,
     TextView,
 )
+from lexnext.structure.furniture import without_furniture
 
 from .captions import form_lines, types_of
 from .model import ClauseModel, Reading, Scored
+from .needs import may_be, names_itself
 from .segment import Clause, find_caption, plain, split_clauses, split_unnumbered
 from .taxonomy import TYPES
 
@@ -79,6 +81,16 @@ class Limits:
     sentence: float = SENTENCE_THRESHOLD
     heading: float = HEADING_BONUS
     """Added when the heading names the type."""
+    lone: tuple[tuple[float, float], ...] = ((0.7, 0.1), (0.5, -0.2))
+    """The least score when one word gives this share of the reasons, highest share first.
+
+    Below it such labels were right less than half the time. A heading that names the
+    type makes up for it.
+    """
+
+    def asks(self, share: float) -> float:
+        """Return the least score for a type whose reasons lean this much on one word."""
+        return next((least for most, least in self.lone if share >= most), self.whole)
 
 
 LIMITS: Final = Limits()
@@ -190,7 +202,7 @@ def _from_blocks(document: Document, text: str) -> Iterator[Clause]:
 
 def clauses_of(document: Document) -> Iterator[Clause]:
     """Yield the clauses of a document, from its structure or else from its text."""
-    text = plain(document.text)
+    text = without_furniture(plain(document.text))
     found = _from_blocks(document, text) if document.blocks_of("clause") else split_clauses(text)
     for clause in found:
         for span in _span(text, clause.start, clause.end):
@@ -209,7 +221,7 @@ class ClauseExtractor:
 
     spec = ExtractorSpec(
         id="clauses.linear",
-        version="1.3.0",
+        version="1.4.0",
         kinds=frozenset({f"clause.{kind}" for kind in (*TYPES, UNKNOWN)}),
         locales=frozenset({"en"}),
         nested=True,
@@ -227,8 +239,9 @@ class ClauseExtractor:
     def extract(self, view: TextView, context: Context) -> Iterable[Candidate]:
         """Return one candidate for each type of each clause."""
         clauses = list(clauses_of(context.document))
-        for clause, found in zip(clauses, self._read(view.text, clauses), strict=True):
-            yield from self._label(view, clause, found)
+        text = without_furniture(view.text)
+        for clause, found in zip(clauses, self._read(text, clauses), strict=True):
+            yield from self._label(text, clause, found)
 
     def _read(self, text: str, clauses: list[Clause]) -> Iterator[Scores]:
         """Score each clause and its sentences."""
@@ -246,14 +259,14 @@ class ClauseExtractor:
                 if len(part.words) >= SHORTEST_IN_SENTENCE:
                     yield sentence, Scored(reading.model.weigh(part), part)
 
-    def _label(self, view: TextView, clause: Clause, found: Scores) -> Iterator[Candidate]:
+    def _label(self, text: str, clause: Clause, found: Scores) -> Iterator[Candidate]:
         model, scored = self._model.get(), found.whole
         short = len(scored.part.words) < _SHORTEST
-        lines = form_lines(view.text, clause.start, clause.end)
+        lines = form_lines(text, clause.start, clause.end)
         if short and clause.label is None and not lines and not types_of(clause.caption or ""):
             return  # a page number, a stray word or a line of a form
         scores = dict(zip(model.types, scored.scores, strict=True))
-        result = judge(scores, clause.caption, self.limits)
+        result = self._sift(text, clause, scored, judge(scores, clause.caption, self.limits))
 
         def value(kind: str) -> ClauseValue:
             title = TYPES[kind][0] if kind in TYPES else "Unknown"
@@ -291,7 +304,7 @@ class ClauseExtractor:
                 rule_id="text+heading" if kind in result.from_heading else "text",
                 evidence=tuple(Span(start, end) for start, end in reasons),
             )
-        inside = {} if short else self._inside(found, {kind for kind, _ in result.chosen})
+        inside = {} if short else self._inside(found, {kind for kind, _ in result.chosen}, text)
         for kind, (score, sentence) in inside.items():
             yield Candidate(
                 kind=f"clause.{kind}",
@@ -317,6 +330,30 @@ class ClauseExtractor:
                 rule_id="text",
             )
 
+    def _sift(self, text: str, clause: Clause, scored: Scored, result: Judgement) -> Judgement:
+        """Drop the types that rest on one word, or that lack a word they cannot do without."""
+        if not self.limits.lone:
+            return result
+        model = self._model.get()
+        most = max(least for _, least in self.limits.lone)
+        kept: list[tuple[str, float]] = []
+        dropped: list[tuple[str, float]] = []
+        for kind, score in result.chosen:
+            fits = may_be(kind, text, clause.body, clause.end, clause.caption)
+            if (
+                fits
+                and kind not in result.from_heading
+                and score < most
+                and not names_itself(kind, text, clause.start, clause.end)
+            ):
+                share = model.leaning(scored, model.types.index(kind))
+                fits = score >= self.limits.asks(share)
+            (kept if fits else dropped).append((kind, score))
+        if not dropped:
+            return result
+        others = sorted((*dropped, *result.runners_up), key=lambda item: (-item[1], item[0]))
+        return Judgement(tuple(kept), tuple(others[:3]), result.from_heading)
+
     @staticmethod
     def _from_line(clause: Clause, value: ClauseValue, line: tuple[int, int]) -> Candidate:
         return Candidate(
@@ -328,7 +365,7 @@ class ClauseExtractor:
             evidence=(Span(*line),),
         )
 
-    def _inside(self, scores: Scores, known: set[str]) -> dict[str, tuple[float, Span]]:
+    def _inside(self, scores: Scores, known: set[str], text: str) -> dict[str, tuple[float, Span]]:
         """Find types that one sentence of the clause is about, with that sentence."""
         types = self._model.get().types
         found: dict[str, tuple[float, Span]] = {}
@@ -337,6 +374,10 @@ class ClauseExtractor:
                 if (
                     score >= self.limits.sentence
                     and kind not in known
+                    and (
+                        not self.limits.lone
+                        or may_be(kind, text, sentence.start, sentence.end, None)
+                    )
                     and (kind not in found or score > found[kind][0])
                 ):
                     found[kind] = (score, sentence)

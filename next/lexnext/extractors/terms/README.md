@@ -48,6 +48,12 @@ The model hardly helps with the last row. Most of those failures come from headi
 
 The model is 38 MB. It reads 100,000 characters in about 1.3 seconds on a 4-core Intel Xeon. With the newest processor instructions hidden, to imitate an older laptop, it takes about twice as long and gives 98% of the same answers. When making the file, leave the two layers of the head unrounded: rounding them made some full stops look like defined terms.
 
+## Drafting findings
+
+Look at `likely` first: it marks the findings that are worth showing. The others are possible faults, and many are none.
+
+Version 1.6.0 looks for a plain explanation before it reports something: a number that belongs to a law or another agreement, a clause under a heading that the outline missed, a term explained after a colon or a tab, a name of a body, or two agreements in one file. On 703 public contracts it gives, together with the changes since version 1.2.0, 586 broken references instead of 1,222, 941 undefined terms instead of 2,911, 213 unused terms instead of 828 and 107 double definitions instead of 245. Those marked likely hardly change: 89 missing attachments instead of 95, and the same for the rest. These are counts and no measure of accuracy. In the samples that were read, most of the findings that went were wrong, and many of those that stay without `likely` still are.
+
 ## Weak spots
 
 - Outlines of PDFs whose numbers were torn off their text, and lists inside sentences.

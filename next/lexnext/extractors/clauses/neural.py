@@ -37,7 +37,7 @@ SHARE: Final = 0.6
 """How much the network counts. The rest is the word model."""
 SCALE: Final = (4.4, 1.6)
 """Puts the word model's scores on the scale of the network: times, plus."""
-LIMITS: Final = Limits(whole=-1.0, sentence=2.5, heading=0.8)
+LIMITS: Final = Limits(whole=-1.0, sentence=2.5, heading=0.8, lone=())
 
 
 @dataclass(frozen=True, slots=True)

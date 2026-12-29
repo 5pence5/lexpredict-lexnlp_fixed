@@ -63,6 +63,15 @@ _NOT_THIS: Final = re.compile(
     r"\bfederal\s+deposit\b|\bFDIC\b|\binsurance\s+proceeds\b|\bnot\s+(?:\w+\s+){0,3}?(?:create\s+a\s+limit|limit|relieve|reduce)\b|\b(?:terminate|termination\s+of)\s+this\s+agreement\b|\b(?:master|group|annuity)\s+(?:\w+\s+)?(?:contract|polic(?:y|ies))\b|\bregistration\s+(?:or\s+\w+\s+)?fees\b|\bsurviv\w+\b|\bwages\b|\bemployee\s+benefits?\b|\bindemnifi(?:ed|cation)\s+under\b|\breinsur\w+|\bfreight,?\s+insurance\b|\btaxes,?\s+(?:\w+,?\s+){0,3}?insurance\b|\bcost,\s+insurance\b",
     re.IGNORECASE,
 )
+# What a price includes, a payment to an insurer, or the insurer's own promise
+_IN_PASSING: Final = re.compile(
+    r"\b(?:prices?|fees?|rates?|charges?|rent|salar(?:y|ies)|tariffs?)\b[^.;]{0,60}?\b(?:includ\w+|cover(?:s|ed|ing)?|exclud\w+)\b[^.;]{0,200}?\binsur"
+    r"|\binsurance\s+(?:contributions?|deductions?)\b|\b(?:national|employment|dental|sickness|pension|travel)\s+insurance\b"
+    r"|\bpolicy-?\s?holders?\s+(?:shall|must|will|may)\b|\bpremiums?\s+(?:for|of|on)\s+(?:this|the|your)\s+(?:insurance|policy)\b"
+    r"|\binsurers?\s+(?:shall|will|may|must)\s+(?:not\s+)?(?:pay|cover|indemnify|insure|provide|give|compensate|reimburse)\b"
+    r"|\bwe\s+(?:shall|will)\s+(?:not\s+)?(?:pay|cover|insure|provide)\b|\bset\s+out\s+in\s+this\s+policy\b",
+    re.IGNORECASE,
+)
 _COVERS: Final = (
     (
         "general_liability",
@@ -110,7 +119,7 @@ def find_insurance(text: str, start: int, end: int) -> InsuranceFind | None:
     end = min(end, start + _LONGEST)
     if _MENTION.search(text, start, end) is None or len(text[start:end].split()) < _FEWEST:
         return None
-    if _NOT_THIS.search(text, start, end):
+    if _NOT_THIS.search(text, start, end) or _IN_PASSING.search(text, start, end):
         return None
     rule = find_chain(text, start, end, (Step(_DUTY), Step(_HOLDS, 300), Step(_POLICY, 400)))
     if rule is None:
