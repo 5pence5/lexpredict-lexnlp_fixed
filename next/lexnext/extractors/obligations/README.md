@@ -143,9 +143,9 @@ norm.value.actor  # 'Birch plc' where the text says "you", "it" or nothing. Othe
 
 No person has checked these labels, so none of this is accuracy.
 
-**Which party, version 3.19 against 3.18.** The 124 varied contracts described below, 4,045 labelled norms, read by copies of the networks that had not seen them. Norms that were missed count as wrong. Some of these contracts were used to choose the rules, so expect a little less.
+**Which party, version 3.20 against 3.18.** The 124 varied contracts described below, 4,045 labelled norms, read by copies of the networks that had not seen them. Norms that were missed count as wrong. Some of these contracts were used to choose the rules, so expect a little less.
 
-| Exactly the labelled parties, of all norms | 3.18 | 3.19 | 3.19, of the norms found |
+| Exactly the labelled parties, of all norms | 3.18 | 3.20 | 3.20, of the norms found |
 | --- | --: | --: | --: |
 | With the list that the party rules find | 38.4% | 41.9% | 55.4% |
 | With the list from a trained party reader | 47.6% | 51.2% | 67.7% |

@@ -379,6 +379,7 @@ class TriggerReader(TextReader):
         return None
 
     def _be(self, a: int, k: int, b: int, modal: str, neg: bool) -> Trigger | None:  # noqa: PLR0915
+        toks = self.toks
         be = k - 1
         mid: list[tuple[int, int]] = []
         k, marker = self._modifiers(k, b, mid, plain=True)
@@ -444,6 +445,13 @@ class TriggerReader(TextReader):
                 kd = "exemption" if w in lx.BE_DUTY else FLIP[kind]
             j, kd = self._infinitive(j, b, kd)
             link = self._low(j)
+            if w == "exempt" and link in ("in", "within", "under", "throughout"):
+                # "exempt in the Host Country from customs duties"
+                stop = next((q for q in range(j, min(b, j + 12)) if toks[q].text in ".;:"), j + 12)
+                at = next((q for q in range(j, min(b, stop)) if toks[q].low == "from"), None)
+                if at:
+                    m.append((j, at))
+                    j, link = at, "from"
             if j + 1 < b and self.toks[j].label and self._low(j + 1) == "to":
                 return Trigger(a, k + 1, kd, j, f"be-{w}", list_next=True, mid=mid + m)
             if link not in ("to", "for", "from", "of") and not (
@@ -791,9 +799,20 @@ class TriggerReader(TextReader):
         t.act = t.verb
         return t
 
+    def _supposed(self, i: int) -> bool:
+        """Return whether "grants" stands in a condition: "If the State grants to any person"."""
+        for k in range(i - 1, max(-1, i - 12), -1):
+            if self.toks[k].text in ",.;:" or self.toks[k].label:
+                return False
+            if self._low(k) in ("if", "unless", "where", "when", "whenever", "should"):
+                return True
+        return False
+
     def _grant(self, i: int, b: int) -> Trigger | None:
         """Read "X grants Y a licence to use Z", which gives Y a right."""
         if self._low(i - 1) in lx.MODALS | {"to", "not", "of", "the", "a", "any", "or", "only"}:
+            return None
+        if self._supposed(i):
             return None
         k = i + 1
         while self._low(k) in ("to", ",", "hereby"):

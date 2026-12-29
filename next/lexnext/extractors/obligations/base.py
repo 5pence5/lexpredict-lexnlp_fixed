@@ -395,7 +395,10 @@ class TextReader:
             if self.toks[j].text in ".;" or self.toks[j].low in lx.MODALS:
                 return None
             if self.toks[j].text in (":", "—"):
-                return j if self.toks[j + 1].label else None
+                # In "may at any time request: (a) a change" the verb comes before the list.
+                verb = self.toks[j - 1].low in lx.ACTION_VERBS and self.toks[j - 2].word
+                verb = verb and self.toks[j - 2].low not in lx.DETERMINERS | lx.PREPOSITIONS
+                return j if self.toks[j + 1].label and not verb else None
         return None
 
     def _comma(self, k: int) -> bool:
