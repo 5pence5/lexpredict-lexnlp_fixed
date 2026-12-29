@@ -10,6 +10,7 @@ Example:
 from __future__ import annotations
 
 import gc
+import sys
 import time
 from collections.abc import Callable, Iterable, Iterator
 from concurrent.futures import ThreadPoolExecutor
@@ -156,14 +157,25 @@ def _no_collection() -> Iterator[None]:
             gc.enable()
 
 
+# Windows counts processor time in steps of 1/64 s, so a short run is repeated there until it
+# is many steps long. One run of 0.02 s would come out as 0.0156 or as 0.0312.
+_LONG_ENOUGH: Final = 0.15 if sys.platform == "win32" else 0.0
+
+
 def _seconds(engine: Engine, extractor: Extractor, text: str, locale: str) -> float:
+    """Return the processor time of one run: the least of three."""
     best = float("inf")
     for _ in range(3):
-        document = Document(text)
+        runs = 0
         with _no_collection():
             begin = _now()
-            engine.extract(document, locale=locale, extractors=[extractor.spec.id])
-            best = min(best, _now() - begin)
+            while True:
+                engine.extract(Document(text), locale=locale, extractors=[extractor.spec.id])
+                runs += 1
+                spent = _now() - begin
+                if spent >= _LONG_ENOUGH:
+                    break
+        best = min(best, spent / runs)
         if best > 1:
             break
     return best
