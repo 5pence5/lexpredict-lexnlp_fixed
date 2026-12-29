@@ -12,7 +12,7 @@ from .people import is_adverb
 from .phrases import cue_at
 from .records import Trigger
 
-NEG_FRONTS = (*NEGATIVES, ("nor",))
+NEG_FRONTS = (*NEGATIVES, ("nor",), ("neither",))
 FLIP: dict[NormKind, NormKind] = {
     "obligation": "prohibition", "right": "prohibition", "prohibition": "right",
     "exemption": "obligation",
@@ -276,6 +276,9 @@ class TriggerReader(TextReader):
         for j in range(k + 2, min(b, k + 25)):
             if self._low(j) == "exceed" and any("liabilit" in self._low(q) for q in range(k, j)):
                 return k, j
+        for j in range(k + 1, min(b - 1, k + 6)):
+            if self._low(j) == "liability" and self._low(j + 1) in lx.ACTION_VERBS | {"extend"}:
+                return k, j + 1  # "under no circumstances shall the Host's liability extend to"
         e = self.people.full_phrase(k, b)
         if e is not None and e < b:
             for q in range(k + 1, e):

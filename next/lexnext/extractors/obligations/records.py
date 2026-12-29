@@ -64,3 +64,5 @@ class Draft:
     label: str | None = None
     clause: int = 0
     spread: list[Item] = field(default_factory=list)
+    carved: tuple[int, int] | None = None
+    """A whole carve-out after a ban: "except that: (a) ...; and (b) ..."."""

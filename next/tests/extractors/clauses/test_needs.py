@@ -188,8 +188,7 @@ def test_a_weak_type_that_rests_on_one_word_is_marked(title: str, words: str) ->
     found = extract(text, locale="en", extractors=["clauses.linear"])
     (label,) = [x for x in found if getattr(x.value, "number", None) == "2"]
     assert label.provenance.rule_id == "one_word"
-    assert label.confidence is not None
-    assert label.confidence < 0.7
+    assert label.confidence == 0.34
 
 
 def test_a_type_with_several_reasons_is_not_marked() -> None:

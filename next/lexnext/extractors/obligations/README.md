@@ -45,6 +45,8 @@ Through the core, the kinds are `obligation`, `prohibition`, `permission`, `exem
 - A heading can run into the first numbered promise, as in “3. DELIVERY 3.1 Orla shall deliver the crates”. The rules skip a matching heading and section number when reading the actor. Check the source if the layout or numbering is unclear.
 - An item can contain several actions. “Agrees not to sell and to insure” yields a ban on selling and a duty to insure. “Not to sell or to lease” keeps both verbs under the ban. When the scope is ambiguous, check the whole item. The trigger alone can be shared by a duty and a ban.
 - A shared “shall”, “must”, “will” or “may” can cover several actions. “Shall notify the Buyer within five days and reimburse the Agent within thirty days” gives each action its own recipient and deadline. “Inspect and repair the Goods” shares an object and stays together. Alternatives, nested instructions and ambiguous conditions can also stay together. Read the full quote before deciding which qualifications apply.
+- Not every "shall not" is a ban. “Shall not be prevented from selling” is a right, “no toll shall be payable” is an exemption, and “if the goods cannot be delivered”, “the date cannot be confirmed yet”, “a waiver shall not be taken as consent” and “signing this lease will not breach any law” give no norm. “Shall not be used except by the Landlord” has no bearer, because the Landlord is the only one who may. In “may, at its option, not rebuild”, the action keeps the “not”. A table row or a remark that only describes things can still be taken for a ban.
+- A carve-out after a ban is an exception as a whole, as in “except that: (a) the Clerk may teach; and (b) the Clerk may write”. What it allows is also a right of its own.
 - `subject` is what the sentence is about, whoever has to act: "All invoices".
 - `timing` is the raw phrase. Working out due dates is the deadlines extractor's job.
 - In “may withdraw by giving the Tenant thirty days' notice”, `counterparties` includes “the Tenant” and `timing` keeps the full notice requirement. A phrase like “upon receipt of notice to the Tenant” does not identify the sender of that notice.
@@ -56,7 +58,7 @@ Keep the trigger with the action. “Is never permitted to sell” is a prohibit
 
 ## How it works
 
-`tokens.py` splits the text and finds list labels. `triggers.py` finds the words that give force ("shall not", "hereby grants"). `subjects.py` finds who they apply to, with the help of `people.py`. `judge.py` turns away definitions, facts and predictions. `phrases.py` finds conditions, exceptions and timing. `engine.py` runs these and builds the records. `lists.py` reads lists that run over many sentences. There is no model and no randomness, unless you add the optional model below.
+`tokens.py` splits the text and finds list labels. `triggers.py` finds the words that give force ("shall not", "hereby grants"). `subjects.py` finds who they apply to, with the help of `people.py`. `judge.py` turns away definitions, facts and predictions, and `bans.py` does so for bans. `phrases.py` finds conditions, exceptions and timing. `engine.py` runs these and builds the records. `lists.py` reads lists that run over many sentences. There is no model and no randomness, unless you add the optional model below.
 
 ## Measured agreement
 
