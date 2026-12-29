@@ -607,9 +607,10 @@ def _transfer(result: ExtractionResult, sides: _Sides) -> _Written:
         rule = {"consent": "only with consent", "free": "allowed", "barred": "not allowed"}.get(
             getattr(e.value, "rule", ""), e.text
         )
+        found = sides.named(e, "prohibition", "permission")
         whom = "for every side"
-        if _one(e):
-            found = sides.named(e, "prohibition", "permission")
+        # "Neither the Company nor the Consultant" binds both, and there may be more sides
+        if _one(e) or (found and " and " in found[1]):
             whom = f"for {found[1]}" if found else "in a rule for one side"
         line = f"Passing it on: {rule}, {whom}"
         change = {

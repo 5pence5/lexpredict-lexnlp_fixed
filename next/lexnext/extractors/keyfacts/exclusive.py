@@ -100,8 +100,9 @@ _ENDORSES: Final = (
 )
 # Other clauses also forbid things with third parties
 _NOT_OTHERS: Final = re.compile(
-    r"\b(?:confidential\w*|disclos\w+|assign\w*|proprietary|indemnif\w+|infring\w+|sublicen[cs]\w*|personal\s+(?:data|information)|reverse[\s-]+engineer\w*|"
+    r"\b(?:confidential\w*|disclos\w+|assign\w*|proprietary|data|indemnif\w+|infring\w+|sublicen[cs]\w*|personal\s+(?:data|information)|reverse[\s-]+engineer\w*|"
     r"decompile|liab(?:le|ility|ilities)|encumber|mortgage|lien|violat\w+|conflict\w*|settle\w*|third[\s-]+party\s+(?:beneficiar\w+|rights)|waive\w*|trademarks?|marks|logo|benefit|law|"
+    r"access|rent|lend|resell|sell\s+or\s+transfer|sell\s+or\s+(?:otherwise\s+)?dispose|transfer\s+or\s+sell|at\s+a\s+price|"
     r"remed(?:y|ies)|employ\w*|consent\s+to\s+(?:any\s+)?judgment|merge|amend\w*|required|prevented|confidence|prevent|interfere)\b",
     re.IGNORECASE,
 )
@@ -125,7 +126,14 @@ _IN_PASSING: Final = re.compile(
     r"|\bnothing\b[^.;]{0,160}?\bexclusiv\w+|\bappl(?:y|ication)\s+for\s+(?:an?\s+)?exclusive\b"
     r"|\b(?:solely|exclusively|only)\s+through\s+(?:\w+\s+){0,2}?(?:bidding|tender\w*|procurement)\b"
     r"|\bexclusive\s+(?:use\s+of\s+the\s+(?:staff|members|employees|residents)|agents?\s+of\s+the\s+(?:settlement\s+)?class|benefits)\b"
-    r"|\bsovereign\b[^.;]{0,40}?\bexclusive\b",
+    r"|\bsovereign\b[^.;]{0,40}?\bexclusive\b"
+    r"|\bcourts?\b[^.;]{0,80}?\bexclusive\s+rights?\b|\bexclusive\s+rights?\s+to\s+hear\b",
+    re.IGNORECASE,
+)
+# "Once the cancellation takes effect, Birch may not sell the beer"
+_ONCE_ENDED: Final = re.compile(
+    r"\W*(?:\d[\d.]*\s+)?(?:once|after|upon|following)\b[^.;,]{0,60}?"
+    r"\b(?:cancellation|termination|expiry|expiration)\b",
     re.IGNORECASE,
 )
 _A_CONSENT: Final = re.compile(
@@ -168,6 +176,8 @@ def find_exclusivity(text: str, start: int, end: int) -> ExclusivityFind | None:
         if _GIVES.search(before) is None or _ONLY_SPEAKS.search(before):
             continue
         return ExclusivityFind(ExclusivityValue("rights"), found.start(), found.end())
+    if _ONCE_ENDED.match(text, start, end):
+        return None
     defines = _DEFINES.match(text[start:end]) is not None
     if not defines and (found := _ONLY_WITH.search(text, start, end)):
         return ExclusivityFind(ExclusivityValue("others"), found.start(), found.end())
@@ -256,7 +266,7 @@ _OWN_GOODS: Final = re.compile(
     r"\boutside\b|\bintellectual\s+property\b|\bcopy\b|\bmodif\w+|\bstandstill\b|\bsecurities\b|\bshares\b|\bspecifications?\b|\bcompl(?:y|iance)\b|\bthe\s+Products?\b(?!\))",
 )
 _NOT_COMPETING: Final = re.compile(
-    r"\bunfair\s+competition\b|\bdisparag\w+\b|\bdisclos\w+\b|\bprudent\b|\bpledge\b|\bviolat\w+\b|\binfring\w+\b|\bsupersed\w+\b|\bneither\s+owns\b|\bdescribe\s+itself\b|"
+    r"\bunfair\s+competition\b|\babus\w+|\bdisparag\w+\b|\bdisclos\w+\b|\bprudent\b|\bpledge\b|\bviolat\w+\b|\binfring\w+\b|\bsupersed\w+\b|\bneither\s+owns\b|\bdescribe\s+itself\b|"
     r"\bno\s+(?:duty|obligation)\b|\brenounc\w+\b|\bnot\s+be\s+(?:deemed|considered|construed|a\s+violation|a\s+breach)\b|\b(?:nothing|(?<!but\s)not\s+(?:be\s+)?(?:prevent|restrict|prohibit|preclude|limit)\w*)\b|\bnot\s+(?:\w+\s+){0,2}?compet(?:e|itive)\s+with\s+other\b|"
     r"\bconfidential\s+information\b|\bantitrust\b|\bassign(?:ed|ment)?\b|\b(?:partnership\s+)?interests?\s+to\b|\bconsent\s+to\s+(?:a|the|any)\b|\bpress\b|\bparty\s+to\s+any\b|\bdoes\s+not\s+contain\b|\bshares\b|\bsecurities\b|\bcontemplated\b|\bfree\s+to\b",
     re.IGNORECASE,
@@ -300,6 +310,7 @@ def find_non_compete(
         ban is None
         or _ON_LEAVE.search(text, start, end)
         or _NOT_COMPETING.search(text, max(start, ban[0] - 60), min(ban[1], ban[0] + _NEAR))
+        or _THROUGH_OTHERS.search(text, ban[0], end)
     ):
         return None
     low, high = max(start, ban[0] - 320), min(end, ban[1] + 320)
@@ -314,8 +325,26 @@ def find_non_compete(
 _ON_LEAVE: Final = re.compile(
     r"\bleaves?\s+of\s+absence\b|\bon\s+(?:\w+\s+){0,2}?leave\b", re.IGNORECASE
 )
+# "will not itself sell them but will do so through its licensees"
+_THROUGH_OTHERS: Final = re.compile(r"\bbut\s+(?:will|shall|may)\s+do\s+so\b", re.IGNORECASE)
 _FOR: Final = re.compile(r"\b(?:for|within|during|period|until|and)\b[^.;]{0,40}$", re.IGNORECASE)
 _SHORT: Final = frozenset(["hour", "minute", "second"])
+
+
+# "Neither Alder nor the Agent shall", "Both Alder and Birch must", "Owner and Tenant shall each"
+_SIDE: Final = r"(?!(?:its|any|their|his|her)\b)(?:[Tt]he\s+)?[A-Z][^.;,]{1,60}?"
+_BOUND: Final = r"\s+(?:shall|will|may|must)\b"
+_EACH_BY_NAME: Final = re.compile(
+    r"\W*(?:\d[\d.]*\s+)?(?:"
+    rf"[Nn]either\s+{_SIDE}\s+nor\s+{_SIDE}{_BOUND}"
+    rf"|[Bb]oth\s+{_SIDE}\s+and\s+{_SIDE}{_BOUND}"
+    rf"|{_SIDE}\s+and\s+{_SIDE}{_BOUND}(?:\s+each\b|[^.;]{{0,140}}?\beach\s+other\b))"
+)
+
+
+def each_by_name(text: str, start: int, end: int) -> bool:
+    """Tell whether a sentence opens by naming two sides that are both bound."""
+    return _EACH_BY_NAME.match(text, start, min(end, start + 200)) is not None
 
 
 def names_both(text: str, low: int, high: int) -> Literal["both", "one"]:
