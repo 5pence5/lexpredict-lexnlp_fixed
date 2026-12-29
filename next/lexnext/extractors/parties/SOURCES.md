@@ -29,4 +29,7 @@ for the text licences and the CC BY 4.0 labels.
 The rules for long names, signature blocks without labels and members of a group (`names.py`,
 `signatures.py`, `members.py`) were written here on 2026-12-29 under the MIT licence, from invented examples.
 
+The weights of the party picker (`picker.json`) were trained for this package on 2026-12-29 and are under the MIT
+licence. [PICKER.md](PICKER.md) lists the 671 contracts it learned from, with their licences and credits.
+
 The contracts and people in the tests are invented.
